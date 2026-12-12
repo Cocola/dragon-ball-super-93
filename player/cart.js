@@ -3,20 +3,6 @@
   'use strict';
   const baseURL = new URL('./cartridges/', document.currentScript?.src || document.baseURI);
   const cartridges = window.DuelRelease.cartridges;
-  const asset = window.duelAsset;
-  if (asset && window.DuelRelease.fighterArt) {
-    window.duelAsset = path => {
-      const url = asset(path);
-      const versionedAsset = path === 'engine/duel-core.js' ||
-        (path.startsWith('assets/') && (path.endsWith('.pack') || path.endsWith('.png')));
-      if (versionedAsset && /^https?:/.test(url)) {
-        const versioned = new URL(url);
-        versioned.searchParams.set('art', window.DuelRelease.fighterArt);
-        return versioned.href;
-      }
-      return url;
-    };
-  }
   const crcTable = Uint32Array.from({ length: 256 }, (_, value) => {
     for (let bit = 0; bit < 8; bit++) {
       value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0);

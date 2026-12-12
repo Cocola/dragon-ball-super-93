@@ -1,19 +1,10 @@
 /* The optional HD combat page calls this after its normal native roster composition. */
 (() => {
-  const script = document.currentScript?.src || location.href;
   const patchCache = new Map();
   let manifestPromise;
 
   function resource(file) {
-    const url = window.duelAsset?.(file) || new URL(file, script);
-    const revision = window.DuelRoster?.revision || window.DuelRelease?.fighterArt;
-    if (file === 'assets/hd-combat.json' && revision && /^https?:/.test(url)) {
-      // These patches are verified against the native sprites already loaded.
-      const pinned = new URL(url);
-      pinned.searchParams.set('art', revision);
-      return pinned.href;
-    }
-    return url;
+    return window.duelAsset(file);
   }
 
   async function response(file, options) {

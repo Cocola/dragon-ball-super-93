@@ -35,6 +35,13 @@ def replace_once(body, old, new):
     return body.replace(old, new, 1)
 
 
+def replace_between(body, start, end, new):
+    """Replace one known block, preserving its terminating marker."""
+    first = body.index(start)
+    last = body.index(end, first)
+    return replace_once(body, body[first:last], new)
+
+
 def apply_ips(source, patch):
     if not (patch.startswith(b'PATCH') and patch.endswith(b'EOF')):
         raise ValueError('Malformed IPS patch')
@@ -68,6 +75,9 @@ def forward_ips(source, target):
 
 def runtime_html(source):
     page = source.replace('/v23/', '')
+    # Each public deployment publishes one immutable file tree. Keep the
+    # navigation query (fighters/arena) on the document alone.
+    page = re.sub(r'((?:src|href)="[^"?#]+\.(?:js|css|png))\?[^"#]+(")', r'\1\2', page)
     page = replace_once(page, '<title>Dragon Ball Super · Super Butōden</title>', '<title>Dragon Ball Super 93 · Play</title>')
     page = replace_once(page, 'Dragon Ball Super main menu', 'Dragon Ball Super 93 main menu')
     page = replace_once(page, 'DRAGON BALL <em>SUPER</em>', 'DRAGON BALL <em>SUPER 93</em>')
@@ -78,7 +88,8 @@ def runtime_html(source):
     page = re.sub(r'<a\b[^>]*\bdata-online-only\b[^>]*>[^<]*</a>', '', page)
     page = replace_once(page, '<a href="hd.html">HD sprite edition</a> · Reviewed artwork in DBS battles', 'HD sprite edition')
     page = replace_once(page, "location.protocol !== 'file:' && new URLSearchParams(location.search).get('sprites') === 'hd'", "new URLSearchParams(location.search).get('sprites') !== 'base'")
-    page = replace_once(page, "new URL('' + path, document.baseURI)", 'new URL(path, document.baseURI)')
+    page = replace_between(page, 'window.duelAsset = path => {', '</script>',
+                           'window.duelAsset = path => new URL(path, document.baseURI).href;')
     page = replace_once(page, '</main>', '</main>\n<footer id="cartridge-tools"><div><p id="storage-note" role="status"></p><button id="eject-rom" type="button" class="cartridge-link">Eject cartridge</button></div><p><a href="../">Project home</a> · <a href="CREDITS.txt">Credits and licenses</a></p></footer>')
     pattern = r'<script src="([^\"]+)"></script>'
     scripts = [s for s in re.findall(pattern, page) if s != 'release.js' and not s.startswith('proof-cache.js')]
@@ -171,13 +182,17 @@ def build(player, base):
     output['release.js'] = b'window.DuelRelease = ' + packed(release).strip() + b';\n'
     page, scripts = runtime_html(source('index.html'))
     output['index.html'] = page.encode()
-    for path in scripts:
-        name = path.split('?', 1)[0]
+    for name in scripts:
         if not re.fullmatch(r'[a-z0-9-]+\.js', name):
             raise ValueError(f'Unexpected script {name}')
         data = source(name)
         if name == 'cart.js':
+            data = replace_between(data, '  const asset = window.duelAsset;', '  const crcTable', '')
             data = replace_once(data, '  async function get(spec) {', '  async function get(spec) {\n    if (spec.local) return window.Dbs93Source.read();')
+        elif name == 'roster.js':
+            data = replace_once(data, '  const source = document.currentScript?.src || location.href;\n', '')
+            data = replace_between(data, '        let url = window.duelAsset?.(path)', '        const response = await fetch(url);',
+                                   '        const url = window.duelAsset(path);\n')
         elif name == 'runtime.js':
             data = runtime_audio(data)
         elif name == 'game.js':
@@ -188,11 +203,14 @@ def build(player, base):
         output[name] = data.encode()
     output['style.css'] = runtime_stylesheet(source('style.css')).encode()
     copies = {
-        'tournament.css', 'pad-setup.css', 'hd-roster-art.js',
+        'tournament.css', 'pad-setup.css',
         'assets/hd-combat.json', 'assets/fighters.pack', 'assets/opening.png',
         'engine/snes9x.wasm', 'engine/snes9x.js', 'engine/duel-core.js', 'engine/quick-start.js', 'engine/NOTICE.txt',
         'assets/barlowcondensed-license.txt', 'assets/dmsans-license.txt',
     }
+    hd = replace_between(source('hd-roster-art.js'), '    const url = window.duelAsset?.(file)', '  }\n\n  async function response',
+                         '    return window.duelAsset(file);\n')
+    output['hd-roster-art.js'] = replace_once(hd, '  const script = document.currentScript?.src || location.href;\n', '').encode()
     for css in [output['style.css'].decode(), source('tournament.css'), source('pad-setup.css')]:
         copies.update(re.findall(r'url\([\'"]?(assets/[^)\'\"]+)[\'"]?\)', css))
     for slug in [fighter['slug'] for fighter in manifest['fighters']]:

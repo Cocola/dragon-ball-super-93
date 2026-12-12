@@ -5,17 +5,11 @@
   const nativeIds = new Set([0,1,2,5,7]);
   const unique = values => [...new Set(values)];
   let packPromise;
-  const source = document.currentScript?.src || location.href;
   function getPack() {
     if (!packPromise) {
       packPromise = (async () => {
         const path = 'assets/fighters.pack';
-        let url = window.duelAsset?.(path) || new URL(path,source).href;
-        if (/^https?:/.test(url)) {
-          const pinned = new URL(url);
-          pinned.searchParams.set('art',data.sha.slice(0,16));
-          url = pinned.href;
-        }
+        const url = window.duelAsset(path);
         const response = await fetch(url);
         if (!response.ok) throw Error('Could not load the fighters.');
         const bytes = new Uint8Array(await response.arrayBuffer());

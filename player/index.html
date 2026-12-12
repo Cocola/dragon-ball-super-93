@@ -74,13 +74,7 @@
  <section id="controls" aria-label="Controls"><div class="controls-top"><h2>CONTROLS</h2><div class="control-tabs" role="group" aria-label="Control layout"><button aria-pressed="true" data-scheme="p1">Keyboard 1</button><button aria-pressed="false" data-scheme="p2">Keyboard 2</button><button aria-pressed="false" data-scheme="pad">Gamepad</button></div><a class="move-link" href="moves.pdf" target="_blank" rel="noopener">Move list ↗</a></div>
  <div id="keylist" class="keylist"></div><div id="gamepad-setup" hidden></div></section>
 </main>
-<footer id="cartridge-tools"><div><p id="storage-note" role="status"></p><button id="eject-rom" type="button" class="cartridge-link">Eject cartridge</button></div><p><a href="../">Project home</a> · <a href="CREDITS.txt">Credits and licenses</a></p></footer><script id="asset-locations">window.duelAsset = path => {
-  const url = new URL(path, document.baseURI);
-  if (path.startsWith('assets/') && path.endsWith('.png') && window.DuelRelease?.fighterArt) {
-    url.searchParams.set('art', window.DuelRelease.fighterArt);
-  }
-  return url.href;
-};</script><script id="match-artwork">
+<footer id="cartridge-tools"><div><p id="storage-note" role="status"></p><button id="eject-rom" type="button" class="cartridge-link">Eject cartridge</button></div><p><a href="../">Project home</a> · <a href="CREDITS.txt">Credits and licenses</a></p></footer><script id="asset-locations">window.duelAsset = path => new URL(path, document.baseURI).href;</script><script id="match-artwork">
 if (new URLSearchParams(location.search).get('sprites') !== 'base') {
   document.getElementById('art-edition').hidden = false;
   let edition;
@@ -97,4 +91,4 @@ if (new URLSearchParams(location.search).get('sprites') !== 'base') {
     return edition;
   };
 }
-</script><script src="release.js"></script><script type="application/json" id="player-scripts">["cart.js", "roster.js", "native-voices-3d8c732ac3727b64.js", "runtime.js?v=8c55f2af285fb890", "pads.js", "game.js", "console.js", "tournament.js", "story.js", "pad-setup.js"]</script><script src="cartridge.js"></script></body></html>
+</script><script src="release.js"></script><script type="application/json" id="player-scripts">["cart.js", "roster.js", "native-voices-3d8c732ac3727b64.js", "runtime.js", "pads.js", "game.js", "console.js", "tournament.js", "story.js", "pad-setup.js"]</script><script src="cartridge.js"></script></body></html>
