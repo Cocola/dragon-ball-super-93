@@ -4,7 +4,7 @@ The static player runs the V23 mod against the player’s own French SNES cartri
 
 ## Run and contribute
 
-Serve the public player directory over HTTPS or loopback HTTP. It can sit at `/player/` or under a longer path. All game assets resolve relative to the player page. In a release checkout, run `python -m http.server 8000` from the directory above `player` and open `http://localhost:8000/player/`.
+Serve the public player directory over HTTPS or loopback HTTP. It can sit at `/player/` or under a longer path. All game assets resolve relative to the player page using canonical URLs without query strings. Publish the release as a complete directory so its scripts, artwork and patches stay together. In a release checkout, run `python -m http.server 8000` from the directory above `player` and open `http://localhost:8000/player/`.
 
 Choose an unmodified French copy of *Dragon Ball Z: La Légende Saien*. Both `.sfc` and `.smc` are accepted. A 512-byte copier header is removed before verification. The normalized 2,097,152-byte image has SHA-256 `dd920a8f29dde8712a246a56d28ac0825d15c041d7f77f97dbeb37680751ce68`.
 

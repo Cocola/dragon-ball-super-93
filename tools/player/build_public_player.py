@@ -204,7 +204,7 @@ def build(player, base):
     output['style.css'] = runtime_stylesheet(source('style.css')).encode()
     copies = {
         'tournament.css', 'pad-setup.css',
-        'assets/hd-combat.json', 'assets/fighters.pack', 'assets/opening.png',
+        'assets/hd-combat.json', 'assets/fighters.pack', 'assets/opening.png', 'assets/vs-mark.png',
         'engine/snes9x.wasm', 'engine/snes9x.js', 'engine/duel-core.js', 'engine/quick-start.js', 'engine/NOTICE.txt',
         'assets/barlowcondensed-license.txt', 'assets/dmsans-license.txt',
     }
