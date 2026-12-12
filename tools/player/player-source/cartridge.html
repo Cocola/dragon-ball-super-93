@@ -1,0 +1,23 @@
+<section id="cartridge-gate" aria-labelledby="cartridge-heading">
+ <div class="cartridge-nav"><a href="../">Dragon Ball Super 93</a></div>
+ <div class="cartridge-panel">
+  <div class="cartridge-match" aria-hidden="true">
+   <img class="cartridge-beast" src="assets/beast.png" alt="">
+   <img class="cartridge-vegeta" src="assets/blue.png" alt="">
+  </div>
+  <div class="cartridge-setup">
+   <h1 id="cartridge-heading">Load your cartridge</h1>
+   <p>Choose your copy of the French SNES game <i>Dragon Ball Z: La Légende Saien</i>. Your file stays on this device.</p>
+   <label id="remember-row"><input type="checkbox" id="remember-rom"> Remember this cartridge on this device</label>
+   <div class="cartridge-actions">
+    <button id="use-saved" type="button" class="cartridge-primary" hidden>Play with saved cartridge</button>
+    <label class="cartridge-picker"><input id="choose-rom" type="file" accept=".sfc,.smc,application/octet-stream"><span>Choose cartridge file</span></label>
+   </div>
+   <p class="cartridge-formats">French SNES cartridge image · .sfc or .smc</p>
+   <p id="cartridge-status" role="status" aria-live="polite"></p>
+   <button id="forget-saved" type="button" class="cartridge-link" hidden>Forget saved cartridge</button>
+   <button id="reload-cartridge" type="button" class="cartridge-link" hidden>Reload player</button>
+   <noscript><p>Enable JavaScript to run the emulator in your browser.</p></noscript>
+  </div>
+ </div>
+</section>

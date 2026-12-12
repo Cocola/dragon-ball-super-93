@@ -1,0 +1,52 @@
+body[data-cartridge=required] > :is(.mast, #game, #cartridge-tools) { display:none }
+body[data-cartridge=ready] > #cartridge-gate { display:none }
+#cartridge-gate {
+  min-height:100svh; padding:0 clamp(16px,5vw,74px) 2.5rem;
+  background:#101217; color:#f8f2e9;
+}
+.cartridge-nav { max-width:1100px; margin:auto; padding:1.75rem 0 }
+.cartridge-nav a { font:800 1.65rem/.95 var(--display); text-transform:uppercase; color:var(--gold) }
+.cartridge-panel {
+  width:min(100%,980px); margin:clamp(20px,7vw,100px) auto 0;
+  border:1px solid #49454d; background:#1b1d22; display:grid;
+  grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);
+}
+.cartridge-match {
+  --pixel: clamp(1.35px, .45cqw, 2.2px);
+  --ground: 11%;
+  position:relative; isolation:isolate; overflow:hidden; min-height:300px;container-type:inline-size;
+  background:#123437 url(assets/void.png) center 80% / cover no-repeat;
+  image-rendering:pixelated;
+}
+.cartridge-match img { position:absolute; height:auto; image-rendering:pixelated }
+/* The ROM previews have different canvas padding. Use the same pixel scale
+   for both and place their lowest painted boot pixel on a shared baseline. */
+.cartridge-beast { left:28%; width:calc(33 * var(--pixel)); bottom:var(--ground); transform:translateX(-50%) }
+.cartridge-vegeta { left:72%; width:calc(104 * var(--pixel)); bottom:calc(var(--ground) - 5 * var(--pixel)); transform:translateX(-50%) scaleX(-1) }
+.cartridge-setup { padding:clamp(24px,4.5vw,65px); align-self:center }
+.cartridge-setup h1 { font-size:clamp(2.6rem,6vw,4.7rem); line-height:.97; margin:0 0 1.1rem; text-wrap:balance }
+.cartridge-setup p { font:400 1rem/1.6 var(--body) }
+#remember-row { display:flex;align-items:flex-start;gap:.55rem;font:400 .94rem/1.45 var(--body);margin:1.4rem 0 .95rem }
+#remember-rom { accent-color:var(--gold); width:1.05rem; height:1.05rem; margin:.16rem 0 0; flex:none }
+.cartridge-actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:.75rem }
+.cartridge-picker, .cartridge-primary {
+  display:inline-flex; align-items:center; justify-content:center; min-height:48px; border:1px solid var(--gold); border-radius:3px;
+  padding:.63rem 1rem; font:700 1.1rem/1.2 var(--display); background:var(--gold); color:#201919; cursor:pointer;
+}
+.cartridge-picker { position:relative; overflow:hidden }
+.cartridge-picker input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }
+.cartridge-picker:focus-within { outline:2px solid #fff; outline-offset:3px }
+.cartridge-picker:has(input:disabled) { opacity:.55; cursor:progress }
+.cartridge-picker input:disabled { cursor:progress }
+#use-saved:not([hidden]) + .cartridge-picker { background:transparent; color:#f8f2e9; border-color:#797a80 }
+.cartridge-setup .cartridge-formats { margin:.6rem 0; font-size:.86rem;color:#c5c4c6 }
+#cartridge-status { min-height:1.5rem; font-size:.94rem;color:#f5ca85 }
+.cartridge-link { background:transparent; color:inherit; border:0; padding:.25rem 0; font:400 .95rem/1.4 var(--body); text-decoration:underline; text-underline-offset:.2rem }
+#cartridge-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; margin:0 auto 2rem; padding:0 clamp(16px,4.2vw,60px); max-width:1280px }
+#cartridge-tools p { font-size:.9rem; color:var(--dim) }
+#cartridge-tools a { text-decoration:underline; text-underline-offset:.2rem }
+@media(max-width:700px) {
+  .cartridge-panel {grid-template-columns:1fr;margin:0 auto}
+  .cartridge-match { --pixel:clamp(1.05px,.36cqw,1.8px);--ground:8%;min-height:0;height:clamp(125px,38vw,228px);background-position:center 73% }
+  .cartridge-setup { padding:clamp(20px,5vw,34px) }
+}

@@ -1,0 +1,52 @@
+#gamepad-setup {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+#gamepad-setup p { color: var(--dim); }
+#gamepad-setup .pad-status:empty { display: none; }
+.pad-devices, .pad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.pad-status + .pad-devices { margin-top: 8px; }
+.pad-devices label { color: var(--cream); }
+#gamepad-setup select, #gamepad-setup button {
+  min-width: 0;
+  min-height: 34px;
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid #47474f;
+  border-radius: 3px;
+  background: #292a31;
+  color: var(--cream);
+  font: inherit;
+}
+#gamepad-setup select { width: min(27em, 100%); text-overflow: ellipsis; }
+#gamepad-setup select:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+#gamepad-setup .pad-primary { color: #221b12; border-color: var(--gold); background: var(--gold); font-weight: 700; }
+#gamepad-setup button:disabled { cursor: default; }
+.pad-wizard { margin-top: 12px; }
+.pad-wizard .pad-count { margin-inline-end: 8px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.pad-count:empty { display: none; }
+.pad-wizard h3 { display: inline; margin: 0; font: 700 20px/1.2 var(--display); }
+.pad-wizard .pad-hint { margin: 3px 0 9px; }
+.pad-bindings { margin-top: 12px; }
+.pad-bindings dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 6px 16px;
+  margin: 0 0 8px;
+}
+.pad-bindings dl div { display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; }
+.pad-bindings dt { font-weight: 700; }
+.pad-bindings dd { margin: 0; color: var(--dim); }
+#controls:has(#gamepad-setup:not([hidden]):is([data-layout="custom"], [data-layout="unmapped"], [data-layout="setup"])) #keylist { display: none; }
+@media (max-width: 550px) {
+  .pad-devices label { width: 100%; }
+  #gamepad-setup select { width: 100%; }
+  #gamepad-setup button { min-height: 40px; }
+}

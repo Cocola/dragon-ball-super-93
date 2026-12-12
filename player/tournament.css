@@ -1,0 +1,15 @@
+#tournament-panel{position:absolute;inset:0;z-index:3;overflow:auto;align-content:safe center;padding:clamp(8px,2.4vw,25px);text-align:center;background:#090914;color:#f8f1db;font-family:var(--console-font,ui-monospace),monospace}
+#tournament-panel:not([hidden]){display:grid;justify-items:center;gap:clamp(3px,.8vw,10px)}
+#tournament-panel h2{color:#ffd868;text-shadow:2px 2px #76391f;margin:0;font:normal clamp(15px,2.4vw,27px)/1.3 var(--console-font,ui-monospace),monospace;letter-spacing:.045em}
+#tournament-panel h3{margin:0;color:#a8c6ff;font-size:clamp(8px,1.3vw,15px)}
+#tournament-panel p{margin:0;font-size:clamp(10px,1.7vw,16px)}
+#tournament-panel button{font:700 clamp(10px,1.4vw,16px)/1.35 var(--console-font,ui-monospace),monospace;background:#202844;color:#fff4d8;border:1px solid #7280aa;padding:.38em .66em;cursor:pointer}
+#tournament-panel button:focus-visible,#tournament-panel button:hover{outline:2px solid #ffe074;color:#ffe074}
+.cup-fighters{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;width:min(100%,36rem)}
+.cup-fighters button{display:flex;align-items:center;text-align:left;gap:4px;min-width:0}
+.cup-fighters img{width:clamp(21px,4.2vw,45px);height:clamp(21px,4.2vw,45px);object-fit:contain;image-rendering:pixelated}
+.cup-bracket{display:flex;gap:clamp(3px,.8vw,12px);width:100%;margin:4px 0}
+.cup-round{flex:1;min-width:0;display:grid;grid-template-rows:auto;grid-auto-rows:1fr;gap:2px}
+.cup-round span{align-self:center;display:block;padding:2px 0;border-bottom:1px solid #505588;font-size:clamp(8px,1.35vw,15px)}
+.cup-round .cup-player{color:#ffdc76;font-weight:bold}.cup-round .cup-out{color:#9e9eb5}
+.cup-actions{display:flex;gap:9px}
