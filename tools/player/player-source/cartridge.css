@@ -1,52 +1,71 @@
 body[data-cartridge=required] > :is(.mast, #game, #cartridge-tools) { display:none }
 body[data-cartridge=ready] > #cartridge-gate { display:none }
 #cartridge-gate {
-  min-height:100svh; padding:0 clamp(16px,5vw,74px) 2.5rem;
-  background:#101217; color:#f8f2e9;
+  --gate-paper:#f5f0e5; --gate-ink:#201e1a; --gate-red:#c93721;
+  color-scheme:light; min-height:100svh; padding:0 clamp(16px,5vw,74px) 2.5rem;
+  background:var(--gate-paper); color:var(--gate-ink);
 }
-.cartridge-nav { max-width:1100px; margin:auto; padding:1.75rem 0 }
-.cartridge-nav a { font:800 1.65rem/.95 var(--display); text-transform:uppercase; color:var(--gold) }
+.cartridge-nav {
+  max-width:1100px; min-height:4.65rem; margin:auto; padding-block:.65rem; border-bottom:2px solid var(--gate-ink);
+  display:flex; justify-content:space-between; align-items:center; gap:1rem;
+}
+.cartridge-nav a {
+  display:inline-flex; gap:.045em; align-items:center; min-height:44px; font:italic 800 2.3rem/.95 var(--display);
+  text-transform:uppercase; letter-spacing:-.055em; color:var(--gate-ink); text-decoration:none;
+}
+.cartridge-nav a::before {
+  content:""; width:1.55rem; height:.67rem; margin-right:.4rem;
+  background:repeating-linear-gradient(115deg,var(--gate-red) 0 4px,transparent 4px 7px);
+}
+.cartridge-nav a i { color:var(--gate-red); margin-inline:.025em }
+.cartridge-nav > span { font:700 .95rem/1.2 var(--display); text-transform:uppercase; letter-spacing:.075em }
 .cartridge-panel {
-  width:min(100%,980px); margin:clamp(20px,7vw,100px) auto 0;
-  border:1px solid #49454d; background:#1b1d22; display:grid;
-  grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);
+  width:min(100%,1030px); margin:clamp(2rem,6vw,5.5rem) auto 0;
+  display:grid; grid-template-columns:minmax(0, .98fr) minmax(0,1.02fr); border:2px solid var(--gate-ink);
+  box-shadow:.4rem .4rem 0 var(--gate-ink); background:#fffaf0;
 }
 .cartridge-match {
-  --pixel: clamp(1.35px, .45cqw, 2.2px);
-  --ground: 11%;
+  --pixel: clamp(1.35px, .45cqw, 2.2px); --ground:15%;
   position:relative; isolation:isolate; overflow:hidden; min-height:300px;container-type:inline-size;
   background:#123437 url(assets/void.png) center 80% / cover no-repeat;
   image-rendering:pixelated;
 }
 .cartridge-match img { position:absolute; height:auto; image-rendering:pixelated }
-/* The ROM previews have different canvas padding. Use the same pixel scale
-   for both and place their lowest painted boot pixel on a shared baseline. */
 .cartridge-beast { left:28%; width:calc(33 * var(--pixel)); bottom:var(--ground); transform:translateX(-50%) }
 .cartridge-vegeta { left:72%; width:calc(104 * var(--pixel)); bottom:calc(var(--ground) - 5 * var(--pixel)); transform:translateX(-50%) scaleX(-1) }
-.cartridge-setup { padding:clamp(24px,4.5vw,65px); align-self:center }
-.cartridge-setup h1 { font-size:clamp(2.6rem,6vw,4.7rem); line-height:.97; margin:0 0 1.1rem; text-wrap:balance }
+.cartridge-match strong {
+  position:absolute; bottom:0; left:0; right:0; padding:.46rem .8rem;
+  background:#201e1a; color:#f5f0e5; font:700 .91rem/1.2 var(--display); letter-spacing:.055em; text-transform:uppercase;
+}
+.cartridge-setup { padding:clamp(24px,4.1vw,65px); align-self:center }
+#cartridge-gate h1 { font:italic 800 clamp(2.85rem,5.1vw,5rem)/.9 var(--display); letter-spacing:-.04em; text-transform:uppercase; margin:0 0 1.1rem; text-wrap:balance }
 .cartridge-setup p { font:400 1rem/1.6 var(--body) }
 #remember-row { display:flex;align-items:flex-start;gap:.55rem;font:400 .94rem/1.45 var(--body);margin:1.4rem 0 .95rem }
-#remember-rom { accent-color:var(--gold); width:1.05rem; height:1.05rem; margin:.16rem 0 0; flex:none }
+#remember-rom { accent-color:var(--gate-red); width:1.05rem; height:1.05rem; margin:.16rem 0 0; flex:none }
 .cartridge-actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:.75rem }
 .cartridge-picker, .cartridge-primary {
-  display:inline-flex; align-items:center; justify-content:center; min-height:48px; border:1px solid var(--gold); border-radius:3px;
-  padding:.63rem 1rem; font:700 1.1rem/1.2 var(--display); background:var(--gold); color:#201919; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; min-height:48px; border:2px solid var(--gate-ink); border-radius:0;
+  padding:.63rem 1rem; font:700 1.1rem/1.2 var(--display); text-transform:uppercase; letter-spacing:.035em;
+  background:var(--gate-ink); color:var(--gate-paper); box-shadow:3px 3px 0 #f7663b; cursor:pointer;
 }
 .cartridge-picker { position:relative; overflow:hidden }
 .cartridge-picker input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }
-.cartridge-picker:focus-within { outline:2px solid #fff; outline-offset:3px }
+.cartridge-picker:hover, .cartridge-primary:hover { box-shadow:4px 4px 0 var(--gate-red) }
+.cartridge-picker:focus-within, #cartridge-gate :is(a,button,input):focus-visible { outline:3px solid #006481; outline-offset:3px }
 .cartridge-picker:has(input:disabled) { opacity:.55; cursor:progress }
 .cartridge-picker input:disabled { cursor:progress }
-#use-saved:not([hidden]) + .cartridge-picker { background:transparent; color:#f8f2e9; border-color:#797a80 }
-.cartridge-setup .cartridge-formats { margin:.6rem 0; font-size:.86rem;color:#c5c4c6 }
-#cartridge-status { min-height:1.5rem; font-size:.94rem;color:#f5ca85 }
+#use-saved:not([hidden]) + .cartridge-picker { background:transparent; color:var(--gate-ink); box-shadow:none }
+.cartridge-setup .cartridge-formats { margin:.75rem 0 .2rem; font-size:.86rem;color:#565249 }
+#cartridge-status { font-size:.94rem;color:#872d1c }
+#cartridge-status:not(:empty) { margin-top:.7rem }
 .cartridge-link { background:transparent; color:inherit; border:0; padding:.25rem 0; font:400 .95rem/1.4 var(--body); text-decoration:underline; text-underline-offset:.2rem }
 #cartridge-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; margin:0 auto 2rem; padding:0 clamp(16px,4.2vw,60px); max-width:1280px }
 #cartridge-tools p { font-size:.9rem; color:var(--dim) }
 #cartridge-tools a { text-decoration:underline; text-underline-offset:.2rem }
 @media(max-width:700px) {
-  .cartridge-panel {grid-template-columns:1fr;margin:0 auto}
-  .cartridge-match { --pixel:clamp(1.05px,.36cqw,1.8px);--ground:8%;min-height:0;height:clamp(125px,38vw,228px);background-position:center 73% }
+  .cartridge-nav { min-height:3.6rem }
+  .cartridge-nav a { font-size:1.9rem }
+  .cartridge-panel {grid-template-columns:1fr;margin:1.5rem auto 0}
+  .cartridge-match { --pixel:clamp(1.05px,.36cqw,1.8px);--ground:21%;min-height:0;height:clamp(142px,43vw,228px);background-position:center 73% }
   .cartridge-setup { padding:clamp(20px,5vw,34px) }
 }
