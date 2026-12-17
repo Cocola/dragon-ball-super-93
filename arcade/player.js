@@ -9,6 +9,8 @@
   const overlay=byId('overlay'), message=byId('message'), play=byId('play'), pause=byId('pause');
   const picker=byId('picker'), help=byId('help'), choices=Array.from(document.querySelectorAll('.choice'));
   const pad=byId('pad'), stick=byId('stick'), directionButtons=[...stick.children];
+  const shortLandscape=matchMedia('(orientation:landscape) and (max-height:520px)');
+  let compact=false;
   const touchCapable = () => matchMedia('(any-pointer:coarse)').matches || navigator.maxTouchPoints > 0;
   let mode='home', match, background, muted=false, cpu=true, stage=0, selected=[0,1], loading=0;
   let lastTime=0, debt=0, previousStart=false, pending=[0,0], controlPage=0;
@@ -121,6 +123,7 @@
       background=scene;
       audio.cue('start');
       state('playing');
+      fitPhone();
       if(document.hidden) suspend();
     } catch (error) {
       if(ticket===loading) state('error','Couldn’t load the match');
@@ -151,7 +154,18 @@
     document.body.classList.toggle('immersive',enabled);
     icon('expand',enabled?'shrink':'expand',enabled?'Exit full screen':'Full screen');
   }
+  function fitPhone() {
+    if (compact && !shortLandscape.matches) {
+      full(false);
+      compact=false;
+    } else if (shortLandscape.matches && !pad.hidden && !shell.classList.contains('full')) {
+      full(true);
+      compact=true;
+    }
+  }
+  shortLandscape.addEventListener('change',fitPhone);
   async function fullscreen() {
+    compact=false;
     const wasFull=shell.classList.contains('full');
     full(!wasFull);
     try {
@@ -160,6 +174,9 @@
     } catch { /* The same fixed layout works in iOS and embedded browsers. */ }
   }
   byId('expand').onclick=fullscreen;
+  byId('toolbar').addEventListener('click',e=>{
+    if(mode==='playing' && e.detail>0)canvas.focus({preventScroll:true});
+  });
   document.addEventListener('fullscreenchange',()=>full(document.fullscreenElement===shell));
   byId('return').onclick=async()=>{
     if(shell.classList.contains('full')) await fullscreen();
@@ -206,7 +223,11 @@
   choices.forEach((button,i)=>button.onclick=()=>openPicker(i));
   for (const dialog of [picker,help]) {
     dialog.querySelector('.close').onclick=()=>dialog.close();
-    dialog.onclick=e=>{ if(e.target===dialog && !dialog.matches(':hover')) dialog.close(); };
+    dialog.onclick=e=>{
+      if(e.target!==dialog)return;
+      const rect=dialog.getBoundingClientRect();
+      if(e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom) dialog.close();
+    };
   }
   byId('tips').onclick=()=>{
     suspend();
@@ -249,7 +270,9 @@
   pad.addEventListener('contextmenu',e=>e.preventDefault());
   window.addEventListener('blur',suspend);
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) suspend(); });
-  document.addEventListener('keyup',e=>keysDown.delete(e.code));
+  // Match printed letters even on keyboards with a non-US layout.
+  const keyName=e=>/^[a-z]$/i.test(e.key) ? 'Key'+e.key.toUpperCase() : e.code;
+  document.addEventListener('keyup',e=>keysDown.delete(keyName(e)));
   document.addEventListener('keydown',e=>{
     if(picker.open || help.open || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.code==='Escape') {
@@ -261,11 +284,12 @@
     const ui=e.target.closest('button,a');
     if(e.code==='Enter' && !ui) {e.preventDefault();if(!e.repeat)toggle();return;}
     if(mode!=='playing' || (ui && e.code==='Space'))return;
+    const binding=keyName(e);
     for(let i=0;i<2;i++) {
-      if((!i || !cpu) && keyboard[i][e.code]) {
+      if((!i || !cpu) && keyboard[i][binding]) {
         e.preventDefault();
         if(!e.repeat) {
-          keysDown.add(e.code);pending[i]|=keyboard[i][e.code];
+          keysDown.add(binding);pending[i]|=keyboard[i][binding];
           if(ui)canvas.focus({preventScroll:true});
         }
       }

@@ -81,12 +81,12 @@ h2,#tips {display:flex;align-items:center;gap:.6rem}
 h2 svg,#tips svg {color:var(--gold);width:1.53rem;height:1.53rem}
 .switch {display:flex;gap:.15rem;background:#0e111e;border-radius:.53rem;padding:.24rem;border:1px solid #34394f}
 .switch button {display:flex;align-items:center;justify-content:center;border-radius:.35rem;padding:.42rem .85rem;min-height:2rem;color:#b9bfd4;font-weight:700;font-size:.89rem}
-#devices button {flex:1}
-#devices button:last-child {flex:0 0 21%;padding-inline:.4rem}
+#devices button {flex:1;white-space:nowrap}
+#devices button:last-child {flex:0 0 21%;padding-inline:.35rem}
 .switch button:hover {color:white}
 .switch button[aria-pressed=true] {background:#353c57;color:#fff;box-shadow:0 1px 3px #05061361}
 #bindings {flex:1;display:grid;grid-auto-rows:1fr}
-#bindings>div {display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:2.15rem}
+#bindings>div {display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:1.9rem}
 #bindings>div+div {border-top:1px solid #ffffff0f}
 dt {color:#e2e4f0;font-size:.96rem}
 dd {display:flex;align-items:center;gap:.28rem;font-size:.85rem;color:var(--dim)}
@@ -146,6 +146,10 @@ body:has(dialog[open]) {overflow:hidden}
 #stick {background:radial-gradient(circle,#242940 43%,#0c0e1c 45%,transparent 72%)}
 #stick button,#stick::before {position:absolute;display:grid;place-items:center;width:var(--unit);height:var(--unit);background:#444c6b;border-radius:.52rem;color:#e2e5f4}
 #stick::before {content:"";top:33.33%;left:33.33%;transform:scale(1.2);border-radius:0}
+#stick button::after {content:"";width:36%;height:28%;background:#e8eaf5;clip-path:polygon(0 100%,50% 0,100% 100%)}
+#stick [data-dir=down]::after {transform:rotate(180deg)}
+#stick [data-dir=left]::after {transform:rotate(-90deg)}
+#stick [data-dir=right]::after {transform:rotate(90deg)}
 #stick [data-dir=up] {left:33.33%;top:0}
 #stick [data-dir=down] {left:33.33%;bottom:0}
 #stick [data-dir=left] {left:0;top:33.33%}
@@ -160,10 +164,14 @@ body.immersive {overflow:hidden}
 #console.full #screen {width:min(100vw,(100dvh - var(--bar))*16/9);flex:none}
 #console.full #toolbar {width:min(100%,75rem);min-height:var(--bar);flex:none}
 #console.full #pad {width:min(100%,36rem)}
+@media(min-width:64.01rem) and (max-width:69rem) {
+  #controls {gap:.56rem;padding:.86rem}
+  #bindings>div {min-height:1.8rem}
+}
 @media(max-width:72rem) {
   main {column-gap:1.1rem}
   #controls {padding:1rem;gap:.72rem}
-  #bindings>div {min-height:2rem}
+  #bindings>div {min-height:1.9rem}
   .choice {gap:.75rem;padding-inline:.7rem}
   .choice img {height:4.8rem;width:4.8rem}
   .choice:before {width:6.5rem}
@@ -224,6 +232,10 @@ body.immersive {overflow:hidden}
   .choice:before {width:clamp(3.3rem,15vw,5.5rem)}
   #controls {padding:.93rem;gap:.9rem .25rem}
   #bindings {display:grid;grid-template-columns:auto;gap:.35rem}
+  #devices button {padding-inline:.46rem}
+  #devices button:last-child {flex:0 0 2.4rem}
+  .choice>span {min-width:0}
+  .choice>span>span {overflow-wrap:break-word}
   dialog {padding:.95rem}
   #options {gap:.45rem;grid-template-columns:repeat(2,1fr)}
   #options button {font-size:.92rem;padding:.45rem .25rem}
@@ -239,6 +251,9 @@ body.immersive {overflow:hidden}
   .choice:not(:last-child) {padding-inline:.3rem}
   .choice:not(:last-child) svg {display:none}
   #controls {padding:.8rem .58rem}
+  #devices button {padding-inline:.32rem}
+  #devices button:last-child {flex-basis:2rem}
+  #devices svg {width:1.12rem}
   #devices button,#modes button {padding-inline:.48rem}
   #pad .face button {font-size:.76rem}
 }
@@ -253,12 +268,22 @@ body.immersive {overflow:hidden}
   #console.full:has(#pad:not([hidden])) {--bar:2.85rem}
   #console.full:has(#pad:not([hidden])) #screen {width:min(66vw,(100dvh - var(--bar))*16/9)}
   #console.full #pad {position:absolute;inset:0 0 var(--bar);width:100%;max-width:none;--unit:min(5.2vw,16dvh);background:none;pointer-events:none;padding:0}
-  #console.full .shoulders {position:absolute;inset:5% .6vw auto;display:grid;grid-template-columns:15vw auto 7.3vw 7.3vw;gap:.5vw}
+  #console.full .shoulders {position:absolute;inset:5% .6vw auto;display:grid;grid-template-columns:15vw 1fr 7.4vw 7.4vw;justify-content:stretch;gap:.5vw}
   #console.full .shoulders button {pointer-events:auto;font-size:clamp(.75rem,1.5vw,1rem);padding:.69rem 0}
   #console.full .shoulders button:nth-child(2) {grid-column:3}
   #console.full .lower {position:absolute;inset:auto .55vw 8%}
   #console.full .lower>div {pointer-events:auto}
   #console.full .face button {font-size:clamp(.72rem,1.5vw,.95rem)}
   #console.full #toolbar {padding-inline:max(1rem,env(safe-area-inset-left))}
+}
+@media(max-width:21rem) {
+  #controls {grid-template-columns:auto}
+  #controls h2 {justify-self:start}
+  #devices {grid-column:1/-1}
+  #devices button {padding-inline:.8rem}
+  #devices button:last-child {flex-basis:3rem}
+  #modes button {padding-inline:.34rem}
+  #setup-title {font-size:1.2rem}
+  #title {max-width:45%;line-height:.96}
 }
 @media (prefers-reduced-motion:reduce) {*,*::before,*::after {transition:none!important}}
