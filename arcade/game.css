@@ -286,4 +286,12 @@ body.immersive {overflow:hidden}
   #setup-title {font-size:1.2rem}
   #title {max-width:45%;line-height:.96}
 }
+/* Keep the start button in view when a phone is already sideways at launch. */
+@media (orientation:landscape) and (max-height:520px) and (max-width:64rem) {
+  .top {min-height:3.1rem}
+  main {margin-top:.6rem;gap:1rem}
+  #console:not(.full) {width:min(100%,max(18rem,calc((100dvh - 4.2rem)*16/9)));justify-self:center}
+  #hint {display:none}
+  #overlay.start {padding-bottom:7cqw}
+}
 @media (prefers-reduced-motion:reduce) {*,*::before,*::after {transition:none!important}}
