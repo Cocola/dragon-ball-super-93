@@ -162,6 +162,33 @@ svg.cross {width:86%;height:86%;left:7%;top:7%;filter:drop-shadow(0 2px 1px #282
   }
 }
 
+/* The pitch separates even the corners of adjacent square touch targets. */
+@media (orientation:landscape) {
+  :is(#console.full[data-touch=true],#expanded-game,#stage:fullscreen) .pad-face {
+    --target:clamp(44px,30cqw,60px);
+    --pitch:calc(var(--target) + 3px);
+  }
+  :is(#console.full[data-touch=true],#expanded-game,#stage:fullscreen) .pad-face .pad-key {
+    width:var(--target);height:var(--target);border-radius:0;
+    font-size:clamp(16px,12cqw,22px);color:white;
+  }
+  :is(#console.full[data-touch=true],#expanded-game,#stage:fullscreen) .pad-face .pad-key::before {width:91%;height:91%}
+  :is(#console.full[data-touch=true],#expanded-game,#stage:fullscreen) .pad-face .pad-key span {inset:0;display:grid;place-items:center;text-shadow:0 1px 2px #0006}
+  :is(#console.full[data-touch=true],#expanded-game,#stage:fullscreen) .pad-face .pad-key:is(.held,:active) span {translate:0 .8cqw}
+  :is(#console.full[data-touch=true],#expanded-game,#stage:fullscreen) .pad-face .key-x {top:calc(50% - var(--pitch))}
+  :is(#console.full[data-touch=true],#expanded-game,#stage:fullscreen) .pad-face .key-b {top:calc(50% + var(--pitch));color:#45300a}
+  :is(#console.full[data-touch=true],#expanded-game,#stage:fullscreen) .pad-face .key-b span {text-shadow:0 1px #ffef9a}
+  :is(#console.full[data-touch=true],#expanded-game,#stage:fullscreen) .pad-face .key-y {left:calc(50% - var(--pitch))}
+  :is(#console.full[data-touch=true],#expanded-game,#stage:fullscreen) .pad-face .key-a {left:calc(50% + var(--pitch))}
+  :is(#console.full[data-touch=true],#expanded-game,#stage:fullscreen) .pad-face .pad-rail {
+    --socket:calc(var(--target) + 4px);
+    width:calc(var(--socket) + var(--pitch)*1.4142);height:var(--socket);
+    transform:translate(-50%,-50%) rotate(-45deg);
+    inset:calc(50% - var(--pitch)/2) auto auto calc(50% - var(--pitch)/2);
+  }
+  :is(#console.full[data-touch=true],#expanded-game,#stage:fullscreen) .pad-face .pad-rail:nth-child(2) {top:calc(50% + var(--pitch)/2);left:calc(50% + var(--pitch)/2)}
+}
+
 /* The cartridge player draws its native menus and uses its own SNES bit masks. */
 #touch-pad {display:none;color:var(--pad-white)}
 @media (any-pointer:coarse) {
@@ -184,17 +211,17 @@ svg.cross {width:86%;height:86%;left:7%;top:7%;filter:drop-shadow(0 2px 1px #282
 }
 @media (any-pointer:coarse) and (orientation:landscape) {
   :is(#expanded-game,#stage:fullscreen):has(#touch-pad:not([hidden])) {
-    --grip-size:min(19vw,43dvh);
+    --grip-size:clamp(140px,min(19vw,43dvh),210px);
     --pad-area:0px;
     background:var(--pad-plastic);box-shadow:var(--pad-rim);
   }
   #expanded-game:has(#touch-pad:not([hidden])) #stage,
   #stage:fullscreen:has(#touch-pad:not([hidden])) canvas {box-shadow:var(--pad-bezel)}
   #stage:fullscreen:has(#touch-pad:not([hidden])) canvas {
-    width:min(57vw,calc(100dvh * var(--screen-aspect)));
-    height:min(calc(57vw / var(--screen-aspect)),100dvh);
+    width:min(57vw,calc(100vw - 2*var(--grip-size) - 4vw),calc(100dvh * var(--screen-aspect)));
+    height:min(calc(min(57vw,96vw - 2*var(--grip-size)) / var(--screen-aspect)),100dvh);
   }
-  #expanded-game:has(#touch-pad:not([hidden])) .expanded-viewport {width:57vw;justify-self:center}
+  #expanded-game:has(#touch-pad:not([hidden])) .expanded-viewport {width:min(57vw,96vw - 2*var(--grip-size));justify-self:center}
   :is(#expanded-game,#stage:fullscreen) #touch-pad:not([hidden]) {
     position:absolute;inset:0;background:transparent;pointer-events:none;padding:0;
   }
@@ -203,12 +230,12 @@ svg.cross {width:86%;height:86%;left:7%;top:7%;filter:drop-shadow(0 2px 1px #282
   }
   :is(#expanded-game,#stage:fullscreen) #touch-pad :is(.shell-art,.pad-print,.pad-legend) {display:none}
   :is(#expanded-game,#stage:fullscreen) #touch-pad :is(.touch-dpad,.pad-face,.pad-menu,.pad-shoulder,button) {pointer-events:auto}
-  :is(#expanded-game,#stage:fullscreen) #touch-pad :is(.touch-dpad,.pad-face) {top:50%;width:var(--grip-size);transform:translateY(-42%)}
+  :is(#expanded-game,#stage:fullscreen) #touch-pad :is(.touch-dpad,.pad-face) {top:calc(50% - 44px);width:var(--grip-size);transform:translateY(-50%)}
   :is(#expanded-game,#stage:fullscreen) #touch-pad :is(.touch-dpad,.shoulder-l,.pad-menu) {left:1vw}
   :is(#expanded-game,#stage:fullscreen) #touch-pad :is(.pad-face,.shoulder-r) {right:1vw}
-  :is(#expanded-game,#stage:fullscreen) #touch-pad .pad-menu {top:auto;bottom:2%;height:17%;width:var(--grip-size)}
+  :is(#expanded-game,#stage:fullscreen) #touch-pad .pad-menu {top:auto;bottom:4px;height:46px;width:var(--grip-size)}
   :is(#expanded-game,#stage:fullscreen) #touch-pad .pad-menu span {font-size:.77rem;color:var(--ink-pad)}
-  :is(#expanded-game,#stage:fullscreen) #touch-pad .pad-shoulder {top:17%;height:11%;width:var(--grip-size);background:linear-gradient(#f4f4f7,#c9cbd1);border:1px solid #989ba4;box-shadow:inset 0 1px #fff,0 2px #83858f;padding:0;place-items:center;font-size:1rem}
+  :is(#expanded-game,#stage:fullscreen) #touch-pad .pad-shoulder {top:auto;bottom:55px;height:44px;width:var(--grip-size);background:linear-gradient(#f4f4f7,#c9cbd1);border:1px solid #989ba4;box-shadow:inset 0 1px #fff,0 2px #83858f;padding:0;place-items:center;font-size:1rem}
   :is(#expanded-game,#stage:fullscreen) #touch-pad .pad-shoulder::before {display:none}
-  :is(#expanded-game,#stage:fullscreen) #touch-pad .pad-charge {position:absolute;inset:auto 1vw 3% auto;width:var(--grip-size);max-width:none;transform:none;height:13%}
+  :is(#expanded-game,#stage:fullscreen) #touch-pad .pad-charge {position:absolute;inset:auto 1vw 5px auto;width:var(--grip-size);max-width:none;transform:none;height:44px}
 }

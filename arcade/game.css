@@ -304,7 +304,8 @@ body.immersive {overflow:hidden}
 }
 @media (orientation:landscape) {
   #console.full[data-touch=true] {
-    --bar:3.25rem;--wing:min(18vw,41dvh);--grip-size:calc(var(--wing) - .55rem);
+    --bar:58px;--grip-size:clamp(140px,min(18vw,45dvh),210px);--wing:calc(var(--grip-size) + 8px);
+    --lower-row:clamp(48px,13dvh,60px);--bottom:max(14px,env(safe-area-inset-bottom),5dvh);
     --safe:max(.45rem,env(safe-area-inset-left),env(safe-area-inset-right));
     background:var(--pad-plastic);box-shadow:var(--pad-rim);
   }
@@ -314,21 +315,26 @@ body.immersive {overflow:hidden}
   #console.full[data-touch=true] #toolbar h1 {font-size:clamp(1rem,2.55vw,1.52rem);color:#383a44;text-shadow:0 1px #fff9}
   #console.full[data-touch=true] #toolbar em {color:var(--accent)}
   #console.full[data-touch=true] #toolbar button {
-    width:2.25rem;height:2.25rem;color:#383a44;
+    width:44px;height:44px;color:#383a44;
     background:linear-gradient(#eeeff1,#cfd1d7);border:1px solid #989ba4;box-shadow:var(--cap);
   }
   #console.full[data-touch=true] #toolbar button:active {box-shadow:var(--groove)}
   /* The two rows need a definite height once the centred pad leaves the grid. */
-  #console.full #pad {position:absolute;inset:0 0 auto;width:100%;height:calc(100% - var(--bar));pointer-events:none;padding:0}
+  #console.full #pad {position:absolute;inset:0 0 auto;width:100%;height:calc(100% - var(--bottom));pointer-events:none;padding:0}
   #console.full .pad-body {position:absolute;inset:0;aspect-ratio:auto;filter:none}
   #console.full .shell-art,#console.full .pad-print,#console.full .pad-menu,#console.full .pad-legend {display:none}
-  #console.full .touch-dpad,#console.full .pad-face {top:55%;transform:translateY(-42%);width:var(--grip-size);pointer-events:auto}
+  #console.full .touch-dpad,#console.full .pad-face {top:calc((100% - var(--lower-row)) * .56);transform:translateY(-50%);width:var(--grip-size);pointer-events:auto}
   #console.full .touch-dpad {left:var(--safe)}
+  #console.full .touch-dpad [data-dir] {width:33%;height:33%;border-radius:0}
+  #console.full [data-dir=left] {left:0;top:33.5%}
+  #console.full [data-dir=right] {right:0;top:33.5%}
+  #console.full [data-dir=up] {top:0;left:33.5%}
+  #console.full [data-dir=down] {bottom:0;left:33.5%}
   #console.full .pad-face {right:var(--safe)}
   #console.full .pad-shortcuts {position:absolute;inset:0;pointer-events:none;margin:0}
   #console.full .pad-shoulder,#console.full .pad-shortcuts button {
-    pointer-events:auto;position:absolute;display:grid;place-items:center;top:11%;
-    width:calc(var(--grip-size)*.48);height:clamp(2rem,13dvh,3rem);min-width:0;
+    pointer-events:auto;position:absolute;display:grid;place-items:center;top:auto;bottom:0;
+    width:calc(var(--grip-size)*.48);height:var(--lower-row);min-width:44px;
     font-size:clamp(.82rem,1.8vw,1.12rem);padding:0;border-radius:.72rem;
     color:#353740;background:linear-gradient(#f4f4f7,#c9cbd1);border:1px solid #989ba4;box-shadow:var(--cap);
   }
@@ -338,6 +344,10 @@ body.immersive {overflow:hidden}
   #console.full .shoulder-r {right:var(--safe)}
   #console.full .pad-charge {left:calc(var(--safe) + var(--grip-size)*.52)}
   #console.full .pad-super {right:calc(var(--safe) + var(--grip-size)*.52)}
+}
+@media (orientation:landscape) and (max-width:760px) {
+  #console.full[data-touch=true] #toolbar h1 {display:none}
+  #console.full[data-touch=true] #toolbar {justify-content:center}
 }
 @media (orientation:landscape) and (max-height:520px) and (max-width:64rem) {
   .top {min-height:3.1rem}
