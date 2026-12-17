@@ -305,7 +305,8 @@ body.immersive {overflow:hidden}
 @media (orientation:landscape) {
   #console.full[data-touch=true] {--bar:2.85rem;--wing:min(18vw,41dvh);--safe:max(.45rem,env(safe-area-inset-left),env(safe-area-inset-right))}
   #console.full[data-touch=true] #monitor {width:min(calc(100vw - 2*var(--wing) - 2*var(--safe)),(100dvh - var(--bar))*16/9)}
-  #console.full #pad {position:absolute;inset:0 0 var(--bar);width:100%;pointer-events:none;padding:0}
+  /* The two rows need a definite height once the centred pad leaves the grid. */
+  #console.full #pad {position:absolute;inset:0 0 auto;width:100%;height:calc(100% - var(--bar));pointer-events:none;padding:0}
   #console.full .pad-body {position:absolute;inset:0;aspect-ratio:auto;filter:none}
   #console.full .shell-art,#console.full .pad-print,#console.full .pad-menu,#console.full .pad-legend {display:none}
   #console.full .touch-dpad,#console.full .pad-face {top:55%;transform:translateY(-42%);width:var(--wing);pointer-events:auto}
@@ -313,7 +314,7 @@ body.immersive {overflow:hidden}
   #console.full .pad-face {right:var(--safe);box-shadow:0 0 0 3px #cbced3,inset 0 2px 3px #393b42}
   #console.full .pad-shortcuts {position:absolute;inset:0;pointer-events:none;margin:0}
   #console.full .pad-shoulder,#console.full .pad-shortcuts button {
-    pointer-events:auto;position:absolute;display:grid;place-items:center;top:7%;
+    pointer-events:auto;position:absolute;display:grid;place-items:center;top:11%;
     width:calc(var(--wing)*.48);height:clamp(2rem,13dvh,3rem);min-width:0;
     font-size:clamp(.82rem,1.8vw,1.12rem);padding:0;border-radius:.72rem;
     color:#353740;background:linear-gradient(#f4f4f7,#c9cbd1);border:1px solid #989ba4;box-shadow:var(--cap);

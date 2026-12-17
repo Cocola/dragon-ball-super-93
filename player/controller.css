@@ -67,7 +67,7 @@ svg.cross {width:86%;height:86%;left:7%;top:7%;filter:drop-shadow(0 2px 1px #282
 [data-controller] .touch-dpad:has(.held) .cross {filter:drop-shadow(0 .5px .5px #282a3280)}
 .pad-print {
   position:absolute;display:flex;align-items:center;justify-content:center;gap:1.35cqw;
-  width:33%;left:31.3%;top:18.3%;color:#555762;pointer-events:none;
+  width:33%;left:30.3%;top:18.3%;color:#555762;pointer-events:none;
   text-shadow:0 1px 0 #ffffff9e;transform:skewX(-3deg);
 }
 .pad-print b {display:block;font:italic 800 5.3cqw/.91 var(--pad-type);letter-spacing:-.03em;white-space:nowrap}
@@ -80,7 +80,7 @@ svg.cross {width:86%;height:86%;left:7%;top:7%;filter:drop-shadow(0 2px 1px #282
 .pad-mark i:nth-child(2) {transform:rotate(90deg)}
 .pad-mark i:nth-child(3) {transform:rotate(-90deg)}
 .pad-mark i:nth-child(4) {transform:rotate(180deg)}
-.pad-menu {position:absolute;width:24.6%;height:27%;left:36%;top:45.6%}
+.pad-menu {position:absolute;width:24.6%;height:27%;left:34.5%;top:45.6%}
 .pad-menu button {width:50%;height:100%;top:0;align-items:start;border-radius:20%}
 .pad-menu .pad-start {right:0}
 .pad-menu button::before {
@@ -109,7 +109,7 @@ svg.cross {width:86%;height:86%;left:7%;top:7%;filter:drop-shadow(0 2px 1px #282
 .pad-rail:first-child {left:8.1%;top:27.5%}
 .pad-rail:nth-child(2) {right:8.1%;bottom:27.5%}
 [data-controller] .pad-key {
-  width:31.5%;height:31.5%;border-radius:50%;transform:translate(-50%,-50%);z-index:1;
+  width:32.4%;height:32.4%;border-radius:50%;transform:translate(-50%,-50%);z-index:1;
   color:var(--pad-white);font:bold clamp(.78rem,9cqw,1.42rem)/1 Arial,sans-serif;
 }
 .key-x {--tone:#0452bf;--dark:#002b79;--shine:#3f87fa}
@@ -121,7 +121,7 @@ svg.cross {width:86%;height:86%;left:7%;top:7%;filter:drop-shadow(0 2px 1px #282
 .pad-key.key-a {left:75.5%;top:50%}
 .pad-key.key-b {left:50%;top:70%}
 .pad-key::before {
-  content:"";position:absolute;width:66%;height:66%;box-sizing:border-box;border-radius:50%;
+  content:"";position:absolute;width:64%;height:64%;box-sizing:border-box;border-radius:50%;
   border:1px solid #181925;
   background:radial-gradient(ellipse at 42% 0%,var(--shine) 0%,var(--tone) 38%,var(--tone) 67%,var(--dark) 125%);
   box-shadow:inset 0 1.3cqw .8cqw -.55cqw #ffffffba,inset 0 -1.7cqw .9cqw -.5cqw var(--dark),

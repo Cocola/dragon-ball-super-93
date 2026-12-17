@@ -12,7 +12,8 @@
   const padKeys=[...pad.querySelectorAll('[data-pad],[data-direction]')];
   const shortLandscape=matchMedia('(orientation:landscape) and (max-height:520px)');
   let compact=false;
-  const touchCapable = () => matchMedia('(any-pointer:coarse)').matches || navigator.maxTouchPoints > 0;
+  const coarsePointer=matchMedia('(any-pointer:coarse)');
+  const touchCapable = () => coarsePointer.matches || navigator.maxTouchPoints > 0;
   shell.dataset.touch=String(touchCapable());
   let mode='home', match, background, muted=false, cpu=true, stage=0, selected=[0,1], loading=0;
   let lastTime=0, debt=0, previousStart=false, pending=[0,0], controlPage=0;
@@ -167,15 +168,18 @@
     icon('expand',enabled?'shrink':'expand',enabled?'Exit full screen':'Full screen');
   }
   function fitPhone() {
-    if (compact && !shortLandscape.matches) {
+    const touch=touchCapable();
+    shell.dataset.touch=String(touch);
+    if (compact && (!shortLandscape.matches || !touch)) {
       full(false);
       compact=false;
-    } else if (shortLandscape.matches && touchCapable() && !shell.classList.contains('full')) {
+    } else if (match && shortLandscape.matches && touch && !shell.classList.contains('full')) {
       full(true);
       compact=true;
     }
   }
   shortLandscape.addEventListener('change',fitPhone);
+  coarsePointer.addEventListener('change',fitPhone);
   async function fullscreen() {
     compact=false;
     const wasFull=shell.classList.contains('full');
