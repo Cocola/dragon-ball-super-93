@@ -20,7 +20,8 @@ def build(destination, mirror):
     with TemporaryDirectory(dir=destination.parent) as temp:
         stage = Path(temp) / 'site'
         stage.mkdir()
-        sources = ['index.html', 'player/pads.js', 'arcade/game.css', 'arcade/match.js',
+        sources = ['index.html', 'player/pads.js', 'player/controller.js', 'player/controller.css',
+                    'arcade/game.css', 'arcade/match.js',
                    'arcade/display.js', 'arcade/player.js', 'arcade/audio.js']
         for name in sources:
             (stage / name).parent.mkdir(exist_ok=True)

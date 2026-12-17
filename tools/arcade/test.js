@@ -76,3 +76,20 @@ for (const [i,first] of roster.entries()) {
   assert.equal(frame(g.players[1],g),71);
 }
 console.log('16 fighters, 10 stages, flight, air kicks, supers, charging, guard, projectiles, both clash outcomes and CPU KOs passed.');
+
+// Compare both views of the virtual pad with the physical player's masks.
+const vm = require('node:vm');
+const source = require('node:fs').readFileSync(require.resolve('../../player/controller.js'),'utf8');
+for (const controller of ['arcade','cartridge']) {
+  const pad = {dataset:{controller}};
+  vm.runInNewContext(source,{document:{querySelector:()=>pad}});
+  const buttons = [...pad.innerHTML.matchAll(/<button[^>]+>/g)].map(m=>m[0]);
+  const bitFor = label => Number(buttons.find(s=>s.includes('aria-label="'+label))
+    ?.match(/data-(?:pad|direction)="(\d+)"/)?.[1]);
+  const bindings = {X:K.fly,Y:K.punch,A:K.ki,B:K.kick,'Dash left':K.dashLeft,'Dash right':K.dashRight,
+    Jump:K.up,Left:K.left,Right:K.right,Crouch:K.down,Select:K.special,Start:K.start,
+    'Charge ki':controller==='arcade'?K.charge:K.punch|K.kick};
+  if (controller==='arcade') bindings['Super attack']=K.special;
+  for (const [label,bit] of Object.entries(bindings)) assert.equal(bitFor(label),bit,controller+' '+label);
+}
+console.log('Controller bindings verified in both players.');

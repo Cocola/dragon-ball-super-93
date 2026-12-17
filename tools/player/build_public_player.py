@@ -83,7 +83,7 @@ def runtime_html(source):
     page = replace_once(page, 'DRAGON BALL <em>SUPER</em>', 'DRAGON BALL <em>SUPER 93</em>')
     page = replace_once(page, '>SUPER BUTŌDEN</h1>', '>DRAGON BALL SUPER 93</h1>')
     page = replace_once(page, '<body data-view="boot">', '<body data-view="boot" data-cartridge="required">\n' + (TEMPLATES/'cartridge.html').read_text())
-    page = replace_once(page, '</head>', '<link rel="stylesheet" href="cartridge.css"></head>')
+    page = replace_once(page, '</head>', '<link rel="stylesheet" href="cartridge.css"><link rel="stylesheet" href="controller.css"></head>')
     page = replace_once(page, 'initial-scale=1"', 'initial-scale=1,viewport-fit=cover"')
     page = re.sub(r'<a\b[^>]*\bdata-online-only\b[^>]*>[^<]*</a>', '', page)
     page = replace_once(page, '<a href="hd.html">HD sprite edition</a> · Reviewed artwork in DBS battles', 'HD sprite edition')
@@ -96,6 +96,9 @@ def runtime_html(source):
     page = re.sub(pattern, '', page)
     startup = '<script src="release.js"></script><script type="application/json" id="player-scripts">' + json.dumps(scripts) + '</script><script src="cartridge.js"></script>'
     page = replace_once(page, '</body>', startup + '</body>')
+    page = replace_between(page, '<div id="touch-pad"', '<div class="deck">',
+                           '<div id="touch-pad" role="group" data-controller="cartridge" aria-label="Player 1 touch controls" hidden></div>\n ')
+    page = replace_once(page, '<script src="release.js">', '<script src="controller.js"></script><script src="release.js">')
     return page, scripts
 
 
@@ -107,7 +110,7 @@ def runtime_stylesheet(source):
     source = source.replace('font-palette:--title-selected;', '')
     source = source.replace('"Butoden Console",monospace', '"Barlow Condensed",monospace')
     source = source.replace('"Butoden Title Menu",var(--console-font)', 'var(--console-font)')
-    return source
+    return replace_between(source, '#touch-pad { display:none }', '.win-count{', '')
 
 
 def runtime_audio(source):
@@ -182,6 +185,8 @@ def build(player, base):
     output['release.js'] = b'window.DuelRelease = ' + packed(release).strip() + b';\n'
     page, scripts = runtime_html(source('index.html'))
     output['index.html'] = page.encode()
+    for asset in ('controller.js', 'controller.css'):
+        output[asset] = (Path(__file__).resolve().parents[2] / 'player' / asset).read_bytes()
     for name in scripts:
         if not re.fullmatch(r'[a-z0-9-]+\.js', name):
             raise ValueError(f'Unexpected script {name}')

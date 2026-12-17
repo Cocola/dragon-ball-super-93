@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111217">
-<title>Dragon Ball Super 93 · Play</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tournament.css"><link rel="stylesheet" href="pad-setup.css"><link rel="icon" href="data:,"><link rel="stylesheet" href="cartridge.css"></head>
+<title>Dragon Ball Super 93 · Play</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tournament.css"><link rel="stylesheet" href="pad-setup.css"><link rel="icon" href="data:,"><link rel="stylesheet" href="cartridge.css"><link rel="stylesheet" href="controller.css"></head>
 <body data-view="boot" data-cartridge="required">
 <section id="cartridge-gate" aria-labelledby="cartridge-heading">
  <div class="cartridge-nav"><a href="../" aria-label="Dragon Ball Super 93 home">DBS<i>/</i>93</a><span>Cartridge player</span></div>
@@ -49,16 +49,7 @@
   <canvas id="screen" width="256" height="224" hidden aria-label="SNES game" tabindex="-1"></canvas>
 
  </div>
- <div id="touch-pad" role="group" aria-label="Player 1 touch controls" hidden>
-  <div class="touch-dpad" role="group" aria-label="Move, jump and guard. Slide for diagonals.">
-   <span data-direction="16">▲</span><span data-direction="64">◀</span><span class="touch-pivot"></span><span data-direction="128">▶</span><span data-direction="32">▼</span>
-  </div>
-  <div class="touch-actions">
-   <button type="button" data-pad="1024" aria-label="Dash left">Dash ◀</button><button type="button" data-pad="2048" aria-label="Dash right">Dash ▶</button><button type="button" class="touch-charge" data-pad="3">Charge</button>
-   <button class="classic-key" type="button" data-pad="8">Start</button><button class="classic-key" type="button" data-pad="4">Select</button>
-   <button type="button" data-pad="2">Punch</button><button type="button" data-pad="1">Kick</button><button type="button" data-pad="256">Ki</button><button type="button" data-pad="512">Flight</button>
-  </div>
- </div>
+ <div id="touch-pad" role="group" data-controller="cartridge" aria-label="Player 1 touch controls" hidden></div>
  <div class="deck"><div id="stage-info"><span class="stage-icon" aria-hidden="true">▰</span><span class="deck-type">STAGE</span><strong id="stage-name">World of Void</strong></div><span class="status" id="status" role="status">Press Enter or Power on</span><div class="deck-buttons">
   <button id="start-key" hidden>Start</button><button id="console-home" hidden>Game menu</button><button id="choose" hidden>Match select</button><button id="rematch" hidden>Rematch</button>
   <button id="audio" aria-label="Mute game audio" title="Sound on" aria-pressed="true"><span aria-hidden="true">◀)))</span></button><button id="full" aria-label="Full screen" title="Full screen"><span class="expand-icon" aria-hidden="true"></span></button>
@@ -92,4 +83,4 @@ if (new URLSearchParams(location.search).get('sprites') !== 'base') {
     return edition;
   };
 }
-</script><script src="release.js"></script><script type="application/json" id="player-scripts">["cart.js", "roster.js", "native-voices-3d8c732ac3727b64.js", "runtime.js", "pads.js", "game.js", "console.js", "tournament.js", "story.js", "pad-setup.js"]</script><script src="cartridge.js"></script></body></html>
+</script><script src="controller.js"></script><script src="release.js"></script><script type="application/json" id="player-scripts">["cart.js", "roster.js", "native-voices-3d8c732ac3727b64.js", "runtime.js", "pads.js", "game.js", "console.js", "tournament.js", "story.js", "pad-setup.js"]</script><script src="cartridge.js"></script></body></html>

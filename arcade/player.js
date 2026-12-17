@@ -8,10 +8,12 @@
   const shell=byId('console'), screen=byId('screen'), art=byId('art'), canvas=byId('battle');
   const overlay=byId('overlay'), message=byId('message'), play=byId('play'), pause=byId('pause');
   const picker=byId('picker'), help=byId('help'), choices=Array.from(document.querySelectorAll('.choice'));
-  const pad=byId('pad'), stick=byId('stick'), directionButtons=[...stick.children];
+  const pad=byId('pad'), stick=byId('stick');
+  const padKeys=[...pad.querySelectorAll('[data-pad],[data-direction]')];
   const shortLandscape=matchMedia('(orientation:landscape) and (max-height:520px)');
   let compact=false;
   const touchCapable = () => matchMedia('(any-pointer:coarse)').matches || navigator.maxTouchPoints > 0;
+  shell.dataset.touch=String(touchCapable());
   let mode='home', match, background, muted=false, cpu=true, stage=0, selected=[0,1], loading=0;
   let lastTime=0, debt=0, previousStart=false, pending=[0,0], controlPage=0;
   const keysDown = new Set(), pointers = new Map();
@@ -20,16 +22,18 @@
     {ArrowLeft:K.left,ArrowRight:K.right,ArrowUp:K.up,ArrowDown:K.down,KeyJ:K.punch,KeyK:K.kick,KeyI:K.ki,KeyU:K.fly,KeyL:K.special,Space:K.charge,KeyA:K.dashLeft,KeyE:K.dashRight},
     {KeyF:K.left,KeyH:K.right,KeyT:K.up,KeyG:K.down,KeyV:K.punch,KeyB:K.kick,KeyN:K.ki,KeyM:K.fly,KeyC:K.special,KeyX:K.charge,KeyR:K.dashLeft,KeyY:K.dashRight}
   ];
+  // The key names match the lettering on the coloured controller.
   const guide=[
     ['Move','← →','F H','D-pad'],
     ['Jump / crouch','↑ ↓','T G','↑ ↓'],
-    ['Punch','J','V','X'],
-    ['Kick','K','B','A'],
-    ['Ki blast','I','N','B'],
+    ['Dash','A E','R Y','L R'],
+    ['Charge ki','Space','X','Y + B'],
     ['Special','L','C','Select'],
-    ['Charge ki','Space','X','X + A'],
-    ['Fly / land','U','M','Y'],
-    ['Dash','A E','R Y','LB RB']
+    ['Punch','J','V','Y','y'],
+    ['Kick','K','B','B','b'],
+    ['Ki blast','I','N','A','a'],
+    ['Fly / land','U','M','X','x'],
+    ['Pause','Esc','Esc','Start']
   ];
   function press(group,active) {
     for (const button of group.children) button.setAttribute('aria-pressed',String(button===active));
@@ -46,7 +50,9 @@
         if ('←↑↓→'.includes(key)) node.className='arrow';
         keys.append(node);
       }
-      row.append(el('dt',action),keys);
+      const name=el('dt',action);
+      if (columns[3]) name.className='key-'+columns[3];
+      row.append(name,keys);
       dest.append(row);
     }
   }
@@ -94,7 +100,12 @@
     byId('hint').hidden=!home;
     byId('return').hidden=onCover || running;
     pause.hidden=!running;
-    pad.hidden=onCover || !touchCapable();
+    shell.dataset.mode=next;
+    const select=pad.querySelector('.pad-select'), startButton=pad.querySelector('.pad-start');
+    select.title=running ? 'Select · Special' : 'Select · Choose a fighter';
+    select.setAttribute('aria-label',select.title);
+    startButton.title=running ? 'Start · Pause' : 'Start · '+play.innerText;
+    startButton.setAttribute('aria-label',startButton.title);
     if (!running) {
       keysDown.clear(); pointers.clear(); resetPad();
       pending=[0,0];
@@ -104,9 +115,10 @@
       debt=0;
       canvas.focus({preventScroll:true});
       draw(match,background);
-      const rect=shell.getBoundingClientRect();
-      if (!shell.classList.contains('full') && (rect.top<0 || rect.bottom>innerHeight)) {
-        shell.scrollIntoView({block:'start'});
+      const rect=byId('monitor').getBoundingClientRect();
+      const bottom=touchCapable()?Math.max(rect.bottom,pad.getBoundingClientRect().bottom):rect.bottom;
+      if (!shell.classList.contains('full') && (rect.top<0 || bottom>innerHeight)) {
+        byId('monitor').scrollIntoView({block:'start'});
       }
     }
   }
@@ -158,7 +170,7 @@
     if (compact && !shortLandscape.matches) {
       full(false);
       compact=false;
-    } else if (shortLandscape.matches && !pad.hidden && !shell.classList.contains('full')) {
+    } else if (shortLandscape.matches && touchCapable() && !shell.classList.contains('full')) {
       full(true);
       compact=true;
     }
@@ -239,35 +251,69 @@
     help.showModal();
   };
 
-  function resetPad() {
-    let mask=0;
-    for(const entry of pointers.values()) mask|=entry.bits;
-    for(const b of directionButtons) b.classList.toggle('pressed',!!(K[b.dataset.dir]&mask));
-    for(const b of pad.querySelectorAll('[data-input]')) b.classList.toggle('pressed',!!(K[b.dataset.input]&mask));
+  let lastMask=-1;
+  function paintPad(mask) {
+    if(mask===lastMask)return;
+    lastMask=mask;
+    // Charging visually depresses the two face switches, even with Space.
+    if(mask & K.charge)mask|=K.punch|K.kick;
+    if((mask & 3)===3)mask|=K.charge;
+    for(const button of padKeys) {
+      const bit=Number(button.dataset.pad||button.dataset.direction);
+      button.classList.toggle('held',!!(mask & bit));
+    }
   }
-  function updateStick(e) {
-    const r=stick.getBoundingClientRect();
-    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-    const bits=(Math.abs(x)>.145 ? x<0 ? K.left : K.right : 0) | (Math.abs(y)>.145 ? y<0 ? K.up : K.down : 0);
-    pointers.set(e.pointerId,{stick:true,bits});
-    pending[0]|=bits;
-    resetPad();
+  function resetPad() { paintPad(0); }
+  function trackPad(e, directional) {
+    let bits=0;
+    if(directional) {
+      const r=stick.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      if(Math.hypot(x,y)>.12) {
+        const dirs=[K.right,K.right|K.down,K.down,K.down|K.left,K.left,K.left|K.up,K.up,K.up|K.right];
+        bits=dirs[(Math.round(Math.atan2(y,x)/(Math.PI/4))+8)%8];
+      }
+    } else {
+      const button=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-pad]');
+      if(button && pad.contains(button) && Number(button.dataset.pad)!==K.start)bits=Number(button.dataset.pad);
+    }
+    const previous=pointers.get(e.pointerId)?.bits||0;
+    pointers.set(e.pointerId,{directional,bits});
+    pending[0]|=bits & ~previous;
   }
   pad.addEventListener('pointerdown',e=>{
+    if(e.button!==0 || mode==='loading')return;
+    const directional=stick.contains(e.target);
+    const button=e.target.closest('button');
+    if(!directional && !button)return;
+    if(button?.classList.contains('pad-start'))return;
     if(mode!=='playing')return;
     e.preventDefault();
     pad.setPointerCapture(e.pointerId);
-    if(stick.contains(e.target)) return updateStick(e);
-    const bits=K[e.target.dataset.input]||0;
-    pointers.set(e.pointerId,{bits});
-    pending[0]|=bits;
-    resetPad();
+    canvas.focus({preventScroll:true});
+    trackPad(e,directional);
   });
-  pad.addEventListener('pointermove',e=>{ if(pointers.get(e.pointerId)?.stick) updateStick(e); });
-  for (const type of ['pointerup','pointercancel','lostpointercapture']) pad.addEventListener(type,e=>{
-    pointers.delete(e.pointerId);resetPad();
+  pad.addEventListener('pointermove',e=>{
+    const point=pointers.get(e.pointerId);
+    if(point)trackPad(e,point.directional);
   });
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) pad.addEventListener(type,e=>pointers.delete(e.pointerId));
   pad.addEventListener('contextmenu',e=>e.preventDefault());
+  pad.addEventListener('click',async e=>{
+    const button=e.target.closest('button');
+    if(!button || mode==='loading')return;
+    if(button.classList.contains('pad-start'))return toggle();
+    if(mode!=='playing') {
+      if(button.classList.contains('pad-select')) {
+        if(shell.classList.contains('full'))await fullscreen();
+        openPicker(0);
+      } else toggle();
+    } else if(!e.detail) {
+      // Keyboard activation of a focussed on-screen button.
+      pending[0]|=Number(button.dataset.pad||button.dataset.direction);
+    }
+  });
+  state('home');
   window.addEventListener('blur',suspend);
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) suspend(); });
   // Match printed letters even on keyboards with a non-US layout.
@@ -311,6 +357,7 @@
         masks[1]|=keyboard[1][key]||0;
       }
       for(const p of pointers.values()) masks[0]|=p.bits;
+      paintPad(masks[0]|pending[0]);
       debt+=Math.min(100,Math.max(0,now-lastTime));
       lastTime=now;
       let dirty=false;

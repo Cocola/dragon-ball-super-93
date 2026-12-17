@@ -1,7 +1,7 @@
 body[data-cartridge=required] > :is(.mast, #game, #cartridge-tools) { display:none }
 body[data-cartridge=ready] > #cartridge-gate { display:none }
 #cartridge-gate {
-  --gate-paper:#f5f0e5; --gate-ink:#201e1a; --gate-red:#c93721;
+  --gate-paper:#e5e6ea; --gate-ink:#2c2d35; --gate-red:#bf1129;
   color-scheme:light; min-height:100svh; padding:0 clamp(16px,5vw,74px) 2.5rem;
   background:var(--gate-paper); color:var(--gate-ink);
 }
@@ -21,8 +21,8 @@ body[data-cartridge=ready] > #cartridge-gate { display:none }
 .cartridge-nav > span { font:700 .95rem/1.2 var(--display); text-transform:uppercase; letter-spacing:.075em }
 .cartridge-panel {
   width:min(100%,1030px); margin:clamp(2rem,6vw,5.5rem) auto 0;
-  display:grid; grid-template-columns:minmax(0, .98fr) minmax(0,1.02fr); border:2px solid var(--gate-ink);
-  box-shadow:.4rem .4rem 0 var(--gate-ink); background:#fffaf0;
+  display:grid; grid-template-columns:minmax(0, .98fr) minmax(0,1.02fr); border:1px solid #aeb0b6;
+  overflow:hidden;border-radius:1.3rem;box-shadow:0 3px #a5a7b0,0 16px 32px #38374522;background:#f4f4f6;
 }
 .cartridge-match {
   --pixel: clamp(1.35px, .45cqw, 2.2px); --ground:15%;
@@ -44,13 +44,13 @@ body[data-cartridge=ready] > #cartridge-gate { display:none }
 #remember-rom { accent-color:var(--gate-red); width:1.05rem; height:1.05rem; margin:.16rem 0 0; flex:none }
 .cartridge-actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:.75rem }
 .cartridge-picker, .cartridge-primary {
-  display:inline-flex; align-items:center; justify-content:center; min-height:48px; border:2px solid var(--gate-ink); border-radius:0;
+  display:inline-flex; align-items:center; justify-content:center; min-height:48px; border:1px solid var(--gate-ink); border-radius:2rem;
   padding:.63rem 1rem; font:700 1.1rem/1.2 var(--display); text-transform:uppercase; letter-spacing:.035em;
-  background:var(--gate-ink); color:var(--gate-paper); box-shadow:3px 3px 0 #f7663b; cursor:pointer;
+  background:var(--gate-ink); color:var(--gate-paper); box-shadow:0 3px #16171d, inset 0 2px 2px #ffffff49; cursor:pointer;
 }
 .cartridge-picker { position:relative; overflow:hidden }
 .cartridge-picker input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }
-.cartridge-picker:hover, .cartridge-primary:hover { box-shadow:4px 4px 0 var(--gate-red) }
+.cartridge-picker:hover, .cartridge-primary:hover { background:var(--gate-red);box-shadow:0 3px #8f0719 }
 .cartridge-picker:focus-within, #cartridge-gate :is(a,button,input):focus-visible { outline:3px solid #006481; outline-offset:3px }
 .cartridge-picker:has(input:disabled) { opacity:.55; cursor:progress }
 .cartridge-picker input:disabled { cursor:progress }

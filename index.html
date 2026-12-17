@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10111d">
+  <meta name="theme-color" content="#dedfe3">
   <title>Play Dragon Ball Super 93 Online | Free Browser Fighting Game</title>
   <meta name="description" content="Play Dragon Ball Super 93 online. Pick from 16 fighters and 10 stages for a quick match against the CPU or a friend on the same device. Keyboard, gamepad and mobile controls.">
   <meta property="og:title" content="Play Dragon Ball Super 93 Online">
@@ -14,6 +14,8 @@
   <link rel="icon" type="image/png" href="media/four-star.png">
   <link rel="preload" href="styles/barlow-condensed-italic.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="arcade/game.css">
+  <link rel="stylesheet" href="player/controller.css">
+  <script defer src="player/controller.js"></script>
   <script defer src="player/pads.js"></script>
   <script defer src="arcade/match.js"></script>
   <script defer src="arcade/audio.js"></script>
@@ -50,6 +52,7 @@
   </header>
   <main class="wrap">
     <section id="console" aria-labelledby="title">
+      <div id="monitor">
       <div id="screen">
         <picture id="art"><source media="(max-width: 660px)" srcset="media/duel-key-art-small.webp">
           <img src="media/duel-key-art.webp" width="1320" height="880" fetchpriority="high" alt="Goku and Vegeta facing off">
@@ -63,7 +66,7 @@
         </div>
       </div>
       <div id="toolbar">
-        <h1 id="title">Dragon Ball Super <em>93</em></h1>
+        <h1 id="title"><span class="power" aria-hidden="true"></span>Dragon Ball Super <em>93</em></h1>
         <div>
           <button type="button" id="pause" aria-label="Pause" title="Pause (Esc)" hidden><svg><use href="#i-pause"/></svg></button>
           <button type="button" id="sound" aria-label="Mute" title="Mute sound"><svg><use href="#i-volume"/></svg></button>
@@ -71,31 +74,23 @@
           <button type="button" id="expand" aria-label="Full screen" title="Full screen"><svg><use href="#i-expand"/></svg></button>
         </div>
       </div>
-      <div id="pad" aria-label="Touch controls" hidden>
-        <div class="shoulders"><button data-input="fly">Fly</button><button data-input="charge">Charge</button><button data-input="special">Super</button></div>
-        <div class="lower">
-          <div id="stick" role="group" aria-label="Slide to move, jump or crouch">
-            <button data-dir="up" aria-label="Jump"></button><button data-dir="left" aria-label="Left"></button>
-            <button data-dir="right" aria-label="Right"></button><button data-dir="down" aria-label="Crouch"></button>
-          </div>
-          <div class="face"><button data-input="ki">Ki</button><button data-input="punch">Punch</button><button data-input="kick">Kick</button></div>
-        </div>
       </div>
+      <div id="pad" data-controller="arcade" role="group" aria-label="Player 1 controller"></div>
       <noscript>Enable JavaScript to play the browser game.</noscript>
-    </section>
     <aside id="controls" aria-labelledby="controls-title">
-      <h2 id="controls-title"><svg><use href="#i-keys"/></svg>Controls</h2>
+      <div class="section-title"><h2 id="controls-title">Controls</h2>
       <div class="switch" id="devices" role="group" aria-label="Show controls for">
         <button type="button" aria-pressed="true" data-page="0">Player 1</button>
         <button type="button" aria-pressed="false" data-page="1">Player 2</button>
-        <button type="button" aria-pressed="false" data-page="2" aria-label="Gamepad" title="Gamepad"><svg><use href="#i-gamepad"/></svg></button>
-      </div>
+        <button type="button" aria-pressed="false" data-page="2" aria-label="Gamepad" title="Gamepad layout"><svg><use href="#i-gamepad"/></svg></button>
+      </div></div>
       <dl id="bindings"></dl>
       <button id="tips" type="button"><svg><use href="#i-bolt"/></svg>Moves &amp; tips<svg><use href="#i-down"/></svg></button>
     </aside>
+    </section>
     <section id="setup" aria-labelledby="setup-title">
       <div class="section-title">
-        <h2 id="setup-title"><svg><use href="#i-gear"/></svg>Match setup</h2>
+        <h2 id="setup-title"><span class="ports" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Match setup</h2>
         <div class="switch" id="modes" role="group" aria-label="Match type">
           <button type="button" aria-pressed="true" data-cpu="yes">1P vs CPU</button>
           <button type="button" aria-pressed="false" data-cpu="no" title="Two players on this device">1P vs 2P</button>
@@ -120,9 +115,9 @@
     <div id="moves"></div>
     <h3>Quick match</h3>
     <p>Hold away from your opponent to block. Tap punch twice, then kick to chain hits. Crouch and kick to sweep. Use Fly to take off or land.</p>
-    <p>Land hits or hold Charge to fill the blue gauge. A ki blast costs 10, a special costs 50. Both work in the air.</p>
+    <p>Land hits or hold Charge to fill the blue gauge. On the controller, hold Y + B to charge and press Select for a special. A ki blast costs 10, a special costs 50. Both work in the air.</p>
     <p>Fire specials together to clash. Tap any attack faster than your opponent to push the blast back.</p>
-    <p>Use Esc to pause. In local versus, share a keyboard or use two controllers. Touch controls operate Player 1.</p>
+    <p>Use Start or Esc to pause. In local versus, share a keyboard or use two controllers. Touch controls operate Player 1.</p>
     <h3>Looking for Story or Tournament?</h3>
     <p>Open the <a href="player/">SNES mod</a> with your own compatible French cartridge file.</p>
   </dialog>

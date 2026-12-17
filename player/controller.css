@@ -1,0 +1,198 @@
+/* Shared European-style pad. All positions are relative to the moulded shell. */
+[data-controller] {
+  --ink-pad:#383941;
+  --pad-type:Barlow,"Barlow Condensed",sans-serif;
+  --pad-white:#e9eaed;
+  position:relative;
+  width:100%;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+}
+[data-controller] button {
+  position:absolute;display:grid;place-items:center;
+  border:0;background:none;color:var(--ink-pad);margin:0;padding:0;
+  touch-action:none;font:italic 800 1rem/1 var(--pad-type);cursor:pointer;
+}
+[data-controller] button:focus-visible {outline:3px solid #0064da;outline-offset:1px}
+[data-controller] button>* {pointer-events:none}
+.pad-body {
+  position:relative;
+  aspect-ratio:1000/480;
+  width:100%;
+  isolation:isolate;
+  container-type:inline-size;
+  filter:drop-shadow(0 1px 1px #1718273d) drop-shadow(0 7px 5px #1e202d38) drop-shadow(0 15px 13px #38374d17);
+}
+svg.shell-art,svg.cross {position:absolute;display:block;pointer-events:none;stroke:none;fill:none}
+svg.shell-art {inset:0;width:100%;height:100%;z-index:-1}
+[data-controller] .pad-shoulder {
+  top:0;width:23%;height:21%;border-radius:1.5cqw;
+  align-items:start;padding-top:1cqw;font-size:clamp(.75rem,3.8cqw,1.3rem);
+  text-shadow:0 1px #fff8;
+}
+.pad-shoulder::before {
+  content:"";position:absolute;inset:.6cqw .15cqw auto;height:5.25cqw;z-index:-1;
+  background:linear-gradient(to bottom,#f6f7fa 0%,#d1d2d7 27%,#babac1 70%,#9798a1);
+  border:1px solid #94959e;
+  box-shadow:inset 0 1px 1px #fff,0 .38cqw .26cqw #4b4c554a;
+}
+.pad-shoulder.shoulder-l {left:10.8%;padding-left:4cqw}
+.pad-shoulder.shoulder-r {right:10.8%;padding-right:4cqw}
+.shoulder-l::before {border-radius:16cqw 2cqw .5cqw 0 / 6cqw 2cqw .5cqw 0}
+.shoulder-r::before {border-radius:2cqw 16cqw 0 .5cqw / 2cqw 6cqw 0 .5cqw}
+.pad-shoulder:is(:active,.held) {transform:translateY(.6cqw)}
+.pad-body .touch-dpad, .pad-face {
+  position:absolute;display:block;isolation:isolate;aspect-ratio:1;
+  border-radius:50%;container-type:inline-size;
+}
+.pad-body .touch-dpad {
+  width:25%;left:9.3%;top:28.2%;
+  background:linear-gradient(145deg,#bcbec4,#d6d7dc);
+  box-shadow:inset 1px 1.5px 2px #6b6d766b,inset -.6px -.5px 1px #fff,0 1px 1px #f4f4f6;
+}
+svg.cross {width:86%;height:86%;left:7%;top:7%;filter:drop-shadow(0 2px 1px #282a3294)}
+[data-controller] [data-dir] {width:43%;height:43%;border-radius:25%}
+[data-dir=left] {top:28.5%;left:-2%;--tilt:-90deg}
+[data-dir=right] {top:28.5%;right:-2%;--tilt:90deg}
+[data-dir=up] {left:28.5%;top:-2%;--tilt:0deg}
+[data-dir=down] {left:28.5%;bottom:-2%;--tilt:180deg}
+[data-dir]::after {
+  content:"";width:31%;height:26%;align-self:center;background:#2c2e36;
+  clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(var(--tilt));pointer-events:none;
+}
+[data-controller] [data-dir]:is(.held,:active)::after {background:#fff}
+[data-controller] .touch-dpad:has(.held) .cross {filter:drop-shadow(0 .5px .5px #282a3280)}
+.pad-print {
+  position:absolute;display:flex;align-items:center;justify-content:center;gap:1.35cqw;
+  width:33%;left:31.3%;top:18.3%;color:#555762;pointer-events:none;
+  text-shadow:0 1px 0 #ffffff9e;transform:skewX(-3deg);
+}
+.pad-print b {display:block;font:italic 800 5.3cqw/.91 var(--pad-type);letter-spacing:-.03em;white-space:nowrap}
+.pad-print span {
+  display:block;margin-top:.35cqw;padding:.11cqw 0 .15cqw .59cqw;background:#5a5d68;color:#dbdce1;
+  font:italic 800 1.72cqw/.9 var(--pad-type);letter-spacing:.55cqw;text-align:center;text-shadow:none;
+}
+.pad-mark {display:grid;grid-template-columns:repeat(2,2.55cqw);gap:.45cqw;transform:rotate(45deg)}
+.pad-mark i {display:block;aspect-ratio:1;background:currentColor;border-radius:55% 55% 33% 55%}
+.pad-mark i:nth-child(2) {transform:rotate(90deg)}
+.pad-mark i:nth-child(3) {transform:rotate(-90deg)}
+.pad-mark i:nth-child(4) {transform:rotate(180deg)}
+.pad-menu {position:absolute;width:24.6%;height:27%;left:36%;top:45.6%}
+.pad-menu button {width:50%;height:100%;top:0;align-items:start;border-radius:20%}
+.pad-menu .pad-start {right:0}
+.pad-menu button::before {
+  content:"";position:absolute;top:24%;width:73%;height:25%;border-radius:9cqw;
+  transform:rotate(-38deg);border:1px solid #13151a;
+  background:linear-gradient(180deg,#83858c,#52545c 36%,#363840 79%,#42444c);
+  box-shadow:inset 0 1px 1px #d2d4d7a8,0 1px 1px #0f1015,0 0 0 .45cqw #7c7d85,0 .5cqw .15cqw .47cqw #ffffffc9;
+}
+.pad-menu button:is(:active,.held)::before {
+  background:#393b41;box-shadow:inset 0 2px 3px #10121a,0 0 0 .45cqw #999aa1;translate:0 .45cqw;
+}
+.pad-menu button span {position:absolute;top:76%;text-transform:uppercase;font:italic 800 clamp(.6rem,2.86cqw,1.1rem)/1 var(--pad-type);letter-spacing:.04em;text-shadow:0 1px #f0f1f3}
+.pad-face {
+  width:38%;right:2.8%;top:14.6%;
+  background:linear-gradient(160deg,#8c9097,#71757e 60%,#646770);
+  box-shadow:inset 0 1px 1px 1px #41444d,inset 0 3px 1px #cacbd066,0 1px 1px 1px #eceef2;
+}
+.pad-rail {
+  position:absolute;width:58.3%;height:25.5%;transform:rotate(-38deg);
+  border-radius:100cqw;
+  background:linear-gradient(120deg,#bbbcc3,#dadbe0 47%,#a7aab0);
+  border:1px solid #494b52;
+  box-shadow:0 1px 1px #e6e9edbd,inset 0 1px 2px 1px #f4f6f7,inset -2px -2px 2px #87898f;
+  pointer-events:none;
+}
+.pad-rail:first-child {left:8.1%;top:27.5%}
+.pad-rail:nth-child(2) {right:8.1%;bottom:27.5%}
+[data-controller] .pad-key {
+  width:31.5%;height:31.5%;border-radius:50%;transform:translate(-50%,-50%);z-index:1;
+  color:var(--pad-white);font:bold clamp(.78rem,9cqw,1.42rem)/1 Arial,sans-serif;
+}
+.key-x {--tone:#0452bf;--dark:#002b79;--shine:#3f87fa}
+.key-y {--tone:#008b65;--dark:#004932;--shine:#2bcca3}
+.key-a {--tone:#d9112a;--dark:#880519;--shine:#ff5f66}
+.key-b {--tone:#ffca22;--dark:#a96805;--shine:#ffed78}
+.pad-key.key-x {left:50%;top:30%}
+.pad-key.key-y {left:24.5%;top:50%}
+.pad-key.key-a {left:75.5%;top:50%}
+.pad-key.key-b {left:50%;top:70%}
+.pad-key::before {
+  content:"";position:absolute;width:66%;height:66%;box-sizing:border-box;border-radius:50%;
+  border:1px solid #181925;
+  background:radial-gradient(ellipse at 42% 0%,var(--shine) 0%,var(--tone) 38%,var(--tone) 67%,var(--dark) 125%);
+  box-shadow:inset 0 1.3cqw .8cqw -.55cqw #ffffffba,inset 0 -1.7cqw .9cqw -.5cqw var(--dark),
+    0 0 0 .4cqw #24262d,0 1.4cqw 1.6cqw -.3cqw #10121aab;
+}
+.pad-key span {position:absolute;text-shadow:0 1px #0002}
+.pad-key.key-x span {right:-20%;top:-2%}
+.pad-key.key-y span {left:-19%;bottom:-3%}
+.pad-key.key-a span {right:-19%;top:-3%}
+.pad-key.key-b span {left:-20%;bottom:-2%}
+.pad-key:is(.held,:active)::before {
+  transform:translateY(.8cqw) scale(.96);
+  box-shadow:inset 0 1.3cqw 1.6cqw #190e194f,0 0 0 .7cqw #20212b;
+}
+.pad-shortcuts {display:flex;gap:.45rem;align-items:center;justify-content:center;margin-top:1rem}
+.pad-shortcuts button {
+  position:relative;min-width:4rem;height:2.8rem;border-radius:.72rem;
+  font-size:1.03rem;text-transform:uppercase;letter-spacing:.035em;
+  flex:1 0 auto;padding:0 .6rem;color:#353740;
+  background:linear-gradient(#f4f4f7,#c9cbd1);border:1px solid #989ba4;
+  box-shadow:inset 0 2px 1px white,0 2px #83858f,0 3px 3px #1417201f;
+}
+.pad-shortcuts button:is(.held,:active) {translate:0 2px;box-shadow:inset 0 2px 4px #23242b33}
+.pad-legend {display:grid;grid-template-columns:auto auto;gap:.2rem .72rem;align-items:center;justify-content:center;flex:2}
+.pad-legend span {font:700 .83rem/1.3 DM,"DM Sans",sans-serif;display:flex;gap:.3rem;align-items:center}
+.pad-legend span::before {content:"";height:.62rem;width:.62rem;border-radius:50%;background:var(--tone);box-shadow:inset 0 -1px 1px #0003}
+
+/* The cartridge player draws its native menus and uses its own SNES bit masks. */
+#touch-pad {display:none;color:var(--pad-white)}
+@media (any-pointer:coarse) {
+  #touch-pad:not([hidden]) {display:block;padding:.85rem .5rem .72rem;background:#22242b}
+  #touch-pad .pad-body {width:min(100%,27rem);margin:auto}
+  #touch-pad .pad-shortcuts {width:min(100%,25rem);margin:.65rem auto 0}
+  #touch-pad .pad-legend {grid-template-columns:repeat(4,auto)}
+  #touch-pad .pad-charge {max-width:5.4rem}
+  body:not([data-view=classic]) #touch-pad .pad-charge {position:absolute;top:56%;left:50%;transform:translate(-57%,-50%);height:2.4rem}
+  #stage:fullscreen:has(#touch-pad:not([hidden])) {--pad-area:calc(min(48vw,13rem) + 5.2rem + env(safe-area-inset-bottom))}
+  #stage:fullscreen:has(#touch-pad:not([hidden])) canvas {
+    left:50%;right:auto;bottom:auto;top:calc((100% - var(--pad-area)) / 2);
+    width:min(100vw,calc((100dvh - var(--pad-area)) * var(--screen-aspect)));
+    height:min(calc(100vw / var(--screen-aspect)),calc(100dvh - var(--pad-area)));
+  }
+  #stage:fullscreen #touch-pad {
+    position:absolute;z-index:4;bottom:0;inset-inline:0;padding-bottom:calc(.72rem + env(safe-area-inset-bottom))
+  }
+  #stage:fullscreen:has(#touch-pad:not([hidden])) #episode-progress {bottom:var(--pad-area)}
+}
+@media (any-pointer:coarse) and (orientation:landscape) {
+  :is(#expanded-game,#stage:fullscreen):has(#touch-pad:not([hidden])) {
+    --grip-size:min(19vw,43dvh);
+    --pad-area:0px;
+  }
+  #stage:fullscreen:has(#touch-pad:not([hidden])) canvas {
+    width:min(57vw,calc(100dvh * var(--screen-aspect)));
+    height:min(calc(57vw / var(--screen-aspect)),100dvh);
+  }
+  #expanded-game:has(#touch-pad:not([hidden])) .expanded-viewport {width:57vw;justify-self:center}
+  :is(#expanded-game,#stage:fullscreen) #touch-pad:not([hidden]) {
+    position:absolute;inset:0;background:transparent;pointer-events:none;padding:0;
+  }
+  :is(#expanded-game,#stage:fullscreen) #touch-pad .pad-body {
+    position:absolute;inset:0;aspect-ratio:auto;width:100%;filter:none;
+  }
+  :is(#expanded-game,#stage:fullscreen) #touch-pad :is(.shell-art,.pad-print,.pad-legend) {display:none}
+  :is(#expanded-game,#stage:fullscreen) #touch-pad :is(.touch-dpad,.pad-face,.pad-menu,.pad-shoulder,button) {pointer-events:auto}
+  :is(#expanded-game,#stage:fullscreen) #touch-pad :is(.touch-dpad,.pad-face) {top:50%;width:var(--grip-size);transform:translateY(-42%)}
+  :is(#expanded-game,#stage:fullscreen) #touch-pad :is(.touch-dpad,.shoulder-l,.pad-menu) {left:1vw}
+  :is(#expanded-game,#stage:fullscreen) #touch-pad :is(.pad-face,.shoulder-r) {right:1vw}
+  :is(#expanded-game,#stage:fullscreen) #touch-pad .pad-menu {top:auto;bottom:2%;height:17%;width:var(--grip-size)}
+  :is(#expanded-game,#stage:fullscreen) #touch-pad .pad-menu span {font-size:.77rem;color:white}
+  :is(#expanded-game,#stage:fullscreen) #touch-pad .pad-shoulder {top:17%;height:11%;width:var(--grip-size);background:#c9cbd1;padding:0;place-items:center;font-size:1rem}
+  :is(#expanded-game,#stage:fullscreen) #touch-pad .pad-shoulder::before {display:none}
+  :is(#expanded-game,#stage:fullscreen) #touch-pad .pad-charge {position:absolute;inset:auto 1vw 3% auto;width:var(--grip-size);max-width:none;transform:none;height:13%}
+}
