@@ -1,14 +1,24 @@
 # Dragon Ball Super 93
 
-What if Dragon Ball Super had come out on the Super Nintendo in 1993?
-
-Dragon Ball Super 93 is an unofficial fan-made modification of the French SNES game *Dragon Ball Z: La Légende Saien*. It has 16 fighters, ten English Story chapters plus a bonus, local Versus and a tournament. Desktop players can use a keyboard or a compatible controller. The web player also has multi-touch controls.
-
-[Project site and browser player](https://dragon-ball-super-93.n-fiascaro.chatgpt.site/) · [Cocola on GitHub](https://github.com/Cocola)
+[Play online](https://dragon-ball-super-93.n-fiascaro.chatgpt.site/) · [SNES mod](https://dragon-ball-super-93.n-fiascaro.chatgpt.site/player/) · [Cocola on GitHub](https://github.com/Cocola)
 
 ## Play
 
-Open the site, choose **Play the mod**, then select a file from your own compatible French SNES cartridge. The player verifies the revision and applies the patches on your device. It can remember the file on that device if you choose. To clear it, use the cartridge control in the player.
+Press **Play game** for a quick browser match. Choose from 16 fighters and ten stages, fight the CPU or play someone on the same device. The home page runs a standalone JavaScript duel with the approved pixel artwork. Its rules and synthesized effects are specific to this mode. It needs no cartridge.
+
+The separate SNES mod includes ten English Story chapters plus a bonus, local Versus and a tournament. Select a file from your own compatible French *Dragon Ball Z: La Légende Saien* cartridge. The player verifies it and applies the patches on your device. It can remember the file on that device if you choose.
+
+## Work on quick matches
+
+The gameplay rules live in `arcade/match.js`, rendering in `arcade/display.js`, input and menus in `arcade/player.js`, and synthesized effects in `arcade/audio.js`. Run the simulation tests with Node.js. The Python 3.9+ helper builds a local version from the source and verified public assets. You can also use `--from-directory path/to/built/site` to read media offline.
+
+```sh
+node tools/arcade/test.js
+python tools/arcade/prepare_dev.py --output dist/arcade-dev
+python -m http.server 8000 --bind 127.0.0.1 --directory dist/arcade-dev
+```
+
+Open `http://127.0.0.1:8000/`. To rebuild, choose a fresh output directory. The SNES mod and source download links in this development build point to the public site.
 
 ## Try the art tools
 

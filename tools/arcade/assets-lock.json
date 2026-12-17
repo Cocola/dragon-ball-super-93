@@ -1,0 +1,206 @@
+{
+  "arcade/fighters.json": {
+    "bytes": 73661,
+    "sha256": "232badce4f0e37231c78cdfe7e06972fce13b5fe2367063e7a1ec00145bece47"
+  },
+  "arcade/images/hd-game-sprites-beast-ca4d5c1bd0d66990.png": {
+    "bytes": 184967,
+    "sha256": "ca4d5c1bd0d669900a46eb2a23c33db054fd136e16988d6518ec287cf615f04a"
+  },
+  "arcade/images/hd-game-sprites-beerus-2102a329b7b2fa12.png": {
+    "bytes": 115477,
+    "sha256": "2102a329b7b2fa1284120017c0d58a361effc17f2cd715f6e8ca0559d4f29a5a"
+  },
+  "arcade/images/hd-game-sprites-black-frieza-29b55c8ce857f306.png": {
+    "bytes": 124133,
+    "sha256": "29b55c8ce857f306678f0a7ca31996d542051b66b49647861778411c8985be19"
+  },
+  "arcade/images/hd-game-sprites-blue-34f1ac00967a0f8b.png": {
+    "bytes": 210706,
+    "sha256": "34f1ac00967a0f8bb4c2d236805b0d22959dd9d15a29a879f5d19567445710ee"
+  },
+  "arcade/images/hd-game-sprites-broly-821ee38fec431a96.png": {
+    "bytes": 247167,
+    "sha256": "821ee38fec431a96fbc249c79b7ee05631f40c7709f0b842a69efff8da3f53c4"
+  },
+  "arcade/images/hd-game-sprites-ego-549eaf1ea3b86e33.png": {
+    "bytes": 124439,
+    "sha256": "549eaf1ea3b86e33eef8f9a1cbb0d28d280445d1bcb44e97388f1a25311e383a"
+  },
+  "arcade/images/hd-game-sprites-god-1e0c9c97213b93ea.png": {
+    "bytes": 136519,
+    "sha256": "1e0c9c97213b93ea1ccb0d062ffbcfc6bfd12d7b7f9d6fb898ae09f837bbb694"
+  },
+  "arcade/images/hd-game-sprites-golden-frieza-79b1e96cbc3fdefa.png": {
+    "bytes": 133169,
+    "sha256": "79b1e96cbc3fdefa7e8d59aed61ef21113d404e2f900e5739e8d956d62f36ca6"
+  },
+  "arcade/images/hd-game-sprites-granolah-7e66cb90362b20b8.png": {
+    "bytes": 101171,
+    "sha256": "7e66cb90362b20b8b875cd364fd66326e08a960a4f33a5813d22507e670ccce2"
+  },
+  "arcade/images/hd-game-sprites-hit-376ef49e2fcf1499.png": {
+    "bytes": 138286,
+    "sha256": "376ef49e2fcf149938ac578eeb521e71e042a27823b2aba758798742e9131e0c"
+  },
+  "arcade/images/hd-game-sprites-jiren-4c822839f6f0ad39.png": {
+    "bytes": 128838,
+    "sha256": "4c822839f6f0ad397575951e42ccc691c6d1cb574ff8d6015f324538cc2c9c46"
+  },
+  "arcade/images/hd-game-sprites-moro-d2e475d26dd69b99.png": {
+    "bytes": 178190,
+    "sha256": "d2e475d26dd69b9991bc21937fa855d30f3ec2eab55725fbdef582c1d3f7f628"
+  },
+  "arcade/images/hd-game-sprites-rose-880677c0c0d543ef.png": {
+    "bytes": 266242,
+    "sha256": "880677c0c0d543ef1f9ac41664b941e5ae2a72077ae08ba96ad8aa6002d25c20"
+  },
+  "arcade/images/hd-game-sprites-ssb-5c21f1919e42c625.png": {
+    "bytes": 298178,
+    "sha256": "5c21f1919e42c625d953516fc43a568f7d9a98c74cf5f79317a0119e57651023"
+  },
+  "arcade/images/hd-game-sprites-trunks-be61176204b5b978.png": {
+    "bytes": 123882,
+    "sha256": "be61176204b5b9784f49755e9db5ff297465cbc09227495a658923c2d3a7be17"
+  },
+  "arcade/images/hd-game-sprites-ui-a8a045878d435671.png": {
+    "bytes": 166596,
+    "sha256": "a8a045878d435671895d8a067c1a39c7e34efeb399e371f4ee387b447f713a54"
+  },
+  "media/duel-key-art-small.webp": {
+    "bytes": 143580,
+    "sha256": "e3f1dd2ea9ec53a14689cef5e538397026efdf2cbc24293dd77fd699de9639ab"
+  },
+  "media/duel-key-art.webp": {
+    "bytes": 441798,
+    "sha256": "77d2b5cb9896aeeb7c76710340cda68d4f55d0bd4403640af40d1f9b4ac01f9b"
+  },
+  "media/four-star.png": {
+    "bytes": 5721,
+    "sha256": "796514b9522180d2137fc043e839cb5d6dcef7a420c0936acc821f730d1c04c1"
+  },
+  "player/assets/arena-beerus.png": {
+    "bytes": 16234,
+    "sha256": "feaa417773154b6e17225478ddbdf81a99abcbc49f00044c632a8eea89ee93ca"
+  },
+  "player/assets/arena-cereal.png": {
+    "bytes": 19237,
+    "sha256": "de79037c9dc4b51dd0eef33598a56e64816c7e6c485e492025987084341101de"
+  },
+  "player/assets/arena-earth.png": {
+    "bytes": 16497,
+    "sha256": "799fda90a7ca142837a27ed930f82e9dcf726582c8b81316b7dcaf56ea1b15fc"
+  },
+  "player/assets/arena-forest.png": {
+    "bytes": 21081,
+    "sha256": "04024b900a551e03991a9b7f5fd4aa2981d7b25b6bac4bfed361950ae9a3382d"
+  },
+  "player/assets/arena-future.png": {
+    "bytes": 21631,
+    "sha256": "efbd0772aa74a7db076e60340a42ac9b52afaf1aa7c736cd2d2ac360e7f8d48c"
+  },
+  "player/assets/arena-glacier.png": {
+    "bytes": 24880,
+    "sha256": "d527b109c581957a5736f354e65649e442d0052967e950bae3a31446f2372d5b"
+  },
+  "player/assets/arena-namek.png": {
+    "bytes": 15950,
+    "sha256": "b946840e3f51b6caf25027e28e70f45433d6062c5b921735f0db366f525f2d0d"
+  },
+  "player/assets/arena-u6.png": {
+    "bytes": 17182,
+    "sha256": "d54b1e0357b1b86a6f800698e6a003b69c706f206e884dfdcdbfc220298d68c9"
+  },
+  "player/assets/beast-portrait.png": {
+    "bytes": 1609,
+    "sha256": "081bc0d0429f812b4e90be2c8c3c0ad34749ec34165f362338b5bdf19c2aabb8"
+  },
+  "player/assets/beerus-portrait.png": {
+    "bytes": 1391,
+    "sha256": "96d4d5258ae6b011fdcb9a4d80a34cf1cb569afb5c5743a92829fe1a31795469"
+  },
+  "player/assets/black-frieza-portrait.png": {
+    "bytes": 1331,
+    "sha256": "975e8fd6c690a72c85a1ee5aeae05aca49a081a2ce10c6ff0a8a339ca77ec59d"
+  },
+  "player/assets/blue-portrait.png": {
+    "bytes": 1116,
+    "sha256": "aaafe9728f2f5d5474f6ee9d9ade04c02774d2d1dea666fd8a38a21f7b4fc95b"
+  },
+  "player/assets/broly-portrait.png": {
+    "bytes": 2460,
+    "sha256": "2abd9466a2826b8ad6b24e483358e92559e47c113715b98e2bcea63e3b565273"
+  },
+  "player/assets/ego-portrait.png": {
+    "bytes": 1116,
+    "sha256": "b6529ccefabcf16315dffbfe0f2dbfb9d42f408c7091e4cd8d7fac72ed92caa5"
+  },
+  "player/assets/god-portrait.png": {
+    "bytes": 1616,
+    "sha256": "4e4bb6c1b860b59acf4958153c0df862cd3815dffe52b7547d6412d7dbaba061"
+  },
+  "player/assets/golden-frieza-portrait.png": {
+    "bytes": 1406,
+    "sha256": "49f8f282ef85e5c736d13804230ff9893aab53f97fdee91f529a90cf880ca2bc"
+  },
+  "player/assets/granolah-portrait.png": {
+    "bytes": 1421,
+    "sha256": "c0b8ebda2d8f9bcae3711f7b238a3b50aace1299e910178b4e172d9a01166569"
+  },
+  "player/assets/hit-portrait.png": {
+    "bytes": 1703,
+    "sha256": "0997ecefb75ee5a317f74bddc503191a01e868279e98858e55e324f187558c9f"
+  },
+  "player/assets/jiren-portrait.png": {
+    "bytes": 1278,
+    "sha256": "a3956c7f1aac2662e7fbac0f554263570b2f16eb6df14eb18167edfd2452189d"
+  },
+  "player/assets/moro-portrait.png": {
+    "bytes": 2253,
+    "sha256": "df16723d410f0a5f428c20828cf4d3f4b39d902640cfd9ea08e1688dc5ca2cca"
+  },
+  "player/assets/orbit.png": {
+    "bytes": 35833,
+    "sha256": "e863450089628ee0ce862eb23f9a8420ca693ff894e9d6b8d5f3d3e939cf58ae"
+  },
+  "player/assets/rose-portrait.png": {
+    "bytes": 1153,
+    "sha256": "7e111a0f836af86164cf3ee7411c2220c29eb2c48ce0d232a2a9ebbb51f1915c"
+  },
+  "player/assets/ssb-portrait.png": {
+    "bytes": 1347,
+    "sha256": "32e74238d1775bf321881a88b0f93fae8a7a8042599b4ace817dd2eb13481139"
+  },
+  "player/assets/trunks-portrait.png": {
+    "bytes": 2056,
+    "sha256": "15ed22ef40c45e748d48c88d26022d9b5aef46b2bdb17c2aaaa4ea98111bf7d0"
+  },
+  "player/assets/ui-portrait.png": {
+    "bytes": 1261,
+    "sha256": "9c09cada6c7ad16c98de478f07fbf8cf9b8237e0ae574643ee96b5dae83a3bae"
+  },
+  "player/assets/void.png": {
+    "bytes": 19061,
+    "sha256": "c7dd748f0a66fcb30ab3100f8ecebd7e6d46e68c1d0f5ba208598cacc648c30f"
+  },
+  "styles/barlow-condensed-italic.woff": {
+    "bytes": 18360,
+    "sha256": "baf57aad1436f86dfddcad61914d5f984fbd0842b7df9a3e23c3ae85901d553c"
+  },
+  "styles/barlow-condensed.woff": {
+    "bytes": 17400,
+    "sha256": "ee44e4c34d28fd9fc072367a64405e1fa752d2854e31d900e665e4c88207e6b4"
+  },
+  "styles/barlowcondensed-license.txt": {
+    "bytes": 4377,
+    "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+  },
+  "styles/dm-sans.woff": {
+    "bytes": 11900,
+    "sha256": "faab921983a395a8478e375f1dd95d23fa533f3169de4c5d2067b50a7fea8fa6"
+  },
+  "styles/dmsans-license.txt": {
+    "bytes": 4482,
+    "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1"
+  }
+}
