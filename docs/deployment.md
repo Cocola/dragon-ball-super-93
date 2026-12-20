@@ -46,4 +46,6 @@ vercel deploy --prebuilt --prod --skip-domain --scope nfiascaro-1128s-projects
 
 Verify the returned staged production URL, then promote that same deployment. Confirm the production archive's SHA-256 matches the pinned value. After seeding, test a Git preview without any local archive to verify the normal remote build path. A manual upload alone does not establish that later Git builds will work.
 
+The deployed gameplay comes from the compiled archive. Editing the contributor files in `game/player/` does not replace the embedded copies in that archive; rebuild the complete edition from the original V23 assembly environment before releasing gameplay changes.
+
 A different compiled game version requires an explicit archive size/hash update and a new seed. Do not silently replace the existing checksum-named archive with different bytes.

@@ -8,7 +8,7 @@ The complete V23 was reconstructed in the original **DBS SNES** development envi
 
 Local browser validation reached a native SNES fight (Gohan Beast versus Vegeta Blue), the Story chapter flow and the World Tournament fighter selector, with no cartridge picker and no JavaScript errors observed. Audio capture was unavailable in the local browser tools; the original session's native audio-buffer tests remain the available audio evidence.
 
-The deployment build now consumes the verified complete ZIP and adds automatic power-on. Production deployment and a Git build using the hosted archive are being validated; the final deployment evidence will be added after those checks succeed.
+The deployment build consumes the verified complete ZIP and adds automatic power-on. The complete game is deployed publicly on the personal Hobby project, and the normal Git build path has succeeded without a local archive. The native title screen was observed in the public browser with “Press Start” and no cartridge picker.
 
 ## Source and recovered artifacts
 
@@ -59,3 +59,20 @@ These checks were reported by the original environment. The local transfer and b
 4. Update the deployment build to serve this verified static edition, preserve `/player/` compatibility, and remove the current homepage-to-cartridge-picker routing. Ensure subsequent Git deployments reproduce the complete build rather than silently restoring the picker.
 5. Deploy through the existing personal Hobby project `nfiascaro-1128s-projects/dragon-ball-super-93`. Do not use the professional Méthode Aristote workspace. Keep the existing ChatGPT Site available as a fallback.
 6. Verify the public domain serves the expected game and record the source commit, archive checksum, Vercel deployment ID and browser results here. Mark recovery and deployment complete only after those checks succeed.
+
+## Verified deployment evidence
+
+| Check | Result |
+| --- | --- |
+| Personal project | `nfiascaro-1128s-projects/dragon-ball-super-93` |
+| Production URL | https://dragon-ball-super-93.vercel.app/ |
+| Seed deployment | `dpl_376savCuDpeGEcqQLn9txzbTFv3N` — tested prebuilt output, then promoted |
+| Git preview | `dpl_7vTbd32bKRe6e3dNdGGhbXcU1T6A`, source `ff82b1672217edba7947cc53aa3f03693100166a` |
+| First verified Git production | `dpl_2fgF7rok4bJk1fjvRkwouA9FiiCP`, source `ba0f0acd44c6cfcb5e975e712e56ac6fdc2dd866` |
+| Migration PR | https://github.com/Cocola/dragon-ball-super-93/pull/4 — merged |
+| Public build metadata | `edition: complete-snes-v23`, `cartridge_picker: false`, matching Git production SHA |
+| Hosted source archive | `/releases/dbs-snes-v23-static-94aa0b676a1db624.zip`, matching the original SHA-256 |
+| Public pages | Game, move list, notices and startup script: HTTP 200; press route: HTTP 404 |
+| Browser | Public native title with “Press Start”; local SNES fight, Story chapter flow and Tournament selector verified |
+
+These IDs record the successful rollout; later documentation-only deployments may have a newer source SHA. `build-info.json` on the live domain identifies the currently served source commit and archive hash.
