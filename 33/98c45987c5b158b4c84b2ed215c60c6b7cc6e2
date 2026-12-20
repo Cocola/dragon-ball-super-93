@@ -1,0 +1,21 @@
+README.md
+  s_d1944943cef67c::t_6cb87641dfaf76 3
+docs/deployment.md
+  s_d1944943cef67c::t_e3d454296199bc 13-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3398c45987c5b158b4c84b2ed215c60c6b7cc6e2",
+  "prompts": {},
+  "sessions": {
+    "s_d1944943cef67c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283c9-9c6e-7262-a130-75a4938ecae9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
