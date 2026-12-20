@@ -4,25 +4,20 @@
 
 ## Play
 
-The website opens the SNES cartridge player directly. Select a file from your own compatible French *Dragon Ball Z: La Légende Saien* cartridge. The player verifies it and applies the patches on your device. After verification, the game powers on automatically. Opt in to remembering the file to start automatically on future visits on the same device and browser.
+The website runs the complete SNES V23 with its game data, native voices and reviewed artwork integrated. It powers on at page load: no cartridge file selection is required. Press Start at the native title screen, then choose Story, Versus or World Tournament.
 
-The mod includes ten English Story chapters plus a bonus, local Versus and a tournament. The standalone JavaScript duel remains available in the source tree for development; it is not deployed on the public website.
+The standalone JavaScript duel remains available in the source tree for development; it is not deployed on the public website. The cartridge-picker tools also remain available for contributors working with their own cartridge.
 
-## Complete V23 recovery
+## Build the complete V23 website
 
-The original V23 also has a complete, self-contained SNES build with integrated game data and no cartridge picker. That build was reconstructed in the original development environment; its archive has not yet been transferred to this checkout or deployed on Vercel. The website build below still produces the cartridge-picker edition.
-
-See [complete V23 recovery and deployment status](docs/v23-complete-recovery.md) for the exact archive names, checksums, verification results and remaining work. Compressing this repository alone does not recreate the complete edition.
-
-## Build the cartridge-player website
-
-The monorepo contains the website in `website/`, the duel and browser player in `game/`, build and art tools in `tools/`, and deployment documentation in `docs/`. See [deployment and asset setup](docs/deployment.md) for Vercel and offline builds.
+The monorepo contains deployment code in `website/`, game/runtime sources in `game/`, contributor tools in `tools/`, and documentation in `docs/`. The complete compiled archive is kept outside Git and verified by SHA-256 at every build.
 
 ```sh
-node tools/arcade/test.js
-python3 website/build.py
+FULL_GAME_ARCHIVE=/path/to/DBS-SNES-V23-static.zip python3 website/build.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory website/dist
 ```
+
+Without an explicit local archive, the build uses `private/v23/DBS-SNES-V23-static.zip` if present, or downloads the pinned archive carried by the current production deployment. See [deployment and archive recovery](docs/deployment.md) and [V23 verification history](docs/v23-complete-recovery.md). Keep a local backup of the original ZIP for a fresh deployment or disaster recovery.
 
 ## Work on quick matches
 
