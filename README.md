@@ -8,7 +8,13 @@ The website opens the SNES cartridge player directly. Select a file from your ow
 
 The mod includes ten English Story chapters plus a bonus, local Versus and a tournament. The standalone JavaScript duel remains available in the source tree for development; it is not deployed on the public website.
 
-## Build the complete website
+## Complete V23 recovery
+
+The original V23 also has a complete, self-contained SNES build with integrated game data and no cartridge picker. That build was reconstructed in the original development environment; its archive has not yet been transferred to this checkout or deployed on Vercel. The website build below still produces the cartridge-picker edition.
+
+See [complete V23 recovery and deployment status](docs/v23-complete-recovery.md) for the exact archive names, checksums, verification results and remaining work. Compressing this repository alone does not recreate the complete edition.
+
+## Build the cartridge-player website
 
 The monorepo contains the website in `website/`, the duel and browser player in `game/`, build and art tools in `tools/`, and deployment documentation in `docs/`. See [deployment and asset setup](docs/deployment.md) for Vercel and offline builds.
 

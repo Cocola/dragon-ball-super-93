@@ -12,6 +12,8 @@ The homepage redirects directly to the SNES cartridge picker at `/player/`. The 
 
 Production: [dragon-ball-super-93.vercel.app](https://dragon-ball-super-93.vercel.app/). The original ChatGPT Site remains the build-time asset mirror and fallback.
 
+The requested migration to the complete V23 without a cartridge picker is tracked in [complete V23 recovery](v23-complete-recovery.md). It has not been deployed. The commands in this document currently build the cartridge-picker edition.
+
 ## Vercel
 
 - Connect `Cocola/dragon-ball-super-93`, production branch `main`, to the personal Hobby workspace `nfiascaro-1128s-projects`.

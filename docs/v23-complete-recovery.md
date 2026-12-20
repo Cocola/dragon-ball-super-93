@@ -1,0 +1,59 @@
+# Complete V23 recovery
+
+## Current status
+
+The requested outcome is the complete SNES V23 opening directly on the personal Vercel site, without asking the visitor to select a cartridge. The standalone JavaScript duel and its synthesized sound effects are a separate implementation and do not satisfy that request. Press materials are no longer part of the published site.
+
+The complete V23 has been reconstructed in the original development environment, in the **DBS SNES** session. Its files have not yet been transferred to this local checkout. The current Vercel build still produces the cartridge-picker edition through `website/build.py`; no deployment of the complete archive has been verified.
+
+Reading the other session's transcript provides its commands and verification reports, not the attached binary files. The old development preview currently requires an authenticated OpenAI browser session. An authenticated download or a user-supplied copy of the archive is still needed before local verification and deployment can proceed.
+
+## Source and recovered artifacts
+
+The original build environment contains `/workspace/duel/local-v23/`. Its `portable.py` assembles the actual SNES runtime, game data, native fighter patches, voices and assets into a self-contained HTML page. These additional binary inputs are not present in the public source repository.
+
+The original assembly command, to run in that environment, is:
+
+```sh
+python3 /workspace/duel/local-v23/portable.py \
+  --output /workspace/Dragon-Ball-Super-SNES-v23.zip
+```
+
+The reconstruction produced these attachments under `/workspace/attachments/V23/` in that environment:
+
+| Artifact | Purpose | Size (bytes) | SHA-256 |
+| --- | --- | ---: | --- |
+| `DBS-SNES-V23-offline.zip` | Original portable edition with `Play.html` | 5,676,878 | `66fcb8f73206e31413ec7ba4654fae6bed86d5e2e91d8a78b844a52254d9c0ea` |
+| `DBS-SNES-V23-static.zip` | Static hosting edition with `index.html` | 5,676,880 | `94aa0b676a1db624cf8119c30a98476db33ca062562c821aae0e247e4d6435cd` |
+| `DBS-SNES-V23-inventory.json` | Detailed resource inventory, archive hashes and recorded checks | — | Recorded in the original attachment |
+
+The static archive renames the portable entry point from `Play.html` to `index.html`. The package also contains `moves.pdf`, `Credits.txt` and `Readme.txt`. The game resources are embedded in the HTML, so this edition does not need the public cartridge picker or the build-time asset mirror to run.
+
+The complete archive includes the original commercial game in Classic mode. Keep its licensing scope distinct from the original project tools; retain all third-party notices. See [licensing scope](../LICENSING.md). The archive and its embedded cartridge data have not been added to this public source repository.
+
+## Verification reported by the original session
+
+- The rebuilt offline archive matches the latest original archive byte for byte.
+- The package contains 16 fighters, 27 native patches and 90 embedded resources.
+- Eight native match pairs covering the 16 fighters were launched with the SNES engine and voices. Each produced a 256 × 224 image and an audio buffer.
+- ZIP integrity and local HTTP serving of the static entry point and companion documents passed.
+- A pre-existing `round-aura.cjs` check reported a slot 5 mismatch: 35 stored versus 34 calculated. The original build was preserved without changing that behavior.
+- The complete browser interface was not retested during reconstruction. Local browser verification and public deployment verification remain outstanding.
+
+These are reports from the original environment, not evidence that the files have arrived on this Mac or that Vercel serves them.
+
+## Resume after the transfer
+
+1. Download `DBS-SNES-V23-static.zip` and its inventory from the original session. Store them outside tracked sources, for example in the ignored `private/v23/` directory. Do not substitute `DBS93-local.zip`, `DBS93-Vercel.zip` or `community-tools.zip`: those are source/cartridge-picker exports.
+2. Verify the archive before extraction:
+
+   ```sh
+   shasum -a 256 private/v23/DBS-SNES-V23-static.zip
+   python3 -m zipfile -t private/v23/DBS-SNES-V23-static.zip
+   ```
+
+   The digest must equal the static archive SHA-256 in the table above.
+3. Extract into an isolated directory and serve that directory over local HTTP. Check the original title/start flow, a real SNES fight, voices, Story, local Versus, Tournament and touch controls. There must be no cartridge selection step and no substitution with the JavaScript duel.
+4. Update the deployment build to serve this verified static edition, preserve `/player/` compatibility, and remove the current homepage-to-cartridge-picker routing. Ensure subsequent Git deployments reproduce the complete build rather than silently restoring the picker.
+5. Deploy through the existing personal Hobby project `nfiascaro-1128s-projects/dragon-ball-super-93`. Do not use the professional Méthode Aristote workspace. Keep the existing ChatGPT Site available as a fallback.
+6. Verify the public domain serves the expected game and record the source commit, archive checksum, Vercel deployment ID and browser results here. Mark recovery and deployment complete only after those checks succeed.
