@@ -1,0 +1,18 @@
+game/player/index.html
+  h_ea8457567fd436 8-9
+tools/player/player-source/cartridge.css
+  h_ea8457567fd436 28,30-31,62
+tools/player/player-source/cartridge.html
+  h_ea8457567fd436 4-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "de1a5513116b79a7e7bac6abdc425bcbb5a51319",
+  "prompts": {},
+  "humans": {
+    "h_ea8457567fd436": {
+      "author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
