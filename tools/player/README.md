@@ -1,6 +1,6 @@
 # Work on the local-cartridge player
 
-The browser reads a French SNES cartridge supplied through the file picker. It checks the SHA-256 digest on the device, handles the common 512-byte copier header, then derives the arenas and the requested fighters. Optional storage uses IndexedDB on that device. The player provides a control to eject or forget the cartridge.
+The browser reads a French SNES cartridge supplied through the file picker. It checks the SHA-256 digest on the device, handles the common 512-byte copier header, then derives the arenas and the requested fighters. After verification, the game powers on automatically. Optional storage uses IndexedDB on that device; a remembered cartridge starts automatically on future visits. The player provides a control to eject or forget the cartridge.
 
 ## Run a development copy
 
@@ -22,3 +22,9 @@ The supported headerless cartridge is 2,097,152 bytes. Its SHA-256 is `dd920a8f2
 - `build_public_player.py` is the release builder. Maintainers with an existing V23 development player and a matching local cartridge can install the PDF dependency with `python -m pip install -r tools/player/requirements-public-player.txt`, then build with `python tools/player/build_public_player.py --player /path/to/local-v23 --base /path/to/my-french.sfc --output /path/to/new/player`. The output contains forward patches. The [maintainer notes](PLAYER-BUILD.md) list the inputs and credits.
 
 Check a wrong revision, a valid local file, refreshing after opting into storage, forgetting the saved file, and starting a fight. For a touch-input change, also test diagonals with a second finger held on an action button. If a browser blocks persistent storage, the current session can still use the selected cartridge.
+
+Run the cartridge startup checks without a commercial ROM:
+
+```sh
+node tools/player/test_cartridge.js
+```

@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "node ../tools/arcade/test.js && python3 build.py",
+  "buildCommand": "node ../tools/arcade/test.js && node ../tools/player/test_cartridge.js && python3 build.py",
   "outputDirectory": "dist",
   "trailingSlash": true,
   "redirects": [

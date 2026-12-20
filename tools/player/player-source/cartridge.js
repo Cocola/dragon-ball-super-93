@@ -128,8 +128,7 @@
         ? 'Device storage is unavailable. The cartridge is loaded for this visit.'
         : stored ? 'Cartridge saved on this device.' : 'Cartridge loaded for this visit.';
       document.body.dataset.cartridge = 'ready';
-      const target = byId('power-on').offsetWidth ? byId('power-on') : byId('nav-versus');
-      target.focus({preventScroll:true});
+      byId('power-on').click();
     } catch (error) {
       status.textContent = error.message;
       const retry = byId('reload-cartridge');
@@ -143,7 +142,7 @@
     fileInput.value = '';
     begin(file, false);
   });
-  savedButton.onclick = async () => {
+  async function loadSaved() {
     if (loading) return;
     setBusy(true);
     let saved;
@@ -153,9 +152,10 @@
       status.textContent = 'Device storage is unavailable. Choose your cartridge file.';
     }
     setBusy(false);
-    if (saved instanceof ArrayBuffer) begin(new Blob([saved]), true);
+    if (saved instanceof ArrayBuffer) await begin(new Blob([saved]), true);
     else { setStored(false); status.textContent ||= 'Choose your local cartridge file.'; }
-  };
+  }
+  savedButton.onclick = loadSaved;
   async function forget() {
     await storage('readwrite', store => store.delete(spec.sha));
     setStored(false);
@@ -184,10 +184,14 @@
   };
   byId('reload-cartridge').onclick = () => window.location.reload();
   setStored(false);
-  // Only metadata is read here. Load the saved two-megabyte file after the player asks.
-  // File selection stays available even if a storage permission prompt is pending.
+  // Saving is opt-in. Reuse that local cartridge automatically on the next visit.
+  // File selection stays available while checking whether a saved copy exists.
   storage('readonly', store => store.count(spec.sha))
-    .then(count => { if (!loading && !activeImage) setStored(count > 0); })
+    .then(count => {
+      if (loading || activeImage) return;
+      setStored(count > 0);
+      if (count > 0) return loadSaved();
+    })
     .catch(() => {
       canRemember = false;
       remember.disabled = true;

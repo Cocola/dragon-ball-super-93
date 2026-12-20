@@ -4,7 +4,7 @@
 
 ## Play
 
-The website opens the SNES cartridge player directly. Select a file from your own compatible French *Dragon Ball Z: La Légende Saien* cartridge. The player verifies it and applies the patches on your device. It can remember the file on that device if you choose.
+The website opens the SNES cartridge player directly. Select a file from your own compatible French *Dragon Ball Z: La Légende Saien* cartridge. The player verifies it and applies the patches on your device. After verification, the game powers on automatically. Opt in to remembering the file to start automatically on future visits on the same device and browser.
 
 The mod includes ten English Story chapters plus a bonus, local Versus and a tournament. The standalone JavaScript duel remains available in the source tree for development; it is not deployed on the public website.
 
