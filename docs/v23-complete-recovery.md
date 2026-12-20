@@ -4,9 +4,11 @@
 
 The requested outcome is the complete SNES V23 opening directly on the personal Vercel site, without asking the visitor to select a cartridge. The standalone JavaScript duel and its synthesized sound effects are a separate implementation and do not satisfy that request. Press materials are no longer part of the published site.
 
-The complete V23 has been reconstructed in the original development environment, in the **DBS SNES** session. Its files have not yet been transferred to this local checkout. The current Vercel build still produces the cartridge-picker edition through `website/build.py`; no deployment of the complete archive has been verified.
+The complete V23 was reconstructed in the original **DBS SNES** development environment and has now been supplied to the local session as `DBS-SNES-V23-static.zip`. Its size and SHA-256 match the recorded artifact. A backup is stored in the ignored `private/v23/` directory.
 
-Reading the other session's transcript provides its commands and verification reports, not the attached binary files. The old development preview currently requires an authenticated OpenAI browser session. An authenticated download or a user-supplied copy of the archive is still needed before local verification and deployment can proceed.
+Local browser validation reached a native SNES fight (Gohan Beast versus Vegeta Blue), the Story chapter flow and the World Tournament fighter selector, with no cartridge picker and no JavaScript errors observed. Audio capture was unavailable in the local browser tools; the original session's native audio-buffer tests remain the available audio evidence.
+
+The deployment build now consumes the verified complete ZIP and adds automatic power-on. Production deployment and a Git build using the hosted archive are being validated; the final deployment evidence will be added after those checks succeed.
 
 ## Source and recovered artifacts
 
@@ -38,11 +40,11 @@ The complete archive includes the original commercial game in Classic mode. Keep
 - Eight native match pairs covering the 16 fighters were launched with the SNES engine and voices. Each produced a 256 × 224 image and an audio buffer.
 - ZIP integrity and local HTTP serving of the static entry point and companion documents passed.
 - A pre-existing `round-aura.cjs` check reported a slot 5 mismatch: 35 stored versus 34 calculated. The original build was preserved without changing that behavior.
-- The complete browser interface was not retested during reconstruction. Local browser verification and public deployment verification remain outstanding.
+- The complete browser interface was not retested during reconstruction. The local browser check is recorded above; the original reconstruction did not test that interface.
 
-These are reports from the original environment, not evidence that the files have arrived on this Mac or that Vercel serves them.
+These checks were reported by the original environment. The local transfer and browser results are recorded separately above.
 
-## Resume after the transfer
+## Reproduce the transfer and verify a release
 
 1. Download `DBS-SNES-V23-static.zip` and its inventory from the original session. Store them outside tracked sources, for example in the ignored `private/v23/` directory. Do not substitute `DBS93-local.zip`, `DBS93-Vercel.zip` or `community-tools.zip`: those are source/cartridge-picker exports.
 2. Verify the archive before extraction:

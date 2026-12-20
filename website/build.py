@@ -1,40 +1,78 @@
-"""Build the static website from source and checksum-verified public assets."""
+"""Publish the verified complete SNES V23, including its embedded game data."""
+import hashlib
+import io
+import json
 import os
-import sys
+import shutil
 import tempfile
+import zipfile
 from pathlib import Path
+from urllib.request import urlopen
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-sys.path.insert(0, str(ROOT))
-from tools.player import prepare_dev as player
+ARCHIVE_SHA256 = '94aa0b676a1db624cf8119c30a98476db33ca062562c821aae0e247e4d6435cd'
+ARCHIVE_BYTES = 5676880
+ARCHIVE_NAME = 'dbs-snes-v23-static-' + ARCHIVE_SHA256[:16] + '.zip'
+ARCHIVE_URL = 'https://dragon-ball-super-93.vercel.app/releases/' + ARCHIVE_NAME
+EXPECTED_FILES = {'index.html', 'moves.pdf', 'Credits.txt', 'Readme.txt'}
 
-ASSET_SITE = 'https://dragon-ball-super-93.n-fiascaro.chatgpt.site/'
+
+def read_archive():
+    configured = os.getenv('FULL_GAME_ARCHIVE')
+    local = Path(configured).expanduser() if configured else ROOT / 'private/v23/DBS-SNES-V23-static.zip'
+    if configured or local.is_file():
+        data = local.read_bytes()
+    else:
+        url = os.getenv('FULL_GAME_ARCHIVE_URL', ARCHIVE_URL)
+        if not url.startswith('https://'):
+            raise ValueError('The complete game archive must use HTTPS')
+        with urlopen(url, timeout=60) as response:
+            data = response.read(ARCHIVE_BYTES + 1)
+    if len(data) != ARCHIVE_BYTES or hashlib.sha256(data).hexdigest() != ARCHIVE_SHA256:
+        raise ValueError('Wrong complete V23 archive: size or SHA-256 mismatch')
+    return data
 
 
 def build():
-    mirror = Path(os.environ['ASSET_DIR']).resolve() if os.getenv('ASSET_DIR') else None
-    source = os.getenv('ASSET_BASE_URL', ASSET_SITE).rstrip('/') + '/'
-    if not source.startswith('https://'):
-        raise ValueError('Asset host must use HTTPS')
-    domain = os.getenv('VERCEL_PROJECT_PRODUCTION_URL') or os.getenv('VERCEL_URL')
-    public = os.getenv('SITE_URL') or ('https://' + domain if domain else ASSET_SITE)
-    public = public.rstrip('/') + '/'
-    if not public.startswith('https://') or any(c.isspace() or c in '\"<>' for c in public):
-        raise ValueError('Invalid SITE_URL')
-
+    data = read_archive()
     with tempfile.TemporaryDirectory(dir=HERE, prefix='.build-') as tmp:
         stage = Path(tmp) / 'out'
         stage.mkdir()
-        player.build(stage / 'player', mirror / 'player' if mirror else None, source + 'player/')
-        (stage / 'index.html').write_text((HERE / 'index.html').read_text().replace(ASSET_SITE, public))
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            if len(archive.namelist()) != len(EXPECTED_FILES) or set(archive.namelist()) != EXPECTED_FILES:
+                raise ValueError('Unexpected complete V23 file inventory')
+            for name in sorted(EXPECTED_FILES):
+                (stage / name).write_bytes(archive.read(name))
+        html = (stage / 'index.html').read_text()
+        if 'id="choose-rom"' in html or 'id="power-on"' not in html:
+            raise ValueError('The archive must contain the complete SNES player, without a cartridge picker')
+        # Keep the original cartridge, engine and voices intact; power on at page load.
+        html = html.replace('</body>', '<script src="/start-game.js"></script></body>')
+        (stage / 'index.html').write_text(html)
+        shutil.copyfile(HERE / 'start-game.js', stage / 'start-game.js')
+        # Retain the exact source archive in each release so future Git builds can
+        # reproduce it without putting commercial cartridge data in the source repo.
+        (stage / 'releases').mkdir()
+        (stage / 'releases' / ARCHIVE_NAME).write_bytes(data)
+        (stage / 'player').mkdir()
+        (stage / 'player/index.html').write_text(
+            '<!doctype html><html lang="en"><meta charset="utf-8">'
+            '<meta http-equiv="refresh" content="0; url=../">'
+            '<title>Dragon Ball Super 93</title><a href="../">Play Dragon Ball Super 93</a></html>')
+        (stage / 'build-info.json').write_text(json.dumps({
+            'edition': 'complete-snes-v23', 'archive_sha256': ARCHIVE_SHA256,
+            'source_commit': os.getenv('VERCEL_GIT_COMMIT_SHA'),
+            'cartridge_picker': False,
+        }, indent=2) + '\n')
         output = HERE / 'dist'
         if output.exists():
-            if output.is_symlink() or not (output / 'player/player-manifest.json').is_file():
+            generated = (output / 'build-info.json').is_file() or (output / 'player/player-manifest.json').is_file()
+            if output.is_symlink() or not generated:
                 raise ValueError('Move the existing dist directory first')
             output.rename(Path(tmp) / 'previous')
         stage.rename(output)
-    print('Ready:', output)
+    print('Complete SNES V23 ready:', output)
 
 
 if __name__ == '__main__':

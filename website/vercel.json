@@ -7,8 +7,8 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/",
-      "destination": "/player/",
+      "source": "/player/:path*",
+      "destination": "/",
       "permanent": false
     }
   ]
