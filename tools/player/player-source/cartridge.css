@@ -25,17 +25,10 @@ body[data-cartridge=ready] > #cartridge-gate { display:none }
   overflow:hidden;border-radius:1.3rem;box-shadow:0 3px #a5a7b0,0 16px 32px #38374522;background:#f4f4f6;
 }
 .cartridge-match {
-  --pixel: clamp(1.35px, .45cqw, 2.2px); --ground:15%;
-  position:relative; isolation:isolate; overflow:hidden; min-height:300px;container-type:inline-size;
-  background:#123437 url(assets/void.png) center 80% / cover no-repeat;
-  image-rendering:pixelated;
+  position:relative; overflow:hidden; min-height:300px; background:#08202b;
 }
-.cartridge-match img { position:absolute; height:auto; image-rendering:pixelated }
-.cartridge-beast { left:28%; width:calc(33 * var(--pixel)); bottom:var(--ground); transform:translateX(-50%) }
-.cartridge-vegeta { left:72%; width:calc(104 * var(--pixel)); bottom:calc(var(--ground) - 5 * var(--pixel)); transform:translateX(-50%) scaleX(-1) }
-.cartridge-match strong {
-  position:absolute; bottom:0; left:0; right:0; padding:.46rem .8rem;
-  background:#201e1a; color:#f5f0e5; font:700 .91rem/1.2 var(--display); letter-spacing:.055em; text-transform:uppercase;
+.cartridge-title {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain; image-rendering:pixelated;
 }
 .cartridge-setup { padding:clamp(24px,4.1vw,65px); align-self:center }
 #cartridge-gate h1 { font:italic 800 clamp(2.85rem,5.1vw,5rem)/.9 var(--display); letter-spacing:-.04em; text-transform:uppercase; margin:0 0 1.1rem; text-wrap:balance }
@@ -66,6 +59,6 @@ body[data-cartridge=ready] > #cartridge-gate { display:none }
   .cartridge-nav { min-height:3.6rem }
   .cartridge-nav a { font-size:1.9rem }
   .cartridge-panel {grid-template-columns:1fr;margin:1.5rem auto 0}
-  .cartridge-match { --pixel:clamp(1.05px,.36cqw,1.8px);--ground:21%;min-height:0;height:clamp(142px,43vw,228px);background-position:center 73% }
+  .cartridge-match { min-height:0;aspect-ratio:8 / 7 }
   .cartridge-setup { padding:clamp(20px,5vw,34px) }
 }
