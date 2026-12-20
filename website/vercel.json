@@ -4,5 +4,12 @@
   "installCommand": "",
   "buildCommand": "node ../tools/arcade/test.js && python3 build.py",
   "outputDirectory": "dist",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/player/",
+      "permanent": false
+    }
+  ]
 }
