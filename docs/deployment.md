@@ -10,6 +10,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory website/dist
 
 Check the browser duel at `/`, the cartridge picker at `/player/` and the launch page at `/press/`. The public build contains no commercial cartridge. Generated files stay out of Git.
 
+Production: [dragon-ball-super-93.vercel.app](https://dragon-ball-super-93.vercel.app/). The original ChatGPT Site remains the build-time asset mirror and fallback.
+
 ## Vercel
 
 - Connect `Cocola/dragon-ball-super-93`, production branch `main`, to the personal Hobby workspace `nfiascaro-1128s-projects`.

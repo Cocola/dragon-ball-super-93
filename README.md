@@ -1,6 +1,6 @@
 # Dragon Ball Super 93
 
-[Play online](https://dragon-ball-super-93.n-fiascaro.chatgpt.site/) · [SNES mod](https://dragon-ball-super-93.n-fiascaro.chatgpt.site/player/) · [Cocola on GitHub](https://github.com/Cocola)
+[Play online](https://dragon-ball-super-93.vercel.app/) · [SNES mod](https://dragon-ball-super-93.vercel.app/player/) · [Cocola on GitHub](https://github.com/Cocola)
 
 ## Play
 
