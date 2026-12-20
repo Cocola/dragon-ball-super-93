@@ -25,8 +25,10 @@ def build(destination, mirror, site_url=SITE):
                    'arcade/display.js', 'arcade/player.js', 'arcade/audio.js']
         for name in sources:
             (stage / name).parent.mkdir(exist_ok=True)
-            if name in ('index.html', 'arcade/game.css'):
-                source = ROOT / 'website' / name
+            if name == 'index.html':
+                source = ROOT / 'game/arcade.html'
+            elif name == 'arcade/game.css':
+                source = ROOT / 'game/arcade.css'
             else:
                 source = ROOT / 'game' / (name[7:] if name.startswith('arcade/') else name)
             copyfile(source, stage / name)

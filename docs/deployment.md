@@ -8,14 +8,14 @@ python3 website/build.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory website/dist
 ```
 
-Check the browser duel at `/`, the cartridge picker at `/player/` and the launch page at `/press/`. The public build contains no commercial cartridge. Generated files stay out of Git.
+The homepage redirects directly to the SNES cartridge picker at `/player/`. The public build contains only the SNES player, its notices and a redirect fallback; it does not deploy the standalone duel or press materials. The public build contains no commercial cartridge. Generated files stay out of Git.
 
 Production: [dragon-ball-super-93.vercel.app](https://dragon-ball-super-93.vercel.app/). The original ChatGPT Site remains the build-time asset mirror and fallback.
 
 ## Vercel
 
 - Connect `Cocola/dragon-ball-super-93`, production branch `main`, to the personal Hobby workspace `nfiascaro-1128s-projects`.
-- Root Directory: `website`. Include source files outside the root directory so the build can read `game/`, `tools/` and `docs/`.
+- Root Directory: `website`. Include source files outside the root directory so the build can read `game/` and `tools/`.
 - Framework: Other. Node.js: 22 or 24. Use `website/vercel.json` for the build command and output directory; no dependency installation is needed.
 - Keep Git deployments enabled for production and pull request previews. Disable affected-project skipping so changes to game code and tools also build.
 - Serve only `website/dist`, never the repository root. Check the preview before merging, and verify that the merge triggers a production deployment for the matching SHA.

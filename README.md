@@ -4,13 +4,13 @@
 
 ## Play
 
-Press **Play game** for a quick browser match. Choose from 16 fighters and ten stages, fight the CPU or play someone on the same device. The home page runs a standalone JavaScript duel with the approved pixel artwork. Its rules and synthesized effects are specific to this mode. It needs no cartridge.
+The website opens the SNES cartridge player directly. Select a file from your own compatible French *Dragon Ball Z: La Légende Saien* cartridge. The player verifies it and applies the patches on your device. It can remember the file on that device if you choose.
 
-The separate SNES mod includes ten English Story chapters plus a bonus, local Versus and a tournament. Select a file from your own compatible French *Dragon Ball Z: La Légende Saien* cartridge. The player verifies it and applies the patches on your device. It can remember the file on that device if you choose.
+The mod includes ten English Story chapters plus a bonus, local Versus and a tournament. The standalone JavaScript duel remains available in the source tree for development; it is not deployed on the public website.
 
 ## Build the complete website
 
-The monorepo contains the website in `website/`, the duel and browser player in `game/`, build and art tools in `tools/`, and documentation in `docs/`. See [deployment and asset setup](docs/deployment.md) for Vercel and offline builds.
+The monorepo contains the website in `website/`, the duel and browser player in `game/`, build and art tools in `tools/`, and deployment documentation in `docs/`. See [deployment and asset setup](docs/deployment.md) for Vercel and offline builds.
 
 ```sh
 node tools/arcade/test.js
@@ -49,6 +49,6 @@ The [sprite tool guide](tools/sprites/README.md) shows how to reduce HD poses wi
 
 ## Get involved
 
-A useful combat report names the two fighters, their facing directions, the input sequence and the platform. For an art fix, include the guard and action at the same scale. See [Contributing](CONTRIBUTING.md) and the [English launch copy](docs/campaign/launch.en.md).
+A useful combat report names the two fighters, their facing directions, the input sequence and the platform. For an art fix, include the guard and action at the same scale. See [Contributing](CONTRIBUTING.md).
 
 This repository contains the community code and tools. The game-specific art, voices, patches, commercial cartridge and emulator binaries have separate rights. See the [licensing scope](LICENSING.md). The project is unaffiliated with the original publishers and rights holders.
