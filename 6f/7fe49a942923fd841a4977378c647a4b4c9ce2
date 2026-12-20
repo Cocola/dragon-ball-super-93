@@ -1,0 +1,31 @@
+tools/arcade/prepare_dev.py
+  s_d1944943cef67c::t_74ce099a2fc1e5 28-31
+website/vercel.json
+  s_d1944943cef67c::t_74ce099a2fc1e5 7-14
+README.md
+  s_d1944943cef67c::t_74ce099a2fc1e5 7,9,13,52
+website/index.html
+  s_d1944943cef67c::t_b801fc4357c39a 5-8,11
+docs/deployment.md
+  s_d1944943cef67c::t_74ce099a2fc1e5 11,18
+website/build.py
+  s_d1944943cef67c::t_b801fc4357c39a 12-13,17,21,28,30
+game/arcade.html
+  s_d1944943cef67c::t_a8e896417235a2 5-10,13-23,26-50,53-66,68-89,91-103,105,108-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6f7fe49a942923fd841a4977378c647a4b4c9ce2",
+  "prompts": {},
+  "sessions": {
+    "s_d1944943cef67c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283c9-9c6e-7262-a130-75a4938ecae9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
