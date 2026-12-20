@@ -1,0 +1,23 @@
+docs/deployment.md
+  s_d1944943cef67c::t_ff4bb8a48aa51d 15-16
+docs/v23-complete-recovery.md
+  s_d1944943cef67c::t_ff4bb8a48aa51d 1-59
+README.md
+  s_d1944943cef67c::t_ff4bb8a48aa51d 11-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "486e91094112eb322be72e81c54967e18ec9c213",
+  "prompts": {},
+  "sessions": {
+    "s_d1944943cef67c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283c9-9c6e-7262-a130-75a4938ecae9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
