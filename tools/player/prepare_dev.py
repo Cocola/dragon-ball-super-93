@@ -31,7 +31,7 @@ def build(output, mirror, site_url):
             relative = PurePosixPath(name)
             if relative.is_absolute() or '..' in relative.parts or relative.suffix.lower() in {'.sfc', '.smc', '.nes', '.zip', '.state', '.srm'}:
                 raise ValueError(f'Unexpected path in player manifest: {name}')
-            checked_in = ROOT / 'player' / name
+            checked_in = ROOT / 'game/player' / name
             if name in {'cartridge.js', 'cartridge.css'}:
                 checked_in = GATE / name
             if checked_in.is_file():

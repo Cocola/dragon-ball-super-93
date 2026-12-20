@@ -17,3 +17,9 @@ private/
 *.ips
 *.wasm
 *.bin
+
+.vercel/
+.env*
+node_modules/
+.build-*/
+.vercel

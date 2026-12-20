@@ -1,7 +1,7 @@
 /* Run with Node.js. The simulation tests do not need art assets or a DOM. */
 'use strict';
 const assert = require('node:assert/strict');
-const { Match, roster, stages, keys: K, frame, WIDTH } = require('../../arcade/match.js');
+const { Match, roster, stages, keys: K, frame, WIDTH } = require('../../game/match.js');
 const advance=(game,n,...masks)=>{for(let i=0;i<n;i++)game.step(...masks);};
 function ready(cpu=false,first=roster[0],second=roster[1]) {
   let seed=93;
@@ -79,7 +79,7 @@ console.log('16 fighters, 10 stages, flight, air kicks, supers, charging, guard,
 
 // Compare both views of the virtual pad with the physical player's masks.
 const vm = require('node:vm');
-const source = require('node:fs').readFileSync(require.resolve('../../player/controller.js'),'utf8');
+const source = require('node:fs').readFileSync(require.resolve('../../game/player/controller.js'),'utf8');
 for (const controller of ['arcade','cartridge']) {
   const pad = {dataset:{controller}};
   vm.runInNewContext(source,{document:{querySelector:()=>pad}});

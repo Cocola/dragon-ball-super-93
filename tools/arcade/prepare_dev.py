@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = 'https://dragon-ball-super-93.n-fiascaro.chatgpt.site/'
 
 
-def build(destination, mirror):
+def build(destination, mirror, site_url=SITE):
     destination = destination.resolve()
     if destination.exists() and (not destination.is_dir() or any(destination.iterdir())):
         raise ValueError(f'Choose a new or empty destination: {destination}')
@@ -25,7 +25,11 @@ def build(destination, mirror):
                    'arcade/display.js', 'arcade/player.js', 'arcade/audio.js']
         for name in sources:
             (stage / name).parent.mkdir(exist_ok=True)
-            copyfile(ROOT / name, stage / name)
+            if name in ('index.html', 'arcade/game.css'):
+                source = ROOT / 'website' / name
+            else:
+                source = ROOT / 'game' / (name[7:] if name.startswith('arcade/') else name)
+            copyfile(source, stage / name)
         # Only the quick game is built here. The other links use the published site.
         html = (stage / 'index.html').read_text()
         for path in ('player/', 'tools/community-tools.zip'):
@@ -41,7 +45,7 @@ def build(destination, mirror):
             if mirror:
                 data = (mirror / rel).read_bytes()
             else:
-                with urlopen(SITE + name, timeout=30) as response:
+                with urlopen(site_url + name, timeout=30) as response:
                     data = response.read(expected['bytes'] + 1)
             if len(data) != expected['bytes'] or sha256(data).hexdigest() != expected['sha256']:
                 raise ValueError(f'Unexpected asset revision: {name}')

@@ -17,7 +17,7 @@ The supported headerless cartridge is 2,097,152 bytes. Its SHA-256 is `dd920a8f2
 
 ## Source layout
 
-- `player/` contains the browser runtime, controls and web interface. Files for the cartridge picker also live in `tools/player/player-source/`.
+- `game/player/` contains the browser runtime, controls and web interface. Files for the cartridge picker also live in `tools/player/player-source/`.
 - `assets-lock.json` records the size and SHA-256 of every file in the corresponding distributed player. It contains no cartridge data.
 - `build_public_player.py` is the release builder. Maintainers with an existing V23 development player and a matching local cartridge can install the PDF dependency with `python -m pip install -r tools/player/requirements-public-player.txt`, then build with `python tools/player/build_public_player.py --player /path/to/local-v23 --base /path/to/my-french.sfc --output /path/to/new/player`. The output contains forward patches. The [maintainer notes](PLAYER-BUILD.md) list the inputs and credits.
 

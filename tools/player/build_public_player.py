@@ -186,7 +186,7 @@ def build(player, base):
     page, scripts = runtime_html(source('index.html'))
     output['index.html'] = page.encode()
     for asset in ('controller.js', 'controller.css'):
-        output[asset] = (Path(__file__).resolve().parents[2] / 'player' / asset).read_bytes()
+        output[asset] = (Path(__file__).resolve().parents[2] / 'game/player' / asset).read_bytes()
     for name in scripts:
         if not re.fullmatch(r'[a-z0-9-]+\.js', name):
             raise ValueError(f'Unexpected script {name}')
