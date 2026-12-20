@@ -1,0 +1,19 @@
+game/player/index.html
+  s_d1944943cef67c::t_a17eb86818d860 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bff6a2154e463a46e3990958fc931d73b7a9fddc",
+  "prompts": {},
+  "sessions": {
+    "s_d1944943cef67c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283c9-9c6e-7262-a130-75a4938ecae9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
