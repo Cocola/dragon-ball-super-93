@@ -1,0 +1,29 @@
+tools/player/test_cartridge.js
+  s_d1944943cef67c::t_c5e13ed6ed1632 1-88
+tools/player/player-source/cartridge.js
+  s_d1944943cef67c::t_18031cdd94fa3a 131,145,155,157-158,187-188,190-194
+tools/player/player-source/cartridge.html
+  s_d1944943cef67c::t_18031cdd94fa3a 12
+README.md
+  s_d1944943cef67c::t_4f415b390d8a46 7
+tools/player/README.md
+  s_d1944943cef67c::t_6a184d822f3a4c 3,25-30
+website/vercel.json
+  s_d1944943cef67c::t_c138798ac8cbff 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2b24acea23c9e3e4c9eb71cf7f6b963fa87aff2e",
+  "prompts": {},
+  "sessions": {
+    "s_d1944943cef67c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283c9-9c6e-7262-a130-75a4938ecae9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
