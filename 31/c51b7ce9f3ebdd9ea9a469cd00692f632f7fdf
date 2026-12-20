@@ -1,0 +1,49 @@
+tools/player/build_public_player.py
+  s_d1944943cef67c::t_318eb8dd80185c 189
+website/launch.js
+  s_d1944943cef67c::t_318eb8dd80185c 1-106
+website/build.py
+  s_d1944943cef67c::t_4350928b94c567 1-60
+website/press-assets.json
+  s_d1944943cef67c::t_318eb8dd80185c 1-8
+tools/player/prepare_dev.py
+  s_d1944943cef67c::t_318eb8dd80185c 34
+tools/arcade/prepare_dev.py
+  s_d1944943cef67c::t_318eb8dd80185c 15,28-32,48
+website/press/index.html
+  s_d1944943cef67c::t_318eb8dd80185c 1-47
+website/vercel.json
+  s_d1944943cef67c::t_318eb8dd80185c 1-8
+docs/deployment.md
+  s_d1944943cef67c::t_4350928b94c567 1-23
+.gitignore
+  s_d1944943cef67c::t_657b22aa7b6c73 25
+  s_d1944943cef67c::t_318eb8dd80185c 20-24
+tools/player/README.md
+  s_d1944943cef67c::t_318eb8dd80185c 20
+tools/arcade/test.js
+  s_d1944943cef67c::t_318eb8dd80185c 4,82
+website/styles/launch.css
+  s_d1944943cef67c::t_318eb8dd80185c 1-267
+README.md
+  s_d1944943cef67c::t_f1c180861c109f 11-20
+  s_d1944943cef67c::t_318eb8dd80185c 23,52
+website/index.html
+  s_d1944943cef67c::t_318eb8dd80185c 1-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "31c51b7ce9f3ebdd9ea9a469cd00692f632f7fdf",
+  "prompts": {},
+  "sessions": {
+    "s_d1944943cef67c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283c9-9c6e-7262-a130-75a4938ecae9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
