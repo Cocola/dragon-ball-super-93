@@ -2,6 +2,8 @@
 
 Start with a transparent HD drawing, an approved guard pose on the same camera grid, and the character’s palette. This Python tool makes a cropped 4-bit indexed PNG and prints the placement needed to put it back on the grid. It expects Python 3.9 or later and Pillow 9.1 or later.
 
+The [V23 motion audit](../../docs/v23-motion-audit.md) shows how to replay the shipped SNES build and export native frames for comparison.
+
 ## Try it with an original drawing
 
 Run these commands from the repository root. The example creates two poses of a clockwork toy from geometric primitives. Both use a 288 × 240 master, six HD pixels per native pixel and a shared pivot at (19, 35) on the 48 × 40 native canvas.
