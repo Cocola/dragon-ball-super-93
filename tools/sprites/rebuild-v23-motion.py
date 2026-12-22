@@ -6,6 +6,7 @@ import importlib
 import json
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -15,7 +16,8 @@ from pathlib import Path
 BASE_SHA = '94aa0b676a1db624cf8119c30a98476db33ca062562c821aae0e247e4d6435cd'
 MANIFEST = 'assets/hd-combat.json'
 SLOTS = {'0:0', '5:5'}
-REUSED_CELS = {'ui': {-1: 0}, 'beerus': {2: 0, 4: 0, 16: 22, 60: 10}}
+REUSED_CELS = {'ui': {-1: 0}, 'beerus': {2: 0, 4: 0, 60: 10}}
+BEERUS_JUMP = (0x07, 0x08, 0x0B)
 
 
 def sha(data):
@@ -35,6 +37,45 @@ def restore_composition_inputs(files, page, workshop, game):
         target = game / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
+
+
+def keep_beerus_upright(roster, rom, slot, writes, artworks):
+    """Reuse the upright drawing for only the display entries sampled in a jump."""
+    audit = roster.audit
+    before = roster.apply_writes(rom, writes)
+    slots = roster.fighter_slots(rom, slot)
+    upright_graphics, _ = slots[0]
+    drawing = before[upright_graphics:upright_graphics + 2]
+    _, pixels, palette, _, objects = artworks[0]
+    descriptor = roster.descriptor(int.from_bytes(drawing, 'little'))
+    colors = audit.rgb(before, audit.address_at(before, descriptor + 5))
+    if not roster.np.array_equal(colors[1:], palette[1:]):
+        raise ValueError('The upright Beerus drawing uses a different palette')
+    height, width = pixels.shape
+    expected = {}
+    for code in BEERUS_JUMP:
+        graphics, mapping = slots[code]
+        _, native, left, bottom, *_ = audit.decode(rom, slot, code)
+        left += (native.shape[1] - width) // 2
+        top = bottom - height
+        physical = audit.physical_pose(rom, slot, code)
+        dx, dy = struct.unpack_from('bb', rom, 0x28000 + slot * 256 + physical * 2)
+        layout = b''.join(struct.pack('bbBB', left - dx + x, top - dy + y, tile, size)
+                          for x, y, tile, size in objects) + b'\x80'
+        writes.chunks[graphics] = drawing
+        writes.chunks[mapping] = writes.store(layout)
+        expected[code] = left, bottom
+    after = roster.apply_writes(rom, writes)
+    for code in range(128):
+        decoded = audit.decode(after, slot, code)
+        if code in expected:
+            if (not roster.np.array_equal(decoded[1], pixels) or decoded[2:4] != expected[code]
+                    or decoded[6] > 17):
+                raise ValueError(f'Could not verify upright Beerus cel {code:02x}')
+        else:
+            prior = audit.decode(before, slot, code)
+            if decoded[0] != prior[0] or not roster.np.array_equal(decoded[1], prior[1]) or decoded[2:] != prior[2:]:
+                raise ValueError(f'Unrelated Beerus cel {code:02x} changed')
 
 
 def compile_patches(workshop, scratch, files, page, original):
@@ -109,7 +150,10 @@ def compile_patches(workshop, scratch, files, page, original):
             selected[destination] = ({'codes': codes}, pixels, palette, raster, objects)
         if slug == 'ui':
             selected.update(new_art)
-        return original_compile(rom, slot, selected, slug, *variants)
+        writes, art_ids, codes = original_compile(rom, slot, selected, slug, *variants)
+        if slug == 'beerus':
+            keep_beerus_upright(roster, rom, slot, writes, artworks)
+        return writes, art_ids, codes
 
     roster.compile_slot = compile_slot
     patched = scratch / 'patched'
