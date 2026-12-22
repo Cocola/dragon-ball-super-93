@@ -1,0 +1,46 @@
+tools/sprites/rebuild-v23-motion.py
+  s_d1944943cef67c::t_792615eb0859df 43,104-105,118,125,137,149,153-156,173,175
+  s_d1944943cef67c::t_895ea493d9822a 15-17
+website/build.py
+  s_d1944943cef67c::t_7874ce6f69c430 16,23,64
+  s_d1944943cef67c::t_f425c8e4c5b28d 14-15
+docs/deployment.md
+  s_d1944943cef67c::t_7874ce6f69c430 14,20,61
+  s_d1944943cef67c::t_7984ecd76e0f19 55-56,64
+  s_d1944943cef67c::t_e3528388182f16 9
+tools/sprites/compare-motion.py
+  s_d1944943cef67c::t_fa6ce0e642d94e 1-2,5-24,26-37,48-57,59-61,66-89,91-92,94-100,102-103
+  s_d1944943cef67c::t_73cccff2dbbe05 3-4,25,38-47,58,62-65,101
+  s_d1944943cef67c::t_8467f1a0aaf868 90,93
+tools/sprites/verify-motion.cjs
+  s_d1944943cef67c::t_cee40888040e11 149-196
+  s_d1944943cef67c::t_a6c455422b064a 1-148,197-218
+docs/motion-3.md
+  s_d1944943cef67c::t_7984ecd76e0f19 1-44
+tools/sprites/link-motion.js
+  s_d1944943cef67c::t_792615eb0859df 6-8,34-35
+  s_d1944943cef67c::t_7bc85a97894a0c 1-5,9-33
+tools/sprites/motion_masters.py
+  s_d1944943cef67c::t_792615eb0859df 41-62
+  s_d1944943cef67c::t_b286a44b4a80f9 19,29-30,39
+  s_d1944943cef67c::t_426f19739df539 1-18,20-28,31-38,40
+tools/sprites/motion_routes.py
+  s_d1944943cef67c::t_792615eb0859df 1-22,29-34,40-44,48-50,58-121
+  s_d1944943cef67c::t_b85d19c0a54359 23-28,35-39,45-47,51-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ee7ecb312caff5c1e723ca6820d5304aab46846f",
+  "prompts": {},
+  "sessions": {
+    "s_d1944943cef67c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283c9-9c6e-7262-a130-75a4938ecae9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
