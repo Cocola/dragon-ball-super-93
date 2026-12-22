@@ -1,0 +1,40 @@
+tools/sprites/roster-masters.json
+  s_d1944943cef67c::t_f716805f433a86 1-56
+tools/sprites/roster_motion.py
+  s_d1944943cef67c::t_f716805f433a86 75-100
+  s_d1944943cef67c::t_bf3a9fccff71ae 1-74,101-384
+tools/sprites/audit-roster.py
+  s_d1944943cef67c::t_116e8760fdbf81 5,65-69,75-77,79-80
+  s_d1944943cef67c::t_dc38401dfe5211 63-64
+  s_d1944943cef67c::t_abd522174b79a4 1-4,6-46,50,52-62,70-74,78,81-115
+  s_d1944943cef67c::t_6b1b1f69c3be87 47-49,51
+docs/deployment.md
+  s_d1944943cef67c::t_8a1d1b5e13fd7b 9,14,20,26
+  s_d1944943cef67c::t_d8f04163ff93ec 27
+website/build.py
+  s_d1944943cef67c::t_8a1d1b5e13fd7b 14-16,23,64
+docs/motion-4.md
+  s_d1944943cef67c::t_3d4e436b351a6e 1-52
+tools/sprites/verify-motion.cjs
+  s_d1944943cef67c::t_cd10a8377836e4 26,73,75,79-82,84-108,118-120,132-138,144,148,182,218-219,249,253-256,262,274,279
+  s_d1944943cef67c::t_116e8760fdbf81 56
+  s_d1944943cef67c::t_20e8644f1982e1 12,32,57-72,74,76-78,83,280
+tools/sprites/link-roster.js
+  s_d1944943cef67c::t_4f986f682f3f2a 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e5ef059ef385a9dc58fb9db45d2bdbd87bacfede",
+  "prompts": {},
+  "sessions": {
+    "s_d1944943cef67c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283c9-9c6e-7262-a130-75a4938ecae9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
