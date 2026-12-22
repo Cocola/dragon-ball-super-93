@@ -6,18 +6,18 @@ The website serves the complete portable V23 supplied by the maintainer. The SNE
 
 ## Build inputs
 
-Use Node.js 22 or 24 and Python 3.9+ with standard libraries. `website/build.py` requires the revised `DBS-SNES-V23-motion-2-static.zip`. Its size is 5,673,269 bytes and its SHA-256 is `39acacbf17f92179cb60c2d765af93e8049cad15f9387afce6076746ff9a2135`. The build verifies both values and accepts only the four expected files.
+Use Node.js 22 or 24 and Python 3.9+ with standard libraries. `website/build.py` requires the revised `DBS-SNES-V23-motion-3-static.zip`. Its size is 5,682,238 bytes and its SHA-256 is `87adeda02b6dc0498d5424a8d8faff117c8553ab36641aa85bb48bed6ee18c44`. The build verifies both values and accepts only the four expected files.
 
 Archive selection, in order:
 
 1. `FULL_GAME_ARCHIVE`, an explicit local file path.
-2. The ignored local backup `private/v23/DBS-SNES-V23-motion-2-static.zip`.
+2. The ignored local backup `private/v23/DBS-SNES-V23-motion-3-static.zip`.
 3. `FULL_GAME_ARCHIVE_URL`, or the default checksum-pinned archive URL under the current production site's `/releases/` directory.
 
 ```sh
 node tools/arcade/test.js
 node tools/player/test_cartridge.js
-FULL_GAME_ARCHIVE=/path/to/DBS-SNES-V23-motion-2-static.zip python3 website/build.py
+FULL_GAME_ARCHIVE=/path/to/DBS-SNES-V23-motion-3-static.zip python3 website/build.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory website/dist
 ```
 
@@ -52,13 +52,15 @@ The deployed gameplay comes from the compiled archive. Rebuild that archive to r
 
 Keep the original V23 ZIP from the [recovery report](v23-complete-recovery.md) and the private `Atelier-V23-Mac.zip` outside tracked Git files. Extract the workshop into `private/v23/workshop/`, then install its Python dependencies and verify its `SHA256SUMS` as described in its `REPRISE.md`. The revision was built with Python 3.12 and Node.js 24.
 
+Also extract the private supplement `DBS-SNES-V23-motion-3-HD.zip` under `private/v23/`. It contains `masters-motion-3/beerus.png` and `masters-motion-3/ui.png`, the two additional HD sheets. Keep an independent backup with the original workshop. The compiled website cannot reconstruct these source paintings. The compiler checks their individual SHA-256 values and the two reduced sheets. Use `--masters PATH` for another directory containing those PNGs.
+
 ```sh
 python tools/sprites/rebuild-v23-motion.py \
   private/v23/DBS-SNES-V23-static.zip \
   private/v23/workshop/Atelier-V23 \
-  private/v23/DBS-SNES-V23-motion-2-static.zip
+  private/v23/DBS-SNES-V23-motion-3-static.zip
 ```
 
-The script extracts the cartridge composition inputs already present in the original ZIP and verifies their original checksums. It builds both target slots with reference artwork first and requires an exact match to the original patches. It then compiles the revised poses and replaces those two patches and their manifest entries in the portable player. Goku UI uses the existing relaxed drawing at neutral and his airborne cel is exported at the neutral scale. Beerus reuses the folded-arm drawing for neutral and the three cels of the ordinary jump. Each cel retains its native lower anchor. The first step of the walk uses the longer, relaxed stride. The new archive keeps the original title, audio, game logic and other 25 slot patches.
+The script extracts the cartridge composition inputs already present in the original ZIP and verifies their original checksums. It builds both target slots with reference artwork first and requires an exact match to the original patches. It then compiles the revised poses and replaces those two patches and their manifest entries in the portable player. Goku UI uses the existing relaxed drawing at neutral and his airborne cel is exported at the neutral scale. Beerus retains his upright neutral stance. The [movement review](motion-3.md) explains how the new drawings are selected, checked and compared with motion-2. The other 25 slot patches, audio and title remain intact.
 
 After rebuilding another revision, update the pinned size and hash, seed the new checksum-named archive and verify the site at the pushed Git commit.

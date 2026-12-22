@@ -6,18 +6,19 @@ import importlib
 import json
 import re
 import shutil
-import struct
 import subprocess
 import sys
 import tempfile
 import zipfile
 from pathlib import Path
 
+from motion_masters import load_masters
+from motion_routes import install_drawings
+
 BASE_SHA = '94aa0b676a1db624cf8119c30a98476db33ca062562c821aae0e247e4d6435cd'
 MANIFEST = 'assets/hd-combat.json'
 SLOTS = {'0:0', '5:5'}
 REUSED_CELS = {'ui': {-1: 0}, 'beerus': {2: 0, 4: 0, 60: 10}}
-BEERUS_JUMP = (0x07, 0x08, 0x0B)
 
 
 def sha(data):
@@ -39,46 +40,7 @@ def restore_composition_inputs(files, page, workshop, game):
         target.write_bytes(data)
 
 
-def keep_beerus_upright(roster, rom, slot, writes, artworks):
-    """Reuse the upright drawing for only the display entries sampled in a jump."""
-    audit = roster.audit
-    before = roster.apply_writes(rom, writes)
-    slots = roster.fighter_slots(rom, slot)
-    upright_graphics, _ = slots[0]
-    drawing = before[upright_graphics:upright_graphics + 2]
-    _, pixels, palette, _, objects = artworks[0]
-    descriptor = roster.descriptor(int.from_bytes(drawing, 'little'))
-    colors = audit.rgb(before, audit.address_at(before, descriptor + 5))
-    if not roster.np.array_equal(colors[1:], palette[1:]):
-        raise ValueError('The upright Beerus drawing uses a different palette')
-    height, width = pixels.shape
-    expected = {}
-    for code in BEERUS_JUMP:
-        graphics, mapping = slots[code]
-        _, native, left, bottom, *_ = audit.decode(rom, slot, code)
-        left += (native.shape[1] - width) // 2
-        top = bottom - height
-        physical = audit.physical_pose(rom, slot, code)
-        dx, dy = struct.unpack_from('bb', rom, 0x28000 + slot * 256 + physical * 2)
-        layout = b''.join(struct.pack('bbBB', left - dx + x, top - dy + y, tile, size)
-                          for x, y, tile, size in objects) + b'\x80'
-        writes.chunks[graphics] = drawing
-        writes.chunks[mapping] = writes.store(layout)
-        expected[code] = left, bottom
-    after = roster.apply_writes(rom, writes)
-    for code in range(128):
-        decoded = audit.decode(after, slot, code)
-        if code in expected:
-            if (not roster.np.array_equal(decoded[1], pixels) or decoded[2:4] != expected[code]
-                    or decoded[6] > 17):
-                raise ValueError(f'Could not verify upright Beerus cel {code:02x}')
-        else:
-            prior = audit.decode(before, slot, code)
-            if decoded[0] != prior[0] or not roster.np.array_equal(decoded[1], prior[1]) or decoded[2:] != prior[2:]:
-                raise ValueError(f'Unrelated Beerus cel {code:02x} changed')
-
-
-def compile_patches(workshop, scratch, files, page, original):
+def compile_patches(masters, workshop, scratch, files, page, original):
     tools = workshop / 'tools/hd_repertoire'
     game = scratch / 'local-v23'
     roms = scratch / 'roms'
@@ -139,6 +101,8 @@ def compile_patches(workshop, scratch, files, page, original):
     if issues or new_art.keys() != {14}:
         raise ValueError(f'The scaled airborne cel did not match visual approval: {issues}')
 
+    drawings = load_masters(roster, masters, tools, scratch / "movement", roms)
+    routes = {}
     original_compile = roster.compile_slot
 
     def compile_slot(rom, slot, artworks, slug, *variants):
@@ -151,14 +115,14 @@ def compile_patches(workshop, scratch, files, page, original):
         if slug == 'ui':
             selected.update(new_art)
         writes, art_ids, codes = original_compile(rom, slot, selected, slug, *variants)
-        if slug == 'beerus':
-            keep_beerus_upright(roster, rom, slot, writes, artworks)
+        routes[slot] = install_drawings(roster, rom, slot, writes, slug, drawings[slug])
         return writes, art_ids, codes
 
     roster.compile_slot = compile_slot
     patched = scratch / 'patched'
     entries = build(patched)
     for key, entry in entries.items():
+        entry['motion'] = routes[int(key.split(':')[1])]
         old = original['slots'][key]
         if entry['sha256'] == old['sha256'] or entry['codeList'] != old['codeList']:
             raise ValueError(f'Unexpected native patch result for {key}')
@@ -170,7 +134,7 @@ def compile_patches(workshop, scratch, files, page, original):
         original['slots'][key] = entry
 
 
-def rebuild(archive, workshop, output):
+def rebuild(archive, workshop, output, masters=None):
     if output.exists():
         raise FileExistsError(output)
     if sha(archive.read_bytes()) != BASE_SHA:
@@ -182,10 +146,14 @@ def rebuild(archive, workshop, output):
             raise ValueError('No portable asset table')
         files, end = json.JSONDecoder().raw_decode(after)
         original = json.loads(base64.b64decode(files[MANIFEST][1]))
-        compile_patches(workshop, Path(tmp), files, page, original)
+        compile_patches(masters or archive.parent / "masters-motion-3", workshop, Path(tmp), files, page, original)
         manifest = json.dumps(original, ensure_ascii=False, separators=(',', ':')) + '\n'
         files[MANIFEST][1] = base64.b64encode(manifest.encode()).decode()
         updated = prefix + separator + json.dumps(files, sort_keys=True, separators=(',', ':')) + after[end:]
+        anchor = '    for (const bytes of data) install(output, rom, bytes);'
+        if updated.count(anchor) != 1:
+            raise ValueError('Missing HD composition step')
+        updated = updated.replace(anchor, anchor + '\n' + Path(__file__).with_name('link-motion.js').read_text())
         candidate = Path(tmp) / 'candidate.zip'
         with zipfile.ZipFile(candidate, 'w') as bundle:
             for entry in source.infolist():
@@ -202,5 +170,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('original_zip', 'workshop', 'output'):
         parser.add_argument(name, type=lambda path: Path(path).resolve())
+    parser.add_argument('--masters', type=lambda path: Path(path).resolve())
     args = parser.parse_args()
-    rebuild(args.original_zip, args.workshop, args.output)
+    rebuild(args.original_zip, args.workshop, args.output, args.masters)
