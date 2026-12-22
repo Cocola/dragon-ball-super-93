@@ -6,18 +6,18 @@ The website serves the complete portable V23 supplied by the maintainer. The SNE
 
 ## Build inputs
 
-Use Node.js 22 or 24 and Python 3.9+ with standard libraries. `website/build.py` requires the exact `DBS-SNES-V23-static.zip` recorded in [the recovery report](v23-complete-recovery.md). It checks both the archive size and SHA-256, accepts only the four expected files, and fails if it receives another edition. It never falls back to the cartridge-picker build.
+Use Node.js 22 or 24 and Python 3.9+ with standard libraries. `website/build.py` requires the revised `DBS-SNES-V23-motion-1-static.zip`. Its size is 5,672,418 bytes and its SHA-256 is `deb4af8eae2ef6e5966301dee5ae45d12ca4efdb5d5027586a860a846d57a61b`. The build verifies both values and accepts only the four expected files.
 
 Archive selection, in order:
 
 1. `FULL_GAME_ARCHIVE`, an explicit local file path.
-2. The ignored local backup `private/v23/DBS-SNES-V23-static.zip`.
+2. The ignored local backup `private/v23/DBS-SNES-V23-motion-1-static.zip`.
 3. `FULL_GAME_ARCHIVE_URL`, or the default checksum-pinned archive URL under the current production site's `/releases/` directory.
 
 ```sh
 node tools/arcade/test.js
 node tools/player/test_cartridge.js
-FULL_GAME_ARCHIVE=/path/to/DBS-SNES-V23-static.zip python3 website/build.py
+FULL_GAME_ARCHIVE=/path/to/DBS-SNES-V23-motion-1-static.zip python3 website/build.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory website/dist
 ```
 
@@ -46,6 +46,19 @@ vercel deploy --prebuilt --prod --skip-domain --scope nfiascaro-1128s-projects
 
 Verify the returned staged production URL, then promote that same deployment. Confirm the production archive's SHA-256 matches the pinned value. After seeding, test a Git preview without any local archive to verify the normal remote build path. A manual upload alone does not establish that later Git builds will work.
 
-The deployed gameplay comes from the compiled archive. Editing the contributor files in `game/player/` does not replace the embedded copies in that archive; rebuild the complete edition from the original V23 assembly environment before releasing gameplay changes.
+The deployed gameplay comes from the compiled archive. Rebuild that archive to release changes to the SNES game.
 
-A different compiled game version requires an explicit archive size/hash update and a new seed. Do not silently replace the existing checksum-named archive with different bytes.
+## Rebuild the Goku UI and Beerus revision
+
+Keep the original V23 ZIP from the [recovery report](v23-complete-recovery.md) and the private `Atelier-V23-Mac.zip` outside tracked Git files. Extract the workshop into `private/v23/workshop/`, then install its Python dependencies and verify its `SHA256SUMS` as described in its `REPRISE.md`. The revision was built with Python 3.12 and Node.js 24.
+
+```sh
+python tools/sprites/rebuild-v23-motion.py \
+  private/v23/DBS-SNES-V23-static.zip \
+  private/v23/workshop/Atelier-V23 \
+  private/v23/DBS-SNES-V23-motion-1-static.zip
+```
+
+The script extracts the cartridge composition inputs already present in the original ZIP and verifies their original checksums. It builds both target slots with reference artwork first and requires an exact match to the original patches. It then compiles the revised poses and replaces those two patches and their manifest entries in the portable player. Goku UI uses the existing relaxed drawing at neutral and his airborne cel is exported at the neutral scale. Beerus reuses the folded-arm entrance for neutral and existing drawings for the apex of the jump and the first step of the walk. The new archive keeps the original title, audio, game logic and other 25 slot patches.
+
+After rebuilding another revision, update the pinned size and hash, seed the new checksum-named archive and verify the site at the pushed Git commit.
