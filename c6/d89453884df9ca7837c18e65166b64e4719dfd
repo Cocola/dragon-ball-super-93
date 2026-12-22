@@ -1,0 +1,24 @@
+docs/deployment.md
+  s_d1944943cef67c::t_d3949798014dc3 9,14,20,59,62
+tools/sprites/rebuild-v23-motion.py
+  s_d1944943cef67c::t_4e41d2007a81e1 9,19-20,42-49,54-72,74-80,153-156
+  s_d1944943cef67c::t_d3949798014dc3 50-53,73
+website/build.py
+  s_d1944943cef67c::t_d3949798014dc3 14-16,23,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c6d89453884df9ca7837c18e65166b64e4719dfd",
+  "prompts": {},
+  "sessions": {
+    "s_d1944943cef67c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283c9-9c6e-7262-a130-75a4938ecae9",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
