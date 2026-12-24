@@ -10,6 +10,7 @@ const vm = require('node:vm');
 const reference = 'afc519e4c708c079519b468da3950132335e8155e4f040df83c85df62f932f62';
 const release = 'c31d9ae8f86e0ad5cc6d6db69cad2d0266d0dccf64631b229f9b477cf203351e';
 const rosterRelease = '719648b394711a67df27d545a13c939745ff1f8c82d0a88c322c4a2683f835e2';
+const retreatRelease = 'a6eae480d8d7622b6e6b1778909f834c43453b5dadf22d367d59a362a83c1c7e';
 const rounds = [[0, 5], [1, 2], [7, 10], [11, 12], [13, 14], [15, 16], [17, 18], [19, 20]];
 function writeFrame(path, { width, height, rgba }) {
   // PPM needs no image package and preserves the native pixels.
@@ -23,9 +24,10 @@ function writeFrame(path, { width, height, rgba }) {
 }
 
 const captures = {
+  neutral: [12], backdash: [4, 12, 22, 25], dash: [12], lowKick: [13], punch: [7],
   airborne: [180, 236, 280, 332], diveContact: [108, 121], pointBlankKick: [106], hover: [120, 166, 204, 260], hit: [84, 105], kick: [10], lowBlock: [77], block: [70], flyAttack: [425],
   walk: [4, 9, 15, 26], retreat: [4, 9, 15, 23], charge: [22],
-  jump: [5, 9, 23, 45], forwardJump: [12, 24, 45, 54], backJump: [12, 24, 45, 54],
+  jump: [5, 9, 23, 45], forwardJump: [9, 10, 12, 24, 45, 54], backJump: [9, 10, 12, 24, 45, 54],
   airKick: [21], airPunch: [21], flight: [54, 118], special: [540, 640],
 };
 
@@ -49,6 +51,10 @@ function inputs(port, fighter) {
     hit: [[0, 55, back], [0, 3, 258], [0, 55]],
     block: [[0, 55, back], [back, 3, 2], [back, 40]],
   };
+  if (process.env.RETREAT) {
+    return Object.fromEntries(['backdash', 'forwardJump', 'backJump', 'charge', 'walk', 'retreat', 'jump']
+      .map(name => [name, tests[name]]));
+  }
   if (process.env.SPECIAL) {
     tests.special = [[3072-dash, 60], [0, 20], [3, 356], [0, 55],
       ...[32, 32|back, back, forward, forward|256].map(mask => [mask, 3]), [0, 915]];
@@ -179,7 +185,7 @@ async function main() {
   const frameDir = flags.find(flag => flag.startsWith('--frames='))?.slice('--frames='.length);
   const html = readFileSync(file, 'utf8');
   const sha256 = createHash('sha256').update(html).digest('hex');
-  assert.ok([reference, release, rosterRelease].includes(sha256), 'Extract a verified V23 motion index.html');
+  assert.ok([reference, release, rosterRelease, retreatRelease].includes(sha256), 'Extract a verified V23 motion index.html');
   const scripts = [...html.matchAll(/<script[^>]*>(.*?)<\/script>/gs)].map(match => match[1]);
   const location = { href: 'http://localhost/' };
   const browser = vm.createContext({
@@ -211,7 +217,8 @@ async function main() {
       await player.HdDuelArt.apply(await player.DuelRoster.apply(base, resolved), resolved);
     }
   }
-  const requested = process.env.MIXED ? [[5, 16], [0, 17], [0, 2], [5, 13], [5, 10], [0, 13]]
+  const cross = [[7, 14], [14, 14], [16, 16], [2, 17], [5, 15], [10, 15], [13, 10], [17, 16]];
+  const requested = process.env.CROSS ? cross : process.env.MIXED ? [[5, 16], [0, 17], [0, 2], [5, 13], [5, 10], [0, 13]]
     : flags.includes('--pair') ? [rounds[0]] : rounds;
   if (frameDir) mkdirSync(frameDir, { recursive: true });
 

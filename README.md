@@ -13,7 +13,7 @@ The standalone JavaScript duel remains available in the source tree for developm
 The monorepo contains deployment code in `website/`, game/runtime sources in `game/`, contributor tools in `tools/`, and documentation in `docs/`. The complete compiled archive is kept outside Git and verified by SHA-256 at every build.
 
 ```sh
-FULL_GAME_ARCHIVE=/path/to/DBS-SNES-V23-static.zip python3 website/build.py
+FULL_GAME_ARCHIVE=/path/to/DBS-SNES-V23-motion-5-static.zip python3 website/build.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory website/dist
 ```
 

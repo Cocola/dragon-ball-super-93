@@ -6,24 +6,24 @@ The website serves the complete portable V23 supplied by the maintainer. The SNE
 
 ## Build inputs
 
-Use Node.js 22 or 24 and Python 3.9+ with standard libraries. `website/build.py` requires the revised `DBS-SNES-V23-motion-4-static.zip`. Its size is 5,878,841 bytes and its SHA-256 is `538879b17b6ab947cbc4ef6fceaa8c61ec40c1e1d8da8e0631e6dc6e05aab063`. The build verifies both values and accepts only the four expected files.
+Use Node.js 22 or 24 and Python 3.9+ with standard libraries. `website/build.py` requires the revised `DBS-SNES-V23-motion-5-static.zip`. Its size is 6,093,790 bytes and its SHA-256 is `1171ddde23a7108a828e6ce3d365e94d156df756809a7804bd8c19f307f5ba86`. The build verifies both values and accepts only the four expected files.
 
 Archive selection, in order:
 
 1. `FULL_GAME_ARCHIVE`, an explicit local file path.
-2. The ignored local backup `private/v23/DBS-SNES-V23-motion-4-static.zip`.
+2. The ignored local backup `private/v23/DBS-SNES-V23-motion-5-static.zip`.
 3. `FULL_GAME_ARCHIVE_URL`, or the default checksum-pinned archive URL under the current production site's `/releases/` directory.
 
 ```sh
 node tools/arcade/test.js
 node tools/player/test_cartridge.js
-FULL_GAME_ARCHIVE=/path/to/DBS-SNES-V23-motion-4-static.zip python3 website/build.py
+FULL_GAME_ARCHIVE=/path/to/DBS-SNES-V23-motion-5-static.zip python3 website/build.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory website/dist
 ```
 
 The build preserves the original compiled game and companion documents, adds automatic power-on, includes the exact source ZIP under its checksum-based release name, and writes `build-info.json` with the edition, archive hash and Git deployment SHA. Source changes do not need to commit the compiled cartridge data to GitHub.
 
-See the [motion-4 workshop and test report](motion-4.md) to rebuild this archive from the motion-3 release.
+See the [motion-5 workshop and test report](motion-5.md) to rebuild this archive from the motion-4 release.
 
 ## Vercel project
 

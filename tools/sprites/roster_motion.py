@@ -16,9 +16,9 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def read_archive(path):
-    if sha(path.read_bytes()) != SOURCE:
-        raise ValueError('Expected the verified motion-3 static ZIP')
+def read_archive(path, expected=SOURCE):
+    if sha(path.read_bytes()) != expected:
+        raise ValueError('Unexpected source ZIP')
     with zipfile.ZipFile(path) as z:
         page = z.read('index.html').decode()
     prefix, sep, rest = page.partition('const files = ')
@@ -146,8 +146,9 @@ def selected_cells(slug):
     return result
 
 
-def read_art(r, output, data, slug):
-    selected = selected_cells(slug)
+def read_art(r, output, data, slug, selected=None):
+    if selected is None:
+        selected = selected_cells(slug)
     result = {}
     for page in data['fighters'][slug]['pages']:
         n = page['page'] - 1
@@ -201,10 +202,10 @@ def combined(r, slot, base, original, overlay):
     return r.patch_bytes(base, merged)
 
 
-def route_motion(r, writes, rom, slot):
+def route_motion(r, writes, rom, slot, descent=None):
     """Select a separate retreat apex without changing the action or hitboxes."""
     from forms.frieza_reach import assemble, rom_addr
-    routes, operands = [], []
+    routes, operands, landing = [], [], []
     hero = slot in (0, 1)
     for page, base in ((5, 0x137ee9), (6, 0x14063b)):
         pg = f'{page:02x}'
@@ -217,34 +218,47 @@ def route_motion(r, writes, rom, slot):
                      f'ad 0a {pg} c9 4b', 'bne old', 'a9 79', 'bra handoff', 'jump:']
         else:
             test += ['bne old']
-        selector = assemble(test + [
-            f'ad 40 {pg} c9 ' + ('06' if hero else '1b'), 'bne old',
-            f'ad 0a {pg} c9 0b', 'bne old', 'a9 7b' if hero else 'a9 7f',
+        test += [f'ad 40 {pg} c9 ' + ('06' if hero else '1b'), 'bne old',
+                 f'ad 0a {pg} c9 0b']
+        if descent is not None:
+            test += ['beq apex', 'c9 09', 'bne old', f'a9 {descent:02x}', 'bra handoff', 'apex:']
+        else:
+            test += ['bne old']
+        selector = assemble(test + ['a9 7b' if hero else 'a9 7f',
             'handoff:', f'cd 0b {pg} 6b', 'old:', '5c ' + rom_addr(base + 33).hex()])
         walk = writes.store(rom[base+12:base+40])
         address = writes.store(selector)
         routes.append([base, list(address), len(selector) - 3, list(walk)])
         if not hero:
-            operands.append(r.audit.address(int.from_bytes(address, 'little')) + len(selector) - 9)
+            operand = r.audit.address(int.from_bytes(address, 'little')) + len(selector) - 9
+            operands.append(operand)
+            if descent is not None:
+                landing.append(operand - 4)
     if hero:
         return dict(routes=routes, hero=True)
     gfx, mapping = r.fighter_slots(rom, slot)[0]
-    return dict(routes=routes, retreat=dict(slot=slot, graphics=gfx, mapping=mapping, operands=operands))
+    retreat = dict(slot=slot, graphics=gfx, mapping=mapping, operands=operands)
+    if descent is not None:
+        retreat.update(landing=landing, source=descent)
+    return dict(routes=routes, retreat=retreat)
 
 
-def install(r, base, original, slot, slug, art):
-    initial = r.br.Writes(slot)
-    initial.chunks = original
-    before = r.apply_writes(base, initial)
-    changes = reserve(r, slot, before, original)
+def allocate(r, before, changes, slot, slug, art, origin, reuse=False):
     audit = r.audit
-    slots = r.fighter_slots(before, slot)
     occupied = {r.read(before, g, 2) for family in range(10)
                 for g, _ in r.fighter_slots(before, family)}
     first = 0x17f + 128*slot
     free = iter(i for i in range(first, first-128, -1) if i not in occupied and
                 before[r.descriptor(i):r.descriptor(i)+5] == r.BLANK_RECORD)
     prior = [audit.decode(before, slot, code) for code in range(128)]
+    if reuse:
+        # Only a full replacement may reuse its actor's original descriptors.
+        # A record blank in a solo ROM may be occupied by an opponent.
+        if set(art) != set(range(128)):
+            raise ValueError('Incomplete descriptor replacement')
+        other = {r.read(before, g, 2) for family in range(10) if family != slot
+                 for g, _ in r.fighter_slots(before, family)}
+        free = iter(sorted({entry[0] for entry in prior} - other))
     expected = {}
     descriptors = {}
     for code, (cell, pixels, palette, raw, objects) in art.items():
@@ -257,19 +271,69 @@ def install(r, base, original, slot, slug, art):
                           + before[record+5:record+19])
             descriptors[cell['pixelSHA']] = index
         index = descriptors[cell['pixelSHA']]
-        width = pixels.shape[1]
-        left = -(width // 2)
-        bottom = prior[1][3]
-        if code in (9, 10, 16):
-            bottom = 10
-            left = -round(width * ({9: .61, 10: .36, 16: .5}[code]))
-        if slug.endswith('frieza'):
-            left = -round(width * {9: .63, 10: .47, 16: .68, 118: .69}.get(code, .60))
-        if code in (35, 36):
-            # Align the planted ankle with the stance, allowing the kick to extend.
-            left = -round(width * (.54 if slug.endswith('frieza') else .32))
+        left, bottom = origin(slug, code, pixels, prior)
         expected[code] = (index, pixels, objects, left, bottom)
 
+    return prior, expected
+
+
+def roster_origin(slug, code, pixels, prior):
+    width = pixels.shape[1]
+    left = -(width // 2)
+    bottom = prior[1][3]
+    if code in (9, 10, 16):
+        bottom = 10
+        left = -round(width * ({9: .61, 10: .36, 16: .5}[code]))
+    if slug.endswith('frieza'):
+        left = -round(width * {9: .63, 10: .47, 16: .68, 118: .69}.get(code, .60))
+    if code in (35, 36):
+        # Align the planted ankle with the stance, allowing the kick to extend.
+        left = -round(width * (.54 if slug.endswith('frieza') else .32))
+    return left, bottom
+
+
+def layouts(r, before, changes, slot, expected, aliases):
+    audit = r.audit
+    slots = r.fighter_slots(before, slot)
+    for code, (index, pixels, objects, left, bottom) in expected.items():
+        physical = aliases.get(code, audit.physical_pose(before, slot, code))
+        dx, dy = struct.unpack_from('bb', before, 0x28000 + slot*256 + physical*2)
+        top = bottom - pixels.shape[0]
+        layout = b''.join(struct.pack('bbBB', left-dx+x, top-dy+y, tile, size)
+                          for x, y, tile, size in objects) + b'\x80'
+        graphics, mapping = slots[code]
+        changes.write(graphics, struct.pack('<H', index))
+        changes.write(mapping, changes.store(layout))
+
+
+def verify(r, base, original, before, changes, slot, slug, prior, expected):
+    audit = r.audit
+    patch = combined(r, slot, base, original, changes)
+    final = r.br.Writes(slot)
+    final.chunks = unpack(base, patch)
+    after = r.apply_writes(base, final)
+    if after != r.apply_writes(before, changes):
+        raise ValueError('Invalid incremental patch')
+    for code, old in enumerate(prior):
+        actual = audit.decode(after, slot, code)
+        if code in expected:
+            idx, pixels, _, left, bottom = expected[code]
+            valid = (actual[0] == idx and r.np.array_equal(actual[1], pixels)
+                     and actual[2:4] == (left, bottom) and actual[6] <= 17)
+        else:
+            valid = (actual[0] == old[0] and r.np.array_equal(actual[1], old[1])
+                     and actual[2:] == old[2:])
+        if not valid:
+            raise ValueError(f'{slug}/{slot}: invalid display {code}')
+    return patch, after
+
+
+def install(r, base, original, slot, slug, art):
+    initial = r.br.Writes(slot)
+    initial.chunks = original
+    before = r.apply_writes(base, initial)
+    changes = reserve(r, slot, before, original)
+    prior, expected = allocate(r, before, changes, slot, slug, art, roster_origin)
     if slug in ('jiren', 'broly', 'granolah', 'hit', 'moro'):
         # The old lateral apex was a damage drawing. Retain the actual hit
         # codes and use the previously approved vertical jump at the apex.
@@ -289,34 +353,9 @@ def install(r, base, original, slot, slug, art):
                 expected[alias] = (index, pixels, objects, left, bottom)
             pivots = 0x28000 + slot*256
             changes.write(pivots + alias*2, before[pivots+physical*2:pivots+physical*2+2])
-    for code, (index, pixels, objects, left, bottom) in expected.items():
-        physical = aliases.get(code, audit.physical_pose(before, slot, code))
-        dx, dy = struct.unpack_from('bb', before, 0x28000 + slot*256 + physical*2)
-        top = bottom - pixels.shape[0]
-        layout = b''.join(struct.pack('bbBB', left-dx+x, top-dy+y, tile, size)
-                          for x, y, tile, size in objects) + b'\x80'
-        graphics, mapping = slots[code]
-        changes.write(graphics, struct.pack('<H', index))
-        changes.write(mapping, changes.store(layout))
-
+    layouts(r, before, changes, slot, expected, aliases)
     route = route_motion(r, changes, before, slot) if aliases else None
-    patch = combined(r, slot, base, original, changes)
-    final = r.br.Writes(slot)
-    final.chunks = unpack(base, patch)
-    after = r.apply_writes(base, final)
-    if after != r.apply_writes(before, changes):
-        raise ValueError('Invalid incremental patch')
-    for code, old in enumerate(prior):
-        actual = audit.decode(after, slot, code)
-        if code in expected:
-            idx, pixels, _, left, bottom = expected[code]
-            valid = (actual[0] == idx and r.np.array_equal(actual[1], pixels)
-                     and actual[2:4] == (left, bottom) and actual[6] <= 17)
-        else:
-            valid = (actual[0] == old[0] and r.np.array_equal(actual[1], old[1])
-                     and actual[2:] == old[2:])
-        if not valid:
-            raise ValueError(f'{slug}/{slot}: invalid display {code}')
+    patch, after = verify(r, base, original, before, changes, slot, slug, prior, expected)
     return patch, after, sorted(expected), route
 
 

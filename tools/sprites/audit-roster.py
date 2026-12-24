@@ -5,8 +5,6 @@ import json
 import sys
 from pathlib import Path
 
-from roster_motion import ROWS, selected_cells
-
 
 def load(path):
     return json.loads(path.read_bytes())
@@ -27,8 +25,12 @@ def runs(paths):
 
 
 def audit(workshop, work, before, full, extra, finish):
-    roster = {slug for rows in ROWS for slug, *_ in rows}
     changes = load(work / 'changes.json')
+    roster = {entry['slug'] for entry in changes.values()}
+    current = len(changes) == 27
+    if len(changes) not in (20, 27) or len(roster) != (16 if current else 11):
+        raise ValueError('Missing fighters')
+    edits = {entry['slug']: set(entry['codes']) for entry in changes.values()}
     sys.path.insert(0, str(workshop / 'snes-v23'))
     import hd_roster as r
     tables = {}
@@ -81,14 +83,34 @@ def audit(workshop, work, before, full, extra, finish):
             for name, code in [('pointBlankKick', 36), ('pointBlankPunch', 30), ('airborne', 16),
                                ('exhaustion', 71), ('upnormal', 78), ('upheavy', 78),
                                ('downnormal', 79), ('downheavy', 79), ('light', 77), ('special', 77)]:
+                if slug == 'blue':
+                    code = {'pointBlankKick': 40, 'upnormal': 79, 'upheavy': 85,
+                            'downnormal': 81, 'downheavy': 88, 'special': 83}.get(name, code)
                 if not any(row[3] == code for row in test[name]['changes']):
                     raise ValueError(f'{key}/{name}: missing display {code}')
             for name, code in [('forwardJump', 9), ('backJump', 10)]:
                 sequence = [d for _, _, p, d in test[name]['changes'] if p in (9, 10, 11)]
+                if slug == 'beerus':
+                    code = {9: 125, 10: 127}[code]
+                elif slug == 'ui' and name == 'backJump':
+                    code = 122
                 if sequence[0] != code:
                     raise ValueError(f'{key}/{name}: wrong rise')
-                if name == 'backJump' and slug != 'beast' and sequence[1] not in (123, 126, 127):
+                apices = (11,) if slug in ('blue', 'ssb', 'rose', 'beast', 'beerus') else (123, 126, 127)
+                if name == 'backJump' and sequence[1] not in apices:
                     raise ValueError(f'{key}/{name}: wrong retreat apex')
+                if current and name == 'backJump':
+                    landings = {'blue': (125,), 'beast': (94,), 'beerus': (125,),
+                                'ui': (124,), 'ssb': (124,), 'rose': (124,),
+                                'ego': (124,), 'god': (124,), 'trunks': (124,)}
+                    if sequence[-1] not in landings.get(slug, (123, 125, 126)):
+                        raise ValueError(f'{key}: wrong landing {sequence}')
+            if current:
+                dash = [s[3] for s in test['backdash']['changes'] if s[3] > 5 and s[3] != 120]
+                if dash[:2] != [7 if slug == 'blue' else 19, 20] or 20 not in edits[slug]:
+                    raise ValueError(f'{key}: missing retreat')
+                if tables[slug][18] == tables[slug][20]:
+                    raise ValueError(f'{key}: identical dashes')
             for name, pair in moves.items():
                 reference = pair[port-1]
                 codes = {step[1] for step in reference['steps']} | {shot[1] for shot in reference['shots']}
@@ -96,7 +118,7 @@ def audit(workshop, work, before, full, extra, finish):
                 actor_codes = sorted(c for c in codes if 0 <= c < 128)
                 if not actor_codes or any(c not in tables[slug] for c in actor_codes):
                     raise ValueError(f'{key}/{name}: unresolved source cel')
-                edited = sorted(set(actor_codes) & selected_cells(slug).keys())
+                edited = sorted(set(actor_codes) & edits[slug])
                 summary.append([slug, port, name, ' '.join(map(str, actor_codes)), ' '.join(map(str, edited))])
     with (work / 'catalog.csv').open('w', newline='') as stream:
         writer = csv.writer(stream)
