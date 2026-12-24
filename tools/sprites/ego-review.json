@@ -1,0 +1,62 @@
+[
+  {
+    "source": "base2.png",
+    "sha256": "625a947a843fbfc6b1e8375de1239d51015174b9e069751a35a8b5c0466a97bb",
+    "replaces": 0,
+    "positions": [0, 1, 2, 3, 4, 5, 6, 7],
+    "pixelSHA": "6a96719138744246cef1d2ca89b0bb36b1a0bb2431dcf90d7f7e01b32c96e214",
+    "eyes": {
+      "0": {"bodySHA": "85c16464cf84f79e8b24103a1373b19980f6c73325ef847f5529ae3ce46ea67b", "nativeSize": [37, 84], "pixels": [[22, 17, 14], [23, 17, 1]]},
+      "1": {"bodySHA": "b87d5f26b2d7a010bb136366cc3168f8ebf3cf817b31cc72350a004b7d5deddd", "nativeSize": [39, 84], "pixels": [[22, 17, 14], [23, 17, 1]]},
+      "2": {"bodySHA": "715dc8140bcafb43d4d72dcfd874d95d90a16c024a7ff544e263e22bb545cd10", "nativeSize": [51, 81], "pixels": [[30, 17, 14], [31, 17, 1]]},
+      "3": {"bodySHA": "9cbdf4f26168d6638eee0e3fcf9c06f038f4b0ff4548d5e258e23ec5e16258f5", "nativeSize": [38, 82], "pixels": [[25, 16, 14], [26, 16, 1]]},
+      "4": {"bodySHA": "8dc4ab79a6378959cb35310c583ee91a31d2572c5146100ef08e9bc1922b75bb", "nativeSize": [52, 80], "pixels": [[34, 17, 14], [35, 17, 1]]},
+      "5": {"bodySHA": "a070ede97fd0d87c191a2523bc446f9155c1586548f0b8d571edca7f1a4b5988", "nativeSize": [57, 65], "pixels": [[41, 18, 14], [42, 18, 1]]},
+      "6": {"bodySHA": "e4d825ea07bbdfbce7ee7140f5f7b6a5c222c5ca02dd325a6617f5262e0e3d29", "nativeSize": [50, 67], "pixels": [[33, 17, 14], [34, 17, 1]]},
+      "7": {"bodySHA": "74b2b8c969d7e6fb316ed3b3878913cd0c2ae3eb4f5406d5d5b035ddb7546c36", "nativeSize": [43, 83], "pixels": [[24, 16, 14], [25, 16, 1]]}
+    }
+  },
+  {
+    "source": "ki2.png",
+    "sha256": "ed424c2d638a4ed5f3a23541aca93c51ecb5c215012e6790811528b341d691f6",
+    "replaces": 3,
+    "positions": [0, 2, 3, 4, 5, 6, 7],
+    "pixelSHA": "aba9edf14dbe77fc0f269911143813a0fb5b887c62bb7ec199bf59dab6f61fd7",
+    "eyes": {
+      "0": {"bodySHA": "b01a51168dfa421364602058188d4bfc1a8802becceba56c1e61323ed8945d11", "nativeSize": [38, 83], "pixels": [[19, 11, 14], [20, 11, 1]]},
+      "2": {"bodySHA": "edf33e4b302a52e46efc2a30055c1696d9086ed85bd7c35cda3681a61d000bb5", "nativeSize": [57, 82], "pixels": [[21, 14, 14], [22, 14, 1]]},
+      "3": {"bodySHA": "1051d8a37e1f76180fc11e0a6ec7581d33b4a887d82103425285dad6c568a9f8", "nativeSize": [55, 82], "pixels": [[19, 14, 14], [20, 14, 1]]},
+      "4": {"bodySHA": "a3e5c2fd368fc41890d4d56c7d17bdba183d3b87e49f38dcfb03e45382b2241e", "nativeSize": [50, 83], "pixels": [[20, 13, 14], [21, 13, 1]]},
+      "5": {"bodySHA": "2f3ceed80791d58a3e9ae33e17e74d2002d386871bdc5bca0ac7671b6b78a5c9", "nativeSize": [57, 81], "pixels": [[29, 19, 14], [30, 19, 1]]},
+      "6": {"bodySHA": "850796867337884aa743fbd1be147f41b633bb2c93e33748a04e168906bf8216", "nativeSize": [39, 84], "pixels": [[22, 15, 14], [23, 15, 1]]},
+      "7": {"bodySHA": "446db3061965efd2789d1bb6db61c7734d693acf8663128678002f7d39fdac8d", "nativeSize": [79, 74], "pixels": [[48, 18, 14], [49, 18, 1]]}
+    }
+  },
+  {
+    "source": "support2.png",
+    "sha256": "2b4ae121d9889d6614bda369b4fc4f5955800f65ff9cb1d1ab8b769a408f63fd",
+    "replaces": 5,
+    "positions": [0, 1, 6],
+    "pixelSHA": "36b9484a3e8ea90e46e717973f00eec9db1cb0a896ca19ad810329bf4806e1cf",
+    "eyes": {
+      "0": {"bodySHA": "dd3e9df23aa75274bdac2c6af792f838aad3a38fb9c28dcf0862c3080882d1bd", "nativeSize": [66, 81], "pixels": [[41, 19, 14], [42, 19, 1]]},
+      "1": {"bodySHA": "22cecaa3baa011fd5daa94ba4129a6c685b963cd8425a8de3418a5af5e4b0954", "nativeSize": [55, 83], "pixels": [[31, 16, 14], [32, 16, 1]]},
+      "6": {"bodySHA": "9502eeea47d644738af8ee7cc2a9f166c50a9eb85eb0ab357a8ecfcfdfafd719", "nativeSize": [33, 85], "pixels": [[20, 17, 14], [21, 17, 1]]}
+    }
+  },
+  {
+    "source": "air2.png",
+    "sha256": "548bf419e768660414f24792e110c7439d3a4abc097544e57202616a61a1e373",
+    "replaces": 1,
+    "positions": [0, 1, 3, 4, 5, 7],
+    "pixelSHA": "6d30d091ad7b0711f200fb98e0a10f23efe2e1f30f4620c51dbde53a7c7882f9",
+    "eyes": {
+      "0": {"bodySHA": "f56bc1c117c490002fde1496cc2de6970608a7c74d0de21212d643d2239a5c96", "nativeSize": [36, 83], "pixels": [[22, 14, 14], [23, 14, 1]]},
+      "1": {"bodySHA": "464b7c6748c2cc600a1bc4e6526da1511a542f6e26dec97e53af18a380b28c79", "nativeSize": [57, 74], "pixels": [[38, 15, 14], [39, 15, 1]]},
+      "3": {"bodySHA": "a504e14201c051b4a320c0f6be6c16927681c9a2696ed3842eec2c31f2f5922f", "nativeSize": [42, 82], "pixels": [[27, 14, 14], [28, 14, 1]]},
+      "4": {"bodySHA": "f4b4fafeaf39fe48a2eb750f935302719351a9a88f92c7c65cff55f4c18eea0d", "nativeSize": [75, 67], "pixels": [[61, 16, 14], [62, 16, 1]]},
+      "5": {"bodySHA": "f0bedb7863306205f7e445264da4836e5f2544c7a9da53047290d3da86df8b36", "nativeSize": [73, 63], "pixels": [[37, 15, 14], [38, 15, 1]]},
+      "7": {"bodySHA": "08ef2ff02bb90e30a6a2402f7b62666cc7220991bf235abb656218ff0a25d4b7", "nativeSize": [44, 78], "pixels": [[24, 13, 14], [25, 13, 1]]}
+    }
+  }
+]

@@ -13,11 +13,11 @@ The standalone JavaScript duel remains available in the source tree for developm
 The monorepo contains deployment code in `website/`, game/runtime sources in `game/`, contributor tools in `tools/`, and documentation in `docs/`. The complete compiled archive is kept outside Git and verified by SHA-256 at every build.
 
 ```sh
-FULL_GAME_ARCHIVE=/path/to/DBS-SNES-V23-motion-5-static.zip python3 website/build.py
+FULL_GAME_ARCHIVE=/path/to/DBS-SNES-V23-motion-6-static.zip python3 website/build.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory website/dist
 ```
 
-Without an explicit local archive, the build uses `private/v23/DBS-SNES-V23-static.zip` if present, or downloads the pinned archive carried by the current production deployment. See [deployment and archive recovery](docs/deployment.md) and [V23 verification history](docs/v23-complete-recovery.md). Keep a local backup of the original ZIP for a fresh deployment or disaster recovery.
+Without an explicit local archive, the build uses `private/v23/DBS-SNES-V23-motion-6-static.zip` if present, or downloads the pinned archive carried by the current production deployment. See [deployment and archive recovery](docs/deployment.md), [Ultra Ego pose review](docs/motion-6.md) and [V23 verification history](docs/v23-complete-recovery.md). Keep a local backup of the original ZIP for a fresh deployment or disaster recovery.
 
 ## Work on quick matches
 

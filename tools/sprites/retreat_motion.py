@@ -50,7 +50,7 @@ def pages():
         yield slug, name, 6, measure, heights[slug]
 
 
-def reduce_art(masters, workshop, work):
+def reduce_art(masters, workshop, work, revision=None):
     raw = work / 'raw'
     raw.mkdir(exist_ok=True, parents=True)
     jobs, calibration = [], {}
@@ -82,6 +82,8 @@ def reduce_art(masters, workshop, work):
     for key, entries in ink.items():
         for cell, accents in entries.items():
             calibration[key][cell]['inkAccents'] = accents
+    if revision:
+        revision.add_jobs(raw, jobs, calibration)
     tools = workshop / 'tools/hd_repertoire'
     # Original material corrections contain registered marks for other cels
     # (including Moro's old black shirt). Use direct palette matching here.
@@ -332,10 +334,16 @@ def install(r, base, original, slot, slug, art, out, pages):
     return patch, after, route, sorted(expected), alias if route else None
 
 
-def build(archive, workshop, masters, roms, work, destination):
+def build(archive, workshop, masters, roms, work, destination, ego_masters=None, motion_five=None):
     import hd_roster as r
     prefix, files, tail, manifest = previous.read_archive(archive, SOURCE)
-    output, data = reduce_art(masters, workshop, work)
+    revision = None
+    if ego_masters or motion_five:
+        from ego_motion import EgoRevision
+        revision = EgoRevision(ego_masters, motion_five, selected_cells('ego'))
+    output, data = reduce_art(masters, workshop, work, revision)
+    if revision:
+        revision.check_exports(output, data)
     report = {}
     check = work / 'composed'
     check.mkdir(exist_ok=True)
@@ -351,11 +359,15 @@ def build(archive, workshop, masters, roms, work, destination):
             raise ValueError(f'Corrupt patch {key}')
         chunks = previous.unpack(base, original)
         selected = selected_cells(slug)
+        if revision and slug == 'ego':
+            selected.update(revision.overrides)
         art = previous.read_art(r, output, data, slug, selected)
         sheets = data['fighters'][slug]['pages']
         patch, after, route, codes, alias = install(r, base, chunks, slot, slug, art, output, sheets)
         if slug in ('moro', 'ego'):
-            selection(files, output, sheets[0], slug)
+            selection(files, output, sheets[selected[1][0]], slug)
+        if revision:
+            revision.check_bank(r, key, slot, slug, base, patch, after)
         if route:
             info['motion'] = route
             selected[alias] = selected.get(10, 'motion-4/display-10')
@@ -389,6 +401,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('archive', 'workshop', 'masters', 'roms', 'work', 'destination'):
         parser.add_argument(name, type=lambda s: Path(s).resolve())
+    parser.add_argument('--ego-masters', type=Path)
+    parser.add_argument('--motion-five', type=Path)
     args = parser.parse_args()
     sys.path.insert(0, str(args.workshop / 'snes-v23'))
     build(**vars(args))
