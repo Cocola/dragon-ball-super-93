@@ -1,0 +1,43 @@
+README.md
+  s_d1944943cef67c::t_07ce7243ca5aee 20
+  s_d1944943cef67c::t_04534cb76ec278 16
+tools/sprites/test_ego_motion.py
+  s_d1944943cef67c::t_07ce7243ca5aee 1-48
+tools/sprites/retreat_motion.py
+  s_d1944943cef67c::t_b2ca2e5279d265 53,85-86,337,340-345,362-363,369-370,404-405
+  s_d1944943cef67c::t_5a529912f9fbb8 346,368
+tools/sprites/ego-review.json
+  s_d1944943cef67c::t_466bc1e4adaacf 8-10,12-17,25-26,28-33,41,44-45,53-58,60
+  s_d1944943cef67c::t_c1bbcbb54cc886 48-51
+  s_d1944943cef67c::t_0b16aec4d7b0b2 1-7,11,18-24,27,34-40,42-43,46-47,52,59,61-62
+tools/sprites/ego_motion.py
+  s_d1944943cef67c::t_b2ca2e5279d265 1-51,59-88
+  s_d1944943cef67c::t_32dff4d53ea436 52-58
+docs/motion-6.md
+  s_d1944943cef67c::t_5ce6ae8cbb9437 1-49
+tools/sprites/verify-motion.cjs
+  s_d1944943cef67c::t_5a2ccdf1e6fabb 28
+  s_d1944943cef67c::t_bff4ab6105f92c 14,29-31,190
+docs/deployment.md
+  s_d1944943cef67c::t_d44bd1a9cbb95a 9,14,20,26
+tools/sprites/ego-scale.tsv
+  s_d1944943cef67c::t_2030af3341bf63 1-25
+website/build.py
+  s_d1944943cef67c::t_e31413b065a5cb 14-16,23,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "635d58d3f7fe24368c5222cabd4154b85a9f1a97",
+  "prompts": {},
+  "sessions": {
+    "s_d1944943cef67c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283c9-9c6e-7262-a130-75a4938ecae9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
