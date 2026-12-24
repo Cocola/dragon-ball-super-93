@@ -1,0 +1,46 @@
+tools/sprites/roster_motion.py
+  s_d1944943cef67c::t_20b68c32b20275 19-21,149-151
+  s_d1944943cef67c::t_a45997f60149a8 205,208,221-227,233-236,240-243,246,254-261,274,277-297,308-310,328-358
+tools/sprites/verify-motion.cjs
+  s_d1944943cef67c::t_20b68c32b20275 27
+  s_d1944943cef67c::t_9c47d4ab6ab0a7 13,30,54-57,188,220-221
+website/build.py
+  s_d1944943cef67c::t_cc16761df13b2e 14-16,23,64
+tools/sprites/audit-roster.py
+  s_d1944943cef67c::t_c709282f7aa57b 31-33,86-88,93-96,99-100,102-107
+  s_d1944943cef67c::t_711c6c5e8fc725 29-30,108-113,121
+tools/sprites/retreat_motion.py
+  s_d1944943cef67c::t_c709282f7aa57b 57,60-66,98-100,163
+  s_d1944943cef67c::t_3cd0bf1d0502eb 180-303,329-330,333-355,357-358,363-373,378-394
+  s_d1944943cef67c::t_6931b72953c8bf 1-38,44-46,51-56,58-59,67-79,85,90-97,101
+  s_d1944943cef67c::t_af8b0f3aa6e477 102-108,116,123-134,136-149,151-157,159-162,164-168,170-179
+  s_d1944943cef67c::t_a4c539ce33a3fc 39-43,47-50,80-84,86-89,109-115,117-122,135,150,158,169,304-328,331-332,356,359-362,374-377
+tools/sprites/retreat-masters.json
+  s_d1944943cef67c::t_7b3b905ac7f160 1-330
+README.md
+  s_d1944943cef67c::t_cc16761df13b2e 16
+docs/motion-5.md
+  s_d1944943cef67c::t_696786b3f50b80 1-48
+docs/deployment.md
+  s_d1944943cef67c::t_cc16761df13b2e 9,14,20,26
+tools/sprites/link-retreat.js
+  s_d1944943cef67c::t_f888aabba812e1 1-47
+tools/sprites/retreat-ink.json
+  s_d1944943cef67c::t_cda1c9e829ddaf 1-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0f9c626015618ea6ceda7c554de9eba175609589",
+  "prompts": {},
+  "sessions": {
+    "s_d1944943cef67c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283c9-9c6e-7262-a130-75a4938ecae9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
