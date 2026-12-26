@@ -1,0 +1,234 @@
+[
+  {
+    "fighter": "moro",
+    "sheet": "moro-air",
+    "source": "7449a4669a15899459589c7a3a1734c4fa685f971e791af3b9100fdfe4650984",
+    "scale": [414, 83],
+    "cells": {"0": [122], "1": [9], "2": [11], "3": [16], "6": [17]},
+    "ink": {
+      "0": {"bodySHA": "02bdfc366d08c21fab6a22f5e181212492bb1a0ec8d4f9d6c994347aab54e032", "nativeSize": [59, 86], "pixels": [[36, 9, 1], [38, 11, 4]]},
+      "1": {"bodySHA": "dd396d7509cdf01bf71e329283551d4d25a4743cc1e9a4a802d9abd963482b9d", "nativeSize": [79, 73], "pixels": [[54, 11, 1], [55, 11, 15], [55, 13, 3], [56, 13, 4]]},
+      "2": {"bodySHA": "2a72f09326100d44079419225460d0a989454f841a57066e349ef4ed4ab2c28c", "nativeSize": [69, 75], "pixels": [[49, 11, 1], [50, 11, 15], [50, 13, 3], [51, 13, 4]]},
+      "3": {"bodySHA": "41b76057a2211ec59cc2f098dea2b6cfa3fc7232755a41a097dd4c08fd6964a0", "nativeSize": [47, 84], "pixels": [[30, 10, 1], [31, 12, 3], [32, 12, 4]]},
+      "6": {"bodySHA": "4df2af8df8213074aa281925605e56bd1646c9ea1b1563ed352a90d1aa7ad4b8", "nativeSize": [88, 60], "pixels": [[70, 13, 1], [71, 15, 3], [72, 15, 4]]}
+    },
+    "indexed": "3d3443f62d479e1bcc327b337999ff90ecfd91f5c396a3831074642077e6829a"
+  },
+  {
+    "fighter": "moro",
+    "sheet": "moro2",
+    "source": "0f75cbf171b1f6614a3cca06d4a6a83eed8bddb848c6455607d8546496bedec2",
+    "scale": [414, 83],
+    "cells": {"2": [35], "3": [36, 40]},
+    "ink": {
+      "2": {"bodySHA": "d6d0246bf021c81e9fc5fd1220d3932e2ac4d6fd86bbb0a0fb5a2de4f152e1a8", "nativeSize": [61, 84], "pixels": [[37, 10, 1], [38, 12, 3], [39, 12, 4]]},
+      "3": {"bodySHA": "ca7541b318da87545261efe45d5d38bee8eb6d7327eac4b90f9b3643dfb809ea", "nativeSize": [81, 84], "pixels": [[35, 10, 1], [36, 12, 3], [37, 12, 4]]}
+    },
+    "indexed": "0a917824758a3904ece52d92b5fc63f1ae3ee8a5108a7da91114c9991b31b64b"
+  },
+  {
+    "fighter": "moro",
+    "sheet": "step",
+    "source": "0c11188fe372f6e4f31b9daa0ab35e94919da8af2cf38d8bff054ae979881704",
+    "scale": [414, 83],
+    "cells": {"5": [120], "6": [3], "7": [4], "4": [5]},
+    "ink": {
+      "4": {"bodySHA": "c06feec64a80b3356795a95dc547a465b9544b121a5ef8bbf9f1b84d9a4f5ec2", "nativeSize": [61, 81], "pixels": [[38, 9, 1], [39, 11, 3], [40, 11, 4]]},
+      "5": {"bodySHA": "520140fbfdb3309899a6e44f7879df45718f3ce0ea56cea245968d439eb51772", "nativeSize": [39, 81], "pixels": [[31, 9, 1], [33, 11, 4]]},
+      "6": {"bodySHA": "5bdb7d4a6f57ae84478e25e618957cecd274d99887d16b49bbe8dc03188e1290", "nativeSize": [61, 81], "pixels": [[41, 9, 1], [42, 11, 3]]},
+      "7": {"bodySHA": "92138241a50391678c17706f2123429b005a07dae96c427645e6641dd0005055", "nativeSize": [45, 81], "pixels": [[32, 9, 1], [33, 11, 3], [34, 11, 4]]}
+    },
+    "indexed": "b12e12c714322677ee769e9bb1a13fc3a84cc39b2326f9da3ac011840d43c568"
+  },
+  {
+    "fighter": "beerus",
+    "sheet": "gods",
+    "source": "a496108f7acd369b3dcda97934fc26d2fece5d3ab38f11dfe0089fcd2de2f125",
+    "scale": [424, 94],
+    "cells": {"0": [118], "1": [119], "2": [14, 15], "3": [16]},
+    "sourceLengths": {"3": 400},
+    "indexed": "15f3e02979c670311bed1d7136ba6463cb189051073a2f5463558685464bb8e9"
+  },
+  {
+    "fighter": "beerus",
+    "sheet": "beerus",
+    "source": "5c0b35c22d4bc5c1e459d037857dd288842cfffe4e18092b3b5ab2240bacd28e",
+    "scale": [393, 94],
+    "cells": {"0": [35], "1": [36], "2": [17], "3": [9]},
+    "indexed": "f99fc38968c9b1234242a77242c1d3a8be83d41ee97ddf5e4593c1aee6f6ea27"
+  },
+  {
+    "fighter": "jiren",
+    "sheet": "gods",
+    "source": "a496108f7acd369b3dcda97934fc26d2fece5d3ab38f11dfe0089fcd2de2f125",
+    "scale": [380, 91],
+    "cells": {"4": [122], "5": [11], "6": [17]},
+    "indexed": "d97b26c1c4339291a92093d6ab1a4883f9753b8c89cde848e2f831a0d601ab92"
+  },
+  {
+    "fighter": "hit",
+    "sheet": "hunt",
+    "source": "c472f080744b5592f02026a938b861982292302919f66560eb9322e187963ab3",
+    "scale": [409, 89],
+    "cells": {"4": [122], "5": [11], "6": [17]},
+    "indexed": "54ae448887d1cee8be73795057c48c75618cc17d20bcdad667da8580607c12a4"
+  },
+  {
+    "fighter": "granolah",
+    "sheet": "hunt",
+    "source": "c472f080744b5592f02026a938b861982292302919f66560eb9322e187963ab3",
+    "scale": [413, 78],
+    "cells": {"0": [122], "2": [17]},
+    "indexed": "6341b15928e300f186b098d9179387231b53dc3255b15b5bad6530cda98d65f3"
+  },
+  {
+    "fighter": "broly",
+    "sheet": "force",
+    "source": "982b54c9762cbaab2ea461b15b8ec8fc65b269080ed4ad2c0556b1356c712adc",
+    "scale": [420, 97],
+    "cells": {"0": [122], "2": [17]},
+    "sourceLengths": {"0": 400},
+    "indexed": "c43cc5f3cae0fb06d01eb30167416f434f368e8a230efec794df76c22ef0caf0"
+  },
+  {
+    "fighter": "beast",
+    "sheet": "force",
+    "source": "982b54c9762cbaab2ea461b15b8ec8fc65b269080ed4ad2c0556b1356c712adc",
+    "scale": [417, 88],
+    "cells": {"4": [11], "7": [14, 15]},
+    "indexed": "112302712112ce56bcc40031918069bbbbfa1c798b2990f61491ff61c6cee443"
+  },
+  {
+    "fighter": "ui",
+    "sheet": "instinct",
+    "source": "2641745b57ee2337da42e0459597264112a615f1f3a611c9dbdf86509ee04b93",
+    "scale": [408, 83],
+    "cells": {"0": [11], "3": [16]},
+    "ink": {
+      "0": {"bodySHA": "d53128387cf491afa67621e8f6353d8ce6aefb00643539fdb871c31295f9b38c", "nativeSize": [46, 84], "pixels": [[25, 10, 14], [26, 10, 14], [27, 11, 13], [25, 11, 1], [26, 12, 15], [27, 12, 1]]},
+      "3": {"bodySHA": "a4623dab57a32f457a55ac0172be97cf9cbe00ab59899a4aa4dcab69d39562e6", "nativeSize": [32, 86], "pixels": [[18, 10, 14], [19, 10, 14], [20, 11, 13], [19, 12, 15], [20, 12, 1]]}
+    },
+    "indexed": "e4fc2d096a0f9e5187d08facbff3320bd760ee81697745d090cfc2025f3b5f8f"
+  },
+  {
+    "fighter": "god",
+    "sheet": "instinct",
+    "source": "2641745b57ee2337da42e0459597264112a615f1f3a611c9dbdf86509ee04b93",
+    "scale": [399, 83],
+    "cells": {"4": [11], "7": [16], "6": [18]},
+    "indexed": "8d8c0e33736bb17ea4e05da7752f6992be2342be4e706837d08f7062949f46f6"
+  },
+  {
+    "fighter": "trunks",
+    "sheet": "swords",
+    "source": "f31ee8250279bca3f447ea9cbc6c926aea4e3d97c39ba9289a9a030ddcc217dd",
+    "scale": [414, 78],
+    "cells": {"4": [11], "7": [18]},
+    "sourceLengths": {"4": 395},
+    "indexed": "8dba81571413880b15158f48deaf07c6de67ae44a66f85f97a9ce1e720e98085"
+  },
+  {
+    "fighter": "blue",
+    "sheet": "swords",
+    "source": "f31ee8250279bca3f447ea9cbc6c926aea4e3d97c39ba9289a9a030ddcc217dd",
+    "scale": [415, 82],
+    "cells": {"0": [16]},
+    "indexed": "0b461ef4a8ae06f7e5409b27cbc0e063b80bb9c095f67c99ccf7b07aa6c696ea"
+  },
+  {
+    "fighter": "ssb",
+    "sheet": "blues",
+    "source": "35579c9196b66aca695a713c49495f0dd24ee52a1694bff1e1d12f0f16898bc5",
+    "scale": [422, 87],
+    "cells": {"0": [16]},
+    "indexed": "824515ee0a6fab2754091ca9575aa53916f2549180a580552132ca2e33519a14"
+  },
+  {
+    "fighter": "rose",
+    "sheet": "blues",
+    "source": "35579c9196b66aca695a713c49495f0dd24ee52a1694bff1e1d12f0f16898bc5",
+    "scale": [426, 87],
+    "cells": {"4": [16]},
+    "indexed": "f97263eac1e449e5aee3b68d181e405d8d6d8490ed9f23c8800fa955efe362c7"
+  },
+  {
+    "fighter": "golden-frieza",
+    "sheet": "frost",
+    "source": "22271ebebefc2359b7d03d6838ba4dd9f6c62177ef4c7bb275fa171111678a9a",
+    "scale": [383, 67],
+    "cells": {"0": [11]},
+    "indexed": "817fd2e287946b2661dceac12dcf02a6e286b4f30c6807df0643a90ae00c2bac"
+  },
+  {
+    "fighter": "black-frieza",
+    "sheet": "frost",
+    "source": "22271ebebefc2359b7d03d6838ba4dd9f6c62177ef4c7bb275fa171111678a9a",
+    "scale": [385, 67],
+    "cells": {"4": [11]},
+    "indexed": "261a50eef2b7211021182239bd7fd22caab00b54b3a5c26dc20872002314e6ca"
+  },
+  {
+    "fighter": "ego",
+    "sheet": "base2",
+    "source": "625a947a843fbfc6b1e8375de1239d51015174b9e069751a35a8b5c0466a97bb",
+    "scale": [414, 82],
+    "cells": {"0": [0, 1, 21, 24, 25, 49, 50, 54, 55, 56, 57, 58, 59, 60, 63, 73, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 122, 125, 126, 127], "1": [2], "2": [3, 23], "3": [4], "4": [5, 22], "5": [6, 41, 43, 61, 62, 68, 69, 70], "6": [14, 15], "7": [12, 13, 51, 53, 83]},
+    "ink": {
+      "0": {"bodySHA": "85c16464cf84f79e8b24103a1373b19980f6c73325ef847f5529ae3ce46ea67b", "nativeSize": [37, 84], "pixels": [[20, 14, 9], [20, 15, 8], [21, 15, 10], [21, 16, 9], [22, 16, 8], [23, 16, 9], [22, 17, 14], [23, 17, 1]]},
+      "1": {"bodySHA": "b87d5f26b2d7a010bb136366cc3168f8ebf3cf817b31cc72350a004b7d5deddd", "nativeSize": [39, 84], "pixels": [[20, 14, 9], [20, 15, 8], [21, 15, 10], [21, 16, 9], [22, 16, 8], [23, 16, 9], [22, 17, 14], [23, 17, 1]]},
+      "2": {"bodySHA": "715dc8140bcafb43d4d72dcfd874d95d90a16c024a7ff544e263e22bb545cd10", "nativeSize": [51, 81], "pixels": [[28, 14, 9], [28, 15, 8], [29, 15, 10], [29, 16, 9], [30, 16, 8], [31, 16, 9], [30, 17, 14], [31, 17, 1]]},
+      "3": {"bodySHA": "9cbdf4f26168d6638eee0e3fcf9c06f038f4b0ff4548d5e258e23ec5e16258f5", "nativeSize": [38, 82], "pixels": [[23, 13, 9], [23, 14, 8], [24, 14, 10], [24, 15, 9], [25, 15, 8], [26, 15, 9], [25, 16, 14], [26, 16, 1]]},
+      "4": {"bodySHA": "8dc4ab79a6378959cb35310c583ee91a31d2572c5146100ef08e9bc1922b75bb", "nativeSize": [52, 80], "pixels": [[32, 14, 9], [32, 15, 8], [33, 15, 10], [33, 16, 9], [34, 16, 8], [35, 16, 9], [34, 17, 14], [35, 17, 1]]},
+      "5": {"bodySHA": "a070ede97fd0d87c191a2523bc446f9155c1586548f0b8d571edca7f1a4b5988", "nativeSize": [57, 65], "pixels": [[39, 15, 9], [39, 16, 8], [40, 16, 10], [40, 17, 9], [41, 17, 8], [42, 17, 9], [41, 18, 14], [42, 18, 1]]},
+      "6": {"bodySHA": "e4d825ea07bbdfbce7ee7140f5f7b6a5c222c5ca02dd325a6617f5262e0e3d29", "nativeSize": [50, 67], "pixels": [[31, 14, 9], [31, 15, 8], [32, 15, 10], [32, 16, 9], [33, 16, 8], [34, 16, 9], [33, 17, 14], [34, 17, 1]]},
+      "7": {"bodySHA": "74b2b8c969d7e6fb316ed3b3878913cd0c2ae3eb4f5406d5d5b035ddb7546c36", "nativeSize": [43, 83], "pixels": [[22, 13, 9], [22, 14, 8], [23, 14, 10], [23, 15, 9], [24, 15, 8], [25, 15, 9], [24, 16, 14], [25, 16, 1]]}
+    },
+    "indexed": "9c1a28b28e21d50f3e00411e01cc10744845ccf0f3876b4f359c81b36ca0d66e"
+  },
+  {
+    "fighter": "ego",
+    "sheet": "ki2",
+    "source": "ed424c2d638a4ed5f3a23541aca93c51ecb5c215012e6790811528b341d691f6",
+    "scale": [414, 82],
+    "cells": {"0": [74, 121], "2": [52], "3": [77], "4": [78], "5": [79], "6": [112], "7": [114]},
+    "ink": {
+      "0": {"bodySHA": "b01a51168dfa421364602058188d4bfc1a8802becceba56c1e61323ed8945d11", "nativeSize": [38, 83], "pixels": [[17, 8, 9], [17, 9, 8], [18, 9, 10], [18, 10, 9], [19, 10, 8], [20, 10, 9], [19, 11, 14], [20, 11, 1]]},
+      "2": {"bodySHA": "edf33e4b302a52e46efc2a30055c1696d9086ed85bd7c35cda3681a61d000bb5", "nativeSize": [57, 82], "pixels": [[19, 11, 9], [19, 12, 8], [20, 12, 10], [20, 13, 9], [21, 13, 8], [22, 13, 9], [21, 14, 14], [22, 14, 1]]},
+      "3": {"bodySHA": "1051d8a37e1f76180fc11e0a6ec7581d33b4a887d82103425285dad6c568a9f8", "nativeSize": [55, 82], "pixels": [[17, 11, 9], [17, 12, 8], [18, 12, 10], [18, 13, 9], [19, 13, 8], [20, 13, 9], [19, 14, 14], [20, 14, 1]]},
+      "4": {"bodySHA": "a3e5c2fd368fc41890d4d56c7d17bdba183d3b87e49f38dcfb03e45382b2241e", "nativeSize": [50, 83], "pixels": [[18, 10, 9], [18, 11, 8], [19, 11, 10], [19, 12, 9], [20, 12, 8], [21, 12, 9], [20, 13, 14], [21, 13, 1]]},
+      "5": {"bodySHA": "2f3ceed80791d58a3e9ae33e17e74d2002d386871bdc5bca0ac7671b6b78a5c9", "nativeSize": [57, 81], "pixels": [[27, 16, 9], [27, 17, 8], [28, 18, 9], [29, 18, 8], [30, 18, 9], [29, 19, 14], [30, 19, 1]]},
+      "6": {"bodySHA": "850796867337884aa743fbd1be147f41b633bb2c93e33748a04e168906bf8216", "nativeSize": [39, 84], "pixels": [[20, 12, 9], [20, 13, 8], [21, 13, 10], [21, 14, 9], [22, 14, 8], [23, 14, 9], [22, 15, 14], [23, 15, 1]]},
+      "7": {"bodySHA": "446db3061965efd2789d1bb6db61c7734d693acf8663128678002f7d39fdac8d", "nativeSize": [79, 74], "pixels": [[46, 15, 9], [46, 16, 8], [48, 17, 8], [49, 17, 9], [48, 18, 14], [49, 18, 1]]}
+    },
+    "indexed": "ca414678ae9ba1cbec91f5355aba799dcbf629bd14c28c5ed763456084b5ed5c"
+  },
+  {
+    "fighter": "ego",
+    "sheet": "support2",
+    "source": "2b4ae121d9889d6614bda369b4fc4f5955800f65ff9cb1d1ab8b769a408f63fd",
+    "scale": [414, 82],
+    "cells": {"0": [19], "1": [75, 76], "6": [120]},
+    "ink": {
+      "0": {"bodySHA": "dd3e9df23aa75274bdac2c6af792f838aad3a38fb9c28dcf0862c3080882d1bd", "nativeSize": [66, 81], "pixels": [[39, 16, 9], [39, 17, 8], [40, 17, 10], [40, 18, 9], [41, 18, 8], [42, 18, 9], [41, 19, 14], [42, 19, 1]]},
+      "1": {"bodySHA": "22cecaa3baa011fd5daa94ba4129a6c685b963cd8425a8de3418a5af5e4b0954", "nativeSize": [55, 83], "pixels": [[29, 13, 9], [29, 14, 8], [30, 14, 10], [30, 15, 9], [31, 15, 8], [32, 15, 9], [31, 16, 14], [32, 16, 1]]},
+      "6": {"bodySHA": "9502eeea47d644738af8ee7cc2a9f166c50a9eb85eb0ab357a8ecfcfdfafd719", "nativeSize": [33, 85], "pixels": [[18, 15, 8], [19, 15, 10], [19, 16, 9], [20, 16, 8], [21, 16, 9], [20, 17, 14], [21, 17, 1]]}
+    },
+    "indexed": "d6e6f966b99275df3b55206daacaff76234491a7e93816719ecd15f4c7bb1888"
+  },
+  {
+    "fighter": "ego",
+    "sheet": "air2",
+    "source": "548bf419e768660414f24792e110c7439d3a4abc097544e57202616a61a1e373",
+    "scale": [414, 82],
+    "cells": {"0": [7, 8, 11, 17, 45, 47, 80, 81, 82], "1": [9], "3": [16], "4": [18], "5": [20], "7": [123]},
+    "ink": {
+      "0": {"bodySHA": "f56bc1c117c490002fde1496cc2de6970608a7c74d0de21212d643d2239a5c96", "nativeSize": [36, 83], "pixels": [[20, 11, 9], [20, 12, 8], [21, 12, 10], [21, 13, 9], [22, 13, 8], [23, 13, 9], [22, 14, 14], [23, 14, 1]]},
+      "1": {"bodySHA": "464b7c6748c2cc600a1bc4e6526da1511a542f6e26dec97e53af18a380b28c79", "nativeSize": [57, 74], "pixels": [[36, 12, 9], [36, 13, 8], [37, 13, 10], [37, 14, 9], [38, 14, 8], [39, 14, 9], [38, 15, 14], [39, 15, 1]]},
+      "3": {"bodySHA": "a504e14201c051b4a320c0f6be6c16927681c9a2696ed3842eec2c31f2f5922f", "nativeSize": [42, 82], "pixels": [[25, 11, 9], [25, 12, 8], [26, 12, 10], [26, 13, 9], [27, 13, 8], [28, 13, 9], [27, 14, 14], [28, 14, 1]]},
+      "4": {"bodySHA": "f4b4fafeaf39fe48a2eb750f935302719351a9a88f92c7c65cff55f4c18eea0d", "nativeSize": [75, 67], "pixels": [[59, 13, 9], [59, 14, 8], [60, 15, 9], [61, 15, 8], [62, 15, 9], [61, 16, 14], [62, 16, 1]]},
+      "5": {"bodySHA": "f0bedb7863306205f7e445264da4836e5f2544c7a9da53047290d3da86df8b36", "nativeSize": [73, 63], "pixels": [[35, 12, 9], [35, 13, 8], [36, 13, 10], [36, 14, 9], [37, 14, 8], [38, 14, 9], [37, 15, 14], [38, 15, 1]]},
+      "7": {"bodySHA": "08ef2ff02bb90e30a6a2402f7b62666cc7220991bf235abb656218ff0a25d4b7", "nativeSize": [44, 78], "pixels": [[22, 10, 9], [22, 11, 8], [23, 11, 10], [23, 12, 9], [24, 12, 8], [25, 12, 9], [24, 13, 14], [25, 13, 1]]}
+    },
+    "indexed": "4ff88684cd29cfa0490831a5e1dccdd648ed49ef0ec72c6abcae2ad4f0675a66"
+  }
+]

@@ -11,16 +11,16 @@ from urllib.request import urlopen
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-ARCHIVE_SHA256 = '007b2ea8c00dd24f1612acbcd7ac1a3c4b3e67d72064e2464c293873fef74ebe'
-ARCHIVE_BYTES = 6092741
-ARCHIVE_NAME = 'dbs-snes-v23-motion-6-static-' + ARCHIVE_SHA256[:16] + '.zip'
+ARCHIVE_SHA256 = '160934526f7afbfe2ae9a5da2c5df4f7cfea9edf54fb5154cb8d571b9e198844'
+ARCHIVE_BYTES = 6175742
+ARCHIVE_NAME = 'dbs-snes-v23-motion-7-static-' + ARCHIVE_SHA256[:16] + '.zip'
 ARCHIVE_URL = 'https://dragon-ball-super-93.vercel.app/releases/' + ARCHIVE_NAME
 EXPECTED_FILES = {'index.html', 'moves.pdf', 'Credits.txt', 'Readme.txt'}
 
 
 def read_archive():
     configured = os.getenv('FULL_GAME_ARCHIVE')
-    local = Path(configured).expanduser() if configured else ROOT / 'private/v23/DBS-SNES-V23-motion-6-static.zip'
+    local = Path(configured).expanduser() if configured else ROOT / 'private/v23/DBS-SNES-V23-motion-7-static.zip'
     if configured or local.is_file():
         data = local.read_bytes()
     else:
@@ -61,7 +61,7 @@ def build():
             '<meta http-equiv="refresh" content="0; url=../">'
             '<title>Dragon Ball Super 93</title><a href="../">Play Dragon Ball Super 93</a></html>')
         (stage / 'build-info.json').write_text(json.dumps({
-            'edition': 'complete-snes-v23-motion-6', 'archive_sha256': ARCHIVE_SHA256,
+            'edition': 'complete-snes-v23-motion-7', 'archive_sha256': ARCHIVE_SHA256,
             'source_commit': os.getenv('VERCEL_GIT_COMMIT_SHA'),
             'cartridge_picker': False,
         }, indent=2) + '\n')

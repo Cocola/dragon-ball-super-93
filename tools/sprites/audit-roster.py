@@ -27,8 +27,9 @@ def runs(paths):
 def audit(workshop, work, before, full, extra, finish):
     changes = load(work / 'changes.json')
     roster = {entry['slug'] for entry in changes.values()}
-    current = len(changes) == 27
-    if len(changes) not in (20, 27) or len(roster) != (16 if current else 11):
+    modern = len(changes) == 27
+    overlay = modern and all('revised' in entry for entry in changes.values())
+    if len(changes) not in (20, 27) or len(roster) != (16 if modern else 11):
         raise ValueError('Missing fighters')
     edits = {entry['slug']: set(entry['codes']) for entry in changes.values()}
     sys.path.insert(0, str(workshop / 'snes-v23'))
@@ -52,6 +53,19 @@ def audit(workshop, work, before, full, extra, finish):
         if slug in tables and table != tables[slug]:
             raise ValueError(f'{slug}: alternate slot differs')
         tables[slug] = table
+
+    if overlay:
+        # These actions formerly shared the same silhouette. Check the
+        # composed ROM, including inherited slots outside the overlay.
+        for slug, groups in {
+            'moro': [(7, 9, 11, 16, 17, 122), (120, 3, 4, 5), (35, 36)],
+            'beerus': [(6, 14), (9, 16, 26, 35, 36, 118, 119)],
+            'jiren': [(7, 11, 17, 122)], 'hit': [(7, 11, 17, 122)],
+            'golden-frieza': [(11, 64)], 'black-frieza': [(11, 64)]
+        }.items():
+            for group in groups:
+                if len({tables[slug][code] for code in group}) != len(group):
+                    raise ValueError(f'{slug}: duplicate drawings in {group}')
 
     summary = []
     for slug in sorted(roster):
@@ -99,15 +113,15 @@ def audit(workshop, work, before, full, extra, finish):
                 apices = (11,) if slug in ('blue', 'ssb', 'rose', 'beast', 'beerus') else (123, 126, 127)
                 if name == 'backJump' and sequence[1] not in apices:
                     raise ValueError(f'{key}/{name}: wrong retreat apex')
-                if current and name == 'backJump':
+                if modern and name == 'backJump':
                     landings = {'blue': (125,), 'beast': (94,), 'beerus': (125,),
                                 'ui': (124,), 'ssb': (124,), 'rose': (124,),
                                 'ego': (124,), 'god': (124,), 'trunks': (124,)}
                     if sequence[-1] not in landings.get(slug, (123, 125, 126)):
                         raise ValueError(f'{key}: wrong landing {sequence}')
-            if current:
+            if modern:
                 dash = [s[3] for s in test['backdash']['changes'] if s[3] > 5 and s[3] != 120]
-                if dash[:2] != [7 if slug == 'blue' else 19, 20] or 20 not in edits[slug]:
+                if dash[:2] != [7 if slug == 'blue' else 19, 20] or (not overlay and 20 not in edits[slug]):
                     raise ValueError(f'{key}: missing retreat')
                 if tables[slug][18] == tables[slug][20]:
                     raise ValueError(f'{key}: identical dashes')

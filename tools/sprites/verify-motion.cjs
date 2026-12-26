@@ -12,6 +12,7 @@ const release = 'c31d9ae8f86e0ad5cc6d6db69cad2d0266d0dccf64631b229f9b477cf203351
 const rosterRelease = '719648b394711a67df27d545a13c939745ff1f8c82d0a88c322c4a2683f835e2';
 const retreatRelease = 'a6eae480d8d7622b6e6b1778909f834c43453b5dadf22d367d59a362a83c1c7e';
 const egoRelease = '79551aa6535f9f46a8dc53343b2aa98990deac14aaae8be4a2fdd8cd2abcc4fd';
+const reviewRelease = '44b93df304766125f7b825371beee5e1973ebbd3f45a3637bb1e1da7fdd8ae18';
 const rounds = [[0, 5], [1, 2], [7, 10], [11, 12], [13, 14], [15, 16], [17, 18], [19, 20]];
 function writeFrame(path, { width, height, rgba }) {
   // PPM needs no image package and preserves the native pixels.
@@ -25,8 +26,8 @@ function writeFrame(path, { width, height, rgba }) {
 }
 
 const captures = {
-  neutral: [12, 24], crouch: [10], dashPunch: [19], light: [780], backdash: [4, 12, 22, 25], dash: [12], lowKick: [13], punch: [7],
-  airborne: [180, 236, 280, 332], diveContact: [108, 121], pointBlankKick: [106], hover: [120, 166, 204, 260, 390], hit: [84, 105], kick: [10], lowBlock: [77], block: [70], flyAttack: [425],
+  centeredDash: [20, 21, 22], neutral: [12, 24], crouch: [10], dashPunch: [19], light: [777, 780, 813, 852], backdash: [4, 12, 22, 25], dash: [4, 12, 23, 24], lowKick: [13], punch: [7],
+  airborne: [180, 218, 236, 280, 332], diveContact: [108, 121], pointBlankKick: [100, 106], hover: [120, 166, 204, 260, 390], hit: [84, 105], kick: [6, 10, 16], lowBlock: [77, 88], block: [70], flyAttack: [425],
   walk: [4, 9, 15, 26], retreat: [4, 9, 15, 23], charge: [22], upnormal: [901], upheavy: [967],
   downnormal: [901], downheavy: [967], follow: [471, 473, 485, 490, 493],
   jump: [5, 9, 23, 45], forwardJump: [9, 10, 12, 24, 45, 54], backJump: [9, 10, 12, 24, 45, 54],
@@ -53,6 +54,9 @@ function inputs(port, fighter) {
     hit: [[0, 55, back], [0, 3, 258], [0, 55]],
     block: [[0, 55, back], [back, 3, 2], [back, 40]],
   };
+  // A wide fighter can clip the edge on the initial dash or overlap the
+  // second actor on landing. Step toward the center before the same input.
+  if (process.env.CENTERED_DASH) tests.centeredDash = [[forward, 12], [0, 5], ...tests.dash];
   if (process.env.RETREAT) {
     return Object.fromEntries(['backdash', 'forwardJump', 'backJump', 'charge', 'walk', 'retreat', 'jump']
       .map(name => [name, tests[name]]));
@@ -187,7 +191,7 @@ async function main() {
   const frameDir = flags.find(flag => flag.startsWith('--frames='))?.slice('--frames='.length);
   const html = readFileSync(file, 'utf8');
   const sha256 = createHash('sha256').update(html).digest('hex');
-  assert.ok([reference, release, rosterRelease, retreatRelease, egoRelease].includes(sha256), 'Extract a verified V23 motion index.html');
+  assert.ok([reference, release, rosterRelease, retreatRelease, egoRelease, reviewRelease].includes(sha256), 'Extract a verified V23 motion index.html');
   const scripts = [...html.matchAll(/<script[^>]*>(.*?)<\/script>/gs)].map(match => match[1]);
   const location = { href: 'http://localhost/' };
   const browser = vm.createContext({
