@@ -1,0 +1,46 @@
+tools/sprites/pose-review.json
+  s_d1944943cef67c::t_90948758df6589 2,8-232
+  s_d1944943cef67c::t_49f3c50fba37bf 1,3-7,233-234
+tools/sprites/verify-motion.cjs
+  s_d1944943cef67c::t_973b896dee84b8 29-30,57-59
+  s_d1944943cef67c::t_d2259a3e05f5b0 15,194
+docs/motion-7.md
+  s_d1944943cef67c::t_bf0fa71baa9c7b 1-60
+tools/sprites/verify-pose-captures.py
+  s_d1944943cef67c::t_110530138b700d 7-102
+  s_d1944943cef67c::t_21cb3ea145f7a7 1-6,103-193
+tools/sprites/test_roster_review.py
+  s_d1944943cef67c::t_1d66261b1648fb 1-57
+tools/sprites/roster_review.py
+  s_d1944943cef67c::t_42a87dafdc30fa 1-60,63-104,154-157,160,166-198,201-239
+  s_d1944943cef67c::t_90948758df6589 61,127-153,161-165,199-200
+  s_d1944943cef67c::t_d5552659cf729a 62,105-126,158-159
+docs/motion-7-references.md
+  s_d1944943cef67c::t_fcf947c401320d 1-101
+README.md
+  s_d1944943cef67c::t_22afd617b0bb77 16,20
+docs/deployment.md
+  s_d1944943cef67c::t_eee07dde2ebaac 9,14,20,26
+tools/sprites/audit-roster.py
+  s_d1944943cef67c::t_f7cc71fdcecb06 30-32,57-69,116,122,124
+tools/sprites/pose-scale.tsv
+  s_d1944943cef67c::t_92588f95c0ea10 1-44
+website/build.py
+  s_d1944943cef67c::t_57a8bd6a89424e 14-16,23,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0f9c61121cabcd89b13557f05585144d054812d2",
+  "prompts": {},
+  "sessions": {
+    "s_d1944943cef67c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283c9-9c6e-7262-a130-75a4938ecae9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
